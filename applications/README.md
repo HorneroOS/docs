@@ -7,9 +7,9 @@ guides explain how those parts connect and what to check when one is missing.
 
 ## What is part of Hornero?
 
-The current **Supported** composition ships in the signed `v0.2.0-preview42`
-release (Desktop, Studio and Gaming ISO with Calamares `3.4.3`, plus the
-preinstalled Desktop QCOW2). It brings together Hornero Shell, `horneroctl`,
+The current **Supported** composition ships in the signed `v0.2.0` release
+(offline-capable Desktop, Studio and Gaming ISO with Calamares `3.4.3`, plus
+the preinstalled Desktop QCOW2). It brings together Hornero Shell, `horneroctl`,
 and the `hornero-config` package. On `main`, Config requires Bash, Git,
 Python, `polkit-gnome`, and `ttf-ibm-plex`; it does not install a complete
 workstation by itself.
@@ -17,9 +17,9 @@ workstation by itself.
 ### Hornero defaults for optional applications
 
 > **Release status.** Theme palettes below describe
-> [Hornero Signal](../desktop/hornero-signal.md), shipped in
-> `v0.2.0-preview42` and on `main`/AUR. Earlier ISOs up to `v0.2.0-preview32`
-> generated application colours from the wallpaper.
+> [Hornero Signal](../desktop/hornero-signal.md), shipped in `v0.2.0` and on
+> `main`/AUR. Earlier ISOs up to `v0.2.0-preview32` generated application colours
+> from the wallpaper.
 
 These programs remain separate host packages. If installed, they can use
 defaults supplied by Hornero Config:

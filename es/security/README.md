@@ -10,7 +10,7 @@ de amenazas en una máquina que guarda datos importantes.
 El cifrado completo de disco es opcional y se elige en el instalador
 Calamares durante el particionado. Nada viene preseleccionado.
 
-- **Estado en `v0.2.0-preview42`:** Las instalaciones sin cifrar en UEFI y
+- **Estado en `v0.2.0`:** Las instalaciones sin cifrar en UEFI y Legacy BIOS
   Legacy BIOS están validadas en hardware físico y KVM; el cifrado LUKS está
   disponible en Calamares y conviene verificarlo en tu equipo y flujo de
   recuperación.

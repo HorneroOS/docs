@@ -181,12 +181,11 @@ Submit through [distrosea.com/contact/](https://distrosea.com/contact/) with:
 
 - **Distribution:** HorneroOS (`x86_64`, Arch Linux base, Hyprland, Quickshell,
   and SDDM `hornero-greeter`).
-- **Release:** `v0.2.0-preview42` (`horneroos-2026.11-preview42-x86_64.iso`,
-  `3.3 GiB`).
+- **Release:** `v0.2.0` (`horneroos-2026.11-x86_64.iso`, `6.55 GiB` / `7.0 GB`).
 - **Direct ISO URL:**
-  `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso`
+  `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
 - **SHA-256:**
-  `9e494ab5f9783df6a5986385421ec0816b0033d3558d3323248a03e07f2e76a2` (with
+  `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17` (with
   `.sha256` and `.sig` signed by `FCFBEE43925AB5429362278AE59EAB44AA2498DC`).
 - **Boot & graphics note for DistroSea operators:** Supports UEFI
   (`systemd-boot`) and BIOS (`syslinux`), auto-logs into `hornero-live`

@@ -8,7 +8,7 @@ HorneroOS, nunca una simulación armada en el navegador.
 
 > **Estado honesto hoy:** HorneroOS se usa a diario en producción en múltiples
 > estaciones de trabajo físicas y está validado en KVM con UEFI y Legacy BIOS.
-> La release firmada actual es **`v0.2.0-preview42`** (`x86_64`), que incluye
+> La release firmada actual es **`v0.2.0`** (`x86_64`), que incluye
 > **Hornero Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**,
 > **Chromatic v3** y **Calamares `3.4.3`**. **Desktop**, **Studio** y
 > **Gaming** son ediciones **Soportadas**; **Hyprland** (por defecto) y
@@ -71,22 +71,22 @@ VM local o el Playground por WebRTC.
 
 Correr HorneroOS en una máquina virtual local te da tiempo ilimitado, control
 total del teclado y fluidez real sin tocar tu sistema anfitrión. Para
-`v0.2.0-preview42`, HorneroOS publica **ambos** artefactos firmados: una
-imagen QCOW2 preinstalada de Desktop lista para VM y la ISO live e instalable
-completa:
+`v0.2.0`, HorneroOS publica **ambos** artefactos firmados: una imagen QCOW2
+preinstalada de Desktop lista para VM y la ISO live e instalable completa con
+soporte offline:
 
-- **QCOW2 oficial preinstalada de Desktop (`2.61 GiB`, validada punta a punta
-  en KVM UEFI):**
+- **QCOW2 oficial preinstalada de Desktop (`1.88 GiB` / `2.0 GB`, validada
+  punta a punta en KVM UEFI):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-preview42-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `c1012413227f407d0a312fad7d7a34f789922303db13c752a9a9ed1a324e13c2`
-- **ISO oficial Live e instalable (`3.3 GiB`, UEFI + Legacy BIOS, validada en
-  hardware físico y KVM):**
+    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
+- **ISO oficial Live e instalable con soporte offline (`6.55 GiB` / `7.0 GB`,
+  UEFI + Legacy BIOS, validada en hardware físico y KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
   - SHA-256:
-    `9e494ab5f9783df6a5986385421ec0816b0033d3558d3323248a03e07f2e76a2`
+    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
 
 Descomprimí la imagen `.qcow2.zst` con `unzstd` (o `zstd -d`) antes de
 conectarla a QEMU/KVM, Quickemu o `libvirt`.
@@ -114,7 +114,7 @@ Hyprland, Niri y Quickshell directo sobre la GPU de tu host.
 arrancar a mano con UEFI OVMF y VirGL:
 
 ```sh
-./hornero-vm-run.sh horneroos-0.2.0-preview42-desktop-qemu-x86_64.qcow2
+./hornero-vm-run.sh horneroos-0.2.0-desktop-qemu-x86_64.qcow2
 ```
 
 Si lanzás QEMU manualmente con una ISO o QCOW2, activá KVM, máquina `q35`,
@@ -128,7 +128,7 @@ archivo `horneroos.conf` junto a tu imagen y arrancá con un solo comando:
 ```sh
 cat <<'EOF' > horneroos.conf
 guest_os="linux"
-disk_img="horneroos/horneroos-0.2.0-preview42-desktop-qemu-x86_64.qcow2"
+disk_img="horneroos/horneroos-0.2.0-desktop-qemu-x86_64.qcow2"
 disk_size="32G"
 ram="4G"
 cpu_cores="4"
@@ -141,7 +141,7 @@ quickemu --vm horneroos.conf
 ```
 
 *(Si arrancás la ISO live en vez de la QCOW2 preinstalada, agregá la línea
-`iso="horneroos/horneroos-2026.11-preview42-x86_64.iso"`.)*
+`iso="horneroos/horneroos-2026.11-x86_64.iso"`.)*
 
 ### libvirt / `virt-manager` / GNOME Boxes
 
@@ -200,13 +200,13 @@ o una sesión del Playground en el navegador cuando esté disponible.
 Arrancar la ISO oficial firmada desde un pendrive USB te deja probar Wi-Fi,
 audio, pantallas y periféricos reales en memoria sin tocar tus discos:
 
-1. **Descargá y verificá** `horneroos-2026.11-preview42-x86_64.iso` (`.sig` +
-   `.sha256`) siguiendo los comandos de [Primeros pasos](README.md).
+1. **Descargá y verificá** `horneroos-2026.11-x86_64.iso` (`.sig` + `.sha256`)
+   siguiendo los comandos de [Primeros pasos](README.md).
 2. **Grabá el pendrive** con un grabador gráfico de confianza o con `dd`
    después de confirmar el dispositivo correcto con `lsblk`:
 
    ```sh
-   sudo dd if=horneroos-2026.11-preview42-x86_64.iso of=/dev/sdX bs=4M \
+   sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M \
      status=progress conv=fsync
    ```
 

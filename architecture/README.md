@@ -1,9 +1,9 @@
 # Architecture
 
 Hornero is a set of collaborating repositories with explicit ownership. The
-repositories compose into the published, signed `v0.2.0-preview42` release
-(Desktop, Studio and Gaming ISO plus Desktop QCOW2); no single repository on
-its own is the installable operating system. The
+repositories compose into the published, signed `v0.2.0` release (Desktop,
+Studio and Gaming offline-capable ISO plus Desktop QCOW2); no single repository
+on its own is the installable operating system. The
 [release ledger](https://github.com/HorneroOS/hornero/releases) records which
 component revisions were composed together.
 

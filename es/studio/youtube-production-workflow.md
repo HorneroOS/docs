@@ -158,10 +158,9 @@ base (`1920×1080` a `60 FPS`, salvo el escenario Vertical):
 
 > **Regla de verdad del producto:** Al grabar el Escenario 5 (Hornero Apps) o
 > flujos de Niri/Studio/Gaming, indicá en pantalla y en la descripción qué está
-> **Soportado** (`Desktop`, `Studio`, `Gaming`, `Hyprland`, `Niri` en
-> `v0.2.0-preview42`) frente a lo que sigue **Planificado** (`Server`,
-> `Agents`, `Labwc`, rollback completo de raíz del SO) o sin certificar por
-> dispositivo.
+> **Soportado** (`Desktop`, `Studio`, `Gaming`, `Hyprland`, `Niri` en `v0.2.0`)
+> frente a lo que sigue **Planificado** (`Server`, `Agents`, `Labwc`, rollback
+> completo de raíz del SO) o sin certificar por dispositivo.
 
 ---
 

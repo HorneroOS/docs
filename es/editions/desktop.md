@@ -7,7 +7,7 @@ Gaming la extienden; no la reemplazan.
 
 **Madurez: Supported.** Usada a diario en producción en múltiples estaciones
 físicas y validada en KVM con UEFI y Legacy BIOS. Se instala desde la ISO o
-QCOW2 firmada `v0.2.0-preview42` (ver la
+QCOW2 firmada `v0.2.0` (ver la
 [página de releases](https://horneroos.com/releases)).
 
 ## Qué podés construir

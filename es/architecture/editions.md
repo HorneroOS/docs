@@ -23,17 +23,16 @@ Base + desktop + studio                → Studio
 
 El mismo modelo alimenta al instalador gráfico. El instalador Calamares
 (`3.4.3`) en `HorneroOS/installer` lo consume para construir la ISO
-publicada y firmada `v0.2.0-preview42` y la QCOW2 preinstalada de Desktop.
+publicada y firmada `v0.2.0` y la QCOW2 preinstalada de Desktop.
 
 ## Madurez actual
 
 - **Desktop — Soportado.** Producto de escritorio y composición de paquetes
-  de uso diario; se instala desde la ISO firmada `v0.2.0-preview42` o corre
-  desde la QCOW2 de Desktop.
-- **Gaming — Soportado.** Se instala desde la misma ISO firmada
-  `v0.2.0-preview42` con herramientas de gaming; de uso diario y validado en
-  KVM y en estaciones físicas (juegos puntuales y handhelds quedan sin
-  certificar).
+  de uso diario; se instala desde la ISO firmada `v0.2.0` o corre desde la
+  QCOW2 de Desktop.
+- **Gaming — Soportado.** Se instala desde la misma ISO firmada `v0.2.0` con
+  herramientas de gaming; de uso diario y validado en KVM y en estaciones
+  físicas (juegos puntuales y handhelds quedan sin certificar).
 - **Hyprland — Soportado.** Sesión de escritorio por defecto.
 - **Niri — Soportado.** Opción de compositor Wayland con columnas desplazables
   y backend real de Shell. Mirá [Compositores Wayland](../desktop/compositors.md)
@@ -43,11 +42,10 @@ publicada y firmada `v0.2.0-preview42` y la QCOW2 preinstalada de Desktop.
 - **Agents — Planificado.** Podman rootless y systemd Quadlet son la dirección;
   el aprovisionamiento de Hermes, el aislamiento, los secretos, el ciclo de
   vida y la recuperación no están certificados.
-- **Studio — Soportado.** Se instala desde la misma ISO firmada
-  `v0.2.0-preview42` con especializaciones creativas seleccionables; incluye
-  perfiles de audio y diagnósticos, mientras que las apps creativas de
-  terceros y las interfaces de audio puntuales siguen sin certificación por
-  dispositivo.
+- **Studio — Soportado.** Se instala desde la misma ISO firmada `v0.2.0` con
+  especializaciones creativas seleccionables; incluye perfiles de audio y
+  diagnósticos, mientras que las apps creativas de terceros y las interfaces de
+  audio puntuales siguen sin certificación por dispositivo.
 - **Labwc — Planificado.** No se ofrece backend ni conjunto de paquetes de
   Hornero.
 

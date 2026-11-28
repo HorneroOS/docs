@@ -15,8 +15,8 @@ implementación quedan en los repositorios de la
 > físicas y validada en KVM con UEFI y Legacy BIOS. **Desktop**, **Studio** y
 > **Gaming** son ediciones **Soportadas**, con **Hyprland** (por defecto) y
 > **Niri** como compositores Wayland soportados. La release firmada
-> **`v0.2.0-preview42`** publica tanto una ISO live e instalable como una
-> imagen QCOW2 preinstalada de Desktop; **Server**, **Agents**, **Labwc** y
+> **`v0.2.0`** publica tanto una ISO live e instalable con soporte offline como
+> una imagen QCOW2 preinstalada de Desktop; **Server**, **Agents**, **Labwc** y
 > el rollback completo de raíz del SO siguen **Planificados**. La
 > [página de releases](https://horneroos.com/releases) y el
 > [estado de instalación](https://horneroos.com/install) muestran la
@@ -28,7 +28,7 @@ implementación quedan en los repositorios de la
 | --- | --- |
 | Entender el estado de releases e instalación | [Primeros pasos](getting-started/README.md) |
 | Seguir la guía externa de inicio, lanzamiento y diagnóstico | [Guía de lanzamiento público](getting-started/public-preview-launch-guide.md) |
-| Revisar el anuncio de v0.2.0-preview42 y checklist de YouTube | [Anuncio de lanzamiento v0.2.0-preview42](releases/v0.2.0-preview42-announcement-draft.md) |
+| Revisar el anuncio de v0.2.0 y checklist de YouTube | [Anuncio de lanzamiento v0.2.0](releases/v0.2.0-preview42-announcement-draft.md) |
 | Probar HorneroOS en navegador, VM o Live USB | [Probar sin instalar](getting-started/try-horneroos.md) |
 | Evaluar hosting cloud del Playground o desplegarlo | [Infraestructura](infrastructure/README.md) · [Kit de decisión cloud](infrastructure/cloud-provider-decision-kit.md) |
 | Grabar demos y videos de HorneroOS para YouTube | [Studio y producción](studio/README.md) · [Flujo YouTube](studio/youtube-production-workflow.md) |

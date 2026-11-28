@@ -6,10 +6,9 @@ profile. This keeps two useful choices separate — **where shell controls
 live** and **how windows are arranged**.
 
 > **Release status.** The 14-preset catalogue, the Cockpit default, and
-> Cockpit Clear ship in `v0.2.0-preview42` (ISO and Desktop QCOW2) and on
-> `main`/AUR, covered by Shell automated tests, live KVM checks, and daily
-> production use. Earlier ISOs up to `v0.2.0-preview32` shipped the 15-preset
-> catalogue.
+> Cockpit Clear ship in `v0.2.0` (ISO and Desktop QCOW2) and on `main`/AUR,
+> covered by Shell automated tests, live KVM checks, and daily production use.
+> Earlier ISOs up to `v0.2.0-preview32` shipped the 15-preset catalogue.
 
 Open the Layout Picker with **Super + Shift + B**. Its topology previews show
 whether a preset uses a side rail, one or two horizontal bars, clear surfaces,

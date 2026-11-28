@@ -6,8 +6,8 @@ de ventanas del compositor. Así se mantienen separadas dos elecciones útiles:
 **dónde viven los controles de la shell** y **cómo se acomodan las ventanas**.
 
 > **Estado de release.** El catálogo de 14 presets, el valor por defecto
-> Cockpit y Cockpit Clear vienen incluidos en `v0.2.0-preview42` (ISO y QCOW2
-> de Desktop) y en `main`/AUR, cubiertos por pruebas automáticas de Shell,
+> Cockpit y Cockpit Clear vienen incluidos en `v0.2.0` (ISO y QCOW2 de Desktop)
+> y en `main`/AUR, cubiertos por pruebas automáticas de Shell, verificación en
 > verificación en KVM y uso diario en producción. Las ISO anteriores hasta la
 > `v0.2.0-preview32` inclusive traían el catálogo previo de quince presets.
 

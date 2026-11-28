@@ -4,8 +4,8 @@ Cómo se abren los menús, paneles y tooltips, dónde aparecen, cómo se cierran
 y cómo se mueve el escritorio, o deja de moverse, cuando lo pedís.
 
 > **Estado de release.** El contrato de interacción de abajo viene incluido en
-> `v0.2.0-preview42` (ISO y QCOW2 de Desktop) y en `main`/AUR, cubierto por
-> pruebas automáticas de Shell, verificación en KVM y uso diario. Las ISO
+> `v0.2.0` (ISO y QCOW2 de Desktop) y en `main`/AUR, cubierto por pruebas
+> automáticas de Shell, verificación en KVM y uso diario. Las ISO anteriores
 > anteriores hasta la `v0.2.0-preview32` inclusive se comportaban distinto.
 
 ## Dónde aparecen los popups

@@ -10,7 +10,7 @@ machine that holds important data.
 Full-disk encryption is optional and chosen in the Calamares installer during
 partitioning. Nothing is preselected.
 
-- **Status on `v0.2.0-preview42`:** Unencrypted UEFI and Legacy BIOS installs
+- **Status on `v0.2.0`:** Unencrypted UEFI and Legacy BIOS installs are
   are validated on physical hardware and KVM; LUKS encryption is available in
   Calamares and should be verified against your target hardware and recovery
   workflow.

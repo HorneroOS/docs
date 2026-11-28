@@ -127,8 +127,8 @@ se materializa bajo el directorio de configuración XDG del usuario. El paquete
 no sobrescribe una configuración de usuario existente durante una sesión
 activa. Revisá el
 [estado actual de releases e instalación](https://horneroos.com/install) antes
-de seguir pasos específicos de paquetes. La ISO firmada `v0.2.0-preview42`
-instala mediante el instalador gráfico Calamares (`3.4.3`).
+de seguir pasos específicos de paquetes. La ISO firmada `v0.2.0` instala
+mediante el instalador gráfico Calamares (`3.4.3`).
 
 Para diagnósticos, `horneroctl doctor` identifica una sesión Niri reconocida.
 Usá la [guía de configuración de Niri](https://niri-wm.github.io/niri/Configuration%3A-Introduction.html),

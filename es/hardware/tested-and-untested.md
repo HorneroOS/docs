@@ -26,9 +26,9 @@ el contrato de rollback, en
 - HorneroOS corre a diario en producción en al menos tres estaciones de
   trabajo físicas (incluida una ASUS ROG Strix G16 registrada
   `USER-VERIFIED`).
-- `v0.2.0-preview42` aprobó validación de arranque e instalación en KVM
-  tanto con UEFI como con Legacy BIOS (Desktop, Studio y Gaming), más
-  validación E2E en KVM UEFI de la QCOW2 preinstalada de Desktop.
+- `v0.2.0` aprobó validación de arranque e instalación en KVM tanto con UEFI
+  como con Legacy BIOS (Desktop, Studio y Gaming), más validación E2E en KVM
+  UEFI de la QCOW2 preinstalada de Desktop.
 
 ## No corrido o sin certificar por dispositivo
 
