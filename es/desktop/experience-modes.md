@@ -4,10 +4,9 @@ Un modo de experiencia cambia cómo se *comporta* el escritorio ahora mismo:
 cuánto anima, qué tan densa es la barra, qué widgets hay en el escritorio y
 si las notificaciones te interrumpen. Nunca reemplaza tu layout ni tu tema.
 
-> **Estado de release.** Los modos de experiencia vienen incluidos en
-> `v0.2.0-preview42` (ISO y QCOW2 de Desktop) y en `main`/AUR, cubiertos por
-> pruebas automáticas de Shell, verificación en KVM y uso diario en
-> estaciones de trabajo físicas. Las ISO anteriores hasta la
+> **Estado de release.** Los modos de experiencia vienen incluidos en `v0.2.0`
+> (ISO y QCOW2 de Desktop) y en `main`/AUR, cubiertos por pruebas automáticas de
+> Shell, verificación en KVM y uso diario en estaciones de trabajo físicas. Las
 > `v0.2.0-preview32` inclusive no los traían.
 
 ## Los cinco modos

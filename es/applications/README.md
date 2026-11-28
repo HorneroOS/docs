@@ -9,8 +9,8 @@ falta una.
 
 ## ¿Qué es parte de Hornero?
 
-La composición **Soportada** actual se distribuye en la release firmada
-`v0.2.0-preview42` (ISO de Desktop, Studio y Gaming con Calamares `3.4.3`,
+La composición **Soportada** actual se distribuye en la release firmada `v0.2.0`
+(ISO con soporte offline de Desktop, Studio y Gaming con Calamares `3.4.3`,
 además de la QCOW2 preinstalada de Desktop). Reúne a Hornero Shell,
 `horneroctl` y el paquete `hornero-config`. Config requiere Bash, Git, Python,
 `polkit-gnome` y `ttf-ibm-plex`; no instala una estación de trabajo completa

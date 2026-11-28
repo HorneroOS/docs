@@ -2,9 +2,8 @@
 
 HorneroOS es un sistema operativo para uso diario: se usa y se
 mantiene todos los días, con limitaciones concretas y declaradas.
-Esta guía instala la ISO publicada en una máquina real o virtual.
-El archivo ISO conserva su nombre publicado; ese nombre es de
-artefacto, no una indicación de cómo podés usar el sistema a diario.
+Esta guía instala la ISO publicada `v0.2.0` con soporte offline en una
+máquina real o virtual.
 
 ## Antes de empezar
 
@@ -12,7 +11,7 @@ artefacto, no una indicación de cómo podés usar el sistema a diario.
   Confirmar una operación de particionado en el instalador puede
   borrar datos.
 - Tanto UEFI como Legacy BIOS están validados en KVM sobre la ISO
-  `v0.2.0-preview42`, junto con el uso diario en producción sobre
+  `v0.2.0`, junto con el uso diario en producción sobre
   estaciones físicas. Preferí UEFI en hardware moderno cuando esté
   disponible. Mirá
   [Hardware: probado y no probado](../hardware/tested-and-untested.md).

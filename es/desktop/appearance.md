@@ -7,9 +7,9 @@ claro u oscuro. Todos los temas usan el lenguaje de diseño
 [Hornero Signal](hornero-signal.md).
 
 > **Estado de release.** Esta página describe Hornero Signal, incluido en
-> `v0.2.0-preview42` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las ISO
-> anteriores hasta la `v0.2.0-preview32` traían el sistema de apariencia
-> previo, generado a partir del fondo.
+> `v0.2.0` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las ISO anteriores hasta
+> la `v0.2.0-preview32` traían el sistema de apariencia previo, generado a partir
+> del fondo.
 
 ## Elegí un tema
 

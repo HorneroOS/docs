@@ -4,8 +4,8 @@ An experience mode changes how the desktop *behaves* right now: how much it
 animates, how dense the bar is, which widgets sit on the desktop and whether
 notifications interrupt you. It never replaces your layout or your theme.
 
-> **Release status.** Experience modes ship in `v0.2.0-preview42` (ISO and
-> Desktop QCOW2) and on `main`/AUR, covered by Shell automated tests, live
+> **Release status.** Experience modes ship in `v0.2.0` (ISO and Desktop
+> QCOW2) and on `main`/AUR, covered by Shell automated tests, live KVM
 > KVM verification, and daily production workstation use. Earlier ISOs up to
 > `v0.2.0-preview32` did not include them.
 

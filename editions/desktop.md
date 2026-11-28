@@ -7,7 +7,7 @@ they do not replace it.
 
 **Maturity: Supported.** Daily-driven in production across multiple physical
 workstations and validated in UEFI and Legacy BIOS KVM. Installs from the
-signed `v0.2.0-preview42` ISO or preinstalled QCOW2 (see the
+signed `v0.2.0` ISO or preinstalled QCOW2 (see the
 [releases page](https://horneroos.com/releases)).
 
 ## What you can build

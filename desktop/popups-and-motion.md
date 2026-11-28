@@ -3,10 +3,10 @@
 How menus, panels and tooltips open, where they appear, how they close, and
 how the desktop moves — or stops moving — when you ask it to.
 
-> **Release status.** The interaction contract below ships in
-> `v0.2.0-preview42` (ISO and Desktop QCOW2) and on `main`/AUR, covered by
-> Shell automated tests, live KVM verification, and daily desktop use.
-> Earlier ISOs up to `v0.2.0-preview32` behaved differently.
+> **Release status.** The interaction contract below ships in `v0.2.0` (ISO
+> and Desktop QCOW2) and on `main`/AUR, covered by Shell automated tests, live
+> KVM verification, and daily desktop use. Earlier ISOs up to
+> `v0.2.0-preview32` behaved differently.
 
 ## Where popups appear
 

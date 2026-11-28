@@ -6,14 +6,15 @@ prior Arch Linux or Hyprland knowledge.
 
 > **Product truth today:** HorneroOS is used daily in production across
 > multiple physical workstations and validated in UEFI and Legacy BIOS KVM.
-> The current signed release is **`v0.2.0-preview42`** (`x86_64`), bundling
+> The current signed release is **`v0.2.0`** (`x86_64`), bundling
 > **Hornero Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**,
 > **Chromatic v3**, **Experience Modes**, and **Calamares `3.4.3`** across
-> two signed artifacts: a `3.3 GiB` live & installable ISO and a `2.61 GiB`
-> preinstalled Desktop QCOW2. **Desktop**, **Studio**, and **Gaming** are
-> **Supported** editions; **Hyprland** (default) and **Niri** are **Supported**
-> compositors; **Server**, **Agents**, **Labwc**, and full OS root rollback
-> remain **Planned**.
+> two signed artifacts: a `6.55 GiB` (`7.0 GB`) offline-capable live &
+> installable ISO and a `1.88 GiB` (`2.0 GB`) preinstalled Desktop QCOW2.
+> **Desktop**, **Studio**, and **Gaming** are **Supported** editions;
+> **Hyprland** (default) and **Niri** are **Supported** compositors;
+> **Server**, **Agents**, **Labwc**, and full OS root rollback remain
+> **Planned**.
 
 ## 1. Pick your starting path
 
@@ -30,34 +31,34 @@ You do **not** need to resize partitions or wipe Windows to test HorneroOS.
 
 #### Option A — Virtual machine on Windows (ISO or QCOW2)
 
-Both signed `v0.2.0-preview42` artifacts are available as direct downloads
-from [horneroos.com/install](https://www.horneroos.com/install) and
-[GitHub Releases](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0-preview42)
+Both signed `v0.2.0` artifacts are available as direct downloads from
+[horneroos.com/install](https://www.horneroos.com/install) and
+[GitHub Releases](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0)
 (GPG key `FCFBEE43925AB5429362278AE59EAB44AA2498DC`):
 
-- **Official Live & Installable ISO (`3.3 GiB`, UEFI + Legacy BIOS, validated
-  on physical hardware & KVM):**
+- **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
+  UEFI + Legacy BIOS, validated on physical hardware & KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
   - SHA-256:
-    `9e494ab5f9783df6a5986385421ec0816b0033d3558d3323248a03e07f2e76a2`
-- **Official Preinstalled Desktop QCOW2 (`2.61 GiB`, E2E-validated in UEFI
-  KVM):**
+    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
+- **Official Preinstalled Desktop QCOW2 (`1.88 GiB` / `2.0 GB`, E2E-validated
+  in UEFI KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-preview42-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `c1012413227f407d0a312fad7d7a34f789922303db13c752a9a9ed1a324e13c2`
+    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
 
-1. Download the `3.3 GiB` ISO (`horneroos-2026.11-preview42-x86_64.iso`) and
+1. Download the `6.55 GiB` (`7.0 GB`) ISO (`horneroos-2026.11-x86_64.iso`) and
    its `.sha256` file from [horneroos.com/install](https://www.horneroos.com/install)
-   (or download the `2.61 GiB` `.qcow2.zst` for QEMU/KVM hosts).
+   (or download the `1.88 GiB` `.qcow2.zst` for QEMU/KVM hosts).
 2. Verify the download in PowerShell or Command Prompt before mounting it:
 
    ```powershell
-   CertUtil -hashfile horneroos-2026.11-preview42-x86_64.iso SHA256
+   CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256
    ```
 
-   Compare the output against the downloaded `.sha256` file (`9e494ab5...`).
+   Compare the output against the downloaded `.sha256` file (`f2c6f8b5...`).
 3. **Recommended on Windows — VMware Workstation Pro** (free for personal use):
    create a new **Linux → Other Linux 6.x kernel 64-bit** VM with **UEFI**
    firmware, **4 GiB+ RAM**, **4 CPU cores**, **32 GiB** virtual disk, and
@@ -86,7 +87,7 @@ from [horneroos.com/install](https://www.horneroos.com/install) and
 
 ### macOS: honest Apple Silicon (M1–M4) guidance
 
-Read this **before** downloading the `3.3 GiB` ISO on a Mac:
+Read this **before** downloading the `6.55 GiB` (`7.0 GB`) ISO on a Mac:
 
 - **Apple Silicon (`M1`–`M4`) Macs:** HorneroOS publishes **`x86_64` images
   only**. `Hypervisor.framework` cannot hardware-virtualize `x86_64` on ARM64,
@@ -101,7 +102,7 @@ Read this **before** downloading the `3.3 GiB` ISO on a Mac:
   built-in `shasum`:
 
   ```sh
-  shasum -a 256 horneroos-2026.11-preview42-x86_64.iso
+  shasum -a 256 horneroos-2026.11-x86_64.iso
   ```
 
 ### Existing Arch Linux: AUR packages & inspection
@@ -149,7 +150,7 @@ Verify these constraints against your workflow before adopting daily:
 
 - **Physical-hardware + KVM validation & growing hardware matrix:**
   HorneroOS runs daily in production across multiple physical workstations,
-  and `v0.2.0-preview42` passed both UEFI and Legacy BIOS KVM validation.
+  and `v0.2.0` passed both UEFI and Legacy BIOS KVM validation.
   Per-device combinations (specific NVIDIA hybrid laptops, handhelds, audio
   interfaces) are tracked openly in
   [Tested and untested](../hardware/tested-and-untested.md).

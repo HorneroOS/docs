@@ -23,15 +23,15 @@ Base + desktop + studio                → Studio
 
 The same model feeds the graphical installer. The Calamares (`3.4.3`)
 installer in `HorneroOS/installer` consumes it to build the published,
-signed `v0.2.0-preview42` ISO and preinstalled Desktop QCOW2.
+signed `v0.2.0` ISO and preinstalled Desktop QCOW2.
 
 ## Current maturity
 
 - **Desktop — Supported.** Daily-driven desktop product and package
-  composition; installs from the signed `v0.2.0-preview42` ISO or runs from
-  the Desktop QCOW2.
-- **Gaming — Supported.** Installs from the same signed `v0.2.0-preview42`
-  ISO with gaming tooling; daily-driven and validated in KVM and on physical
+  composition; installs from the signed `v0.2.0` ISO or runs from the Desktop
+  QCOW2.
+- **Gaming — Supported.** Installs from the same signed `v0.2.0` ISO with
+  gaming tooling; daily-driven and validated in KVM and on physical
   workstations (individual games and handhelds remain uncertified).
 - **Hyprland — Supported.** Default desktop compositor session.
 - **Niri — Supported.** Scrolling Wayland compositor option with a real
@@ -42,10 +42,10 @@ signed `v0.2.0-preview42` ISO and preinstalled Desktop QCOW2.
 - **Agents — Planned.** Rootless Podman and systemd Quadlet are the direction;
   Hermes provisioning, isolation, secrets, lifecycle, and recovery are not
   certified.
-- **Studio — Supported.** Installs from the same signed `v0.2.0-preview42`
-  ISO with selectable creative specializations; audio profiles and diagnostics
-  ship, while individual third-party creative apps and hardware interfaces
-  remain uncertified per-device.
+- **Studio — Supported.** Installs from the same signed `v0.2.0` ISO with
+  selectable creative specializations; audio profiles and diagnostics ship,
+  while individual third-party creative apps and hardware interfaces remain
+  uncertified per-device.
 - **Labwc — Planned.** No Hornero backend or package set is offered.
 
 These labels describe product evidence, not whether an upstream package exists

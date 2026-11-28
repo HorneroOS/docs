@@ -119,8 +119,8 @@ The Niri config is installed as a fallback at `/etc/niri/config.kdl` and
 materialized under the user's XDG configuration directory. The package does
 not overwrite an existing user config during a running session. Check the
 current [release and install status](https://horneroos.com/install) before
-following package-specific steps. The signed `v0.2.0-preview42` ISO installs
-with the Calamares (`3.4.3`) graphical installer.
+following package-specific steps. The signed `v0.2.0` ISO installs with the
+Calamares (`3.4.3`) graphical installer.
 
 For diagnostics, `horneroctl doctor` identifies a recognized Niri session.
 Use [Niri's configuration guide](https://niri-wm.github.io/niri/Configuration%3A-Introduction.html),

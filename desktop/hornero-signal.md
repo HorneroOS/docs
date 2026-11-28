@@ -7,10 +7,10 @@ and the website. It replaces the Material 3–derived appearance the shell
 inherited from Caelestia.
 
 > **Release status.** Hornero Signal ships as the default visual system in
-> `v0.2.0-preview42` (ISO and Desktop QCOW2) and on `main`/AUR. Earlier ISOs
-> up to `v0.2.0-preview32` shipped the previous appearance system. Several
-> shell surfaces continue receiving refinements; this page describes what is
-> shipped today.
+> `v0.2.0` (ISO and Desktop QCOW2) and on `main`/AUR. Earlier ISOs up to
+> `v0.2.0-preview32` shipped the previous appearance system. Several shell
+> surfaces continue receiving refinements; this page describes what is shipped
+> today.
 
 ## The idea in one paragraph
 

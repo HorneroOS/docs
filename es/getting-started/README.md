@@ -8,31 +8,30 @@ Guía de instalación en orden:
 
 HorneroOS se usa a diario en producción en múltiples estaciones de trabajo
 físicas y está validado en KVM con UEFI y Legacy BIOS. La release firmada actual
-es **`v0.2.0-preview42`** (`x86_64`), que publica dos artefactos oficiales
-firmados en [horneroos.com/install](https://www.horneroos.com/install) y en la
-[release v0.2.0-preview42](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0-preview42)
-*(nota: `v0.2.0-preview42` se mantiene como tag de git y nombre publicado del
-artefacto)*:
+es **`v0.2.0`** (`x86_64`), que publica dos artefactos oficiales firmados en
+[horneroos.com/install](https://www.horneroos.com/install) y en la
+[release v0.2.0](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
-- **ISO oficial Live e instalable (`3.3 GiB`, UEFI + Legacy BIOS, validada en
-  hardware físico y KVM):** Instala HorneroOS **Desktop**, **Studio** o
-  **Gaming** con especializaciones creativas a elección, **Hornero Signal**,
+- **ISO oficial Live e instalable con soporte offline (`6.55 GiB` / `7.0 GB`,
+  UEFI + Legacy BIOS, validada en hardware físico y KVM):** Instala HorneroOS
+  **Desktop**, **Studio** o **Gaming** con especializaciones creativas a
+  elección, el repositorio `offline-repo` de 1.107 paquetes, **Hornero Signal**,
   **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)** y **Calamares
-  `3.4.3`** (estética Signal Night).
+  `3.4.3`** (branding `v0.2.0`).
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
   - SHA-256:
-    `9e494ab5f9783df6a5986385421ec0816b0033d3558d3323248a03e07f2e76a2`
-- **QCOW2 oficial preinstalada de Desktop (`2.61 GiB`):** Compilada en
-  entorno limpio, saneada y validada punta a punta en KVM UEFI para arranque
+    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
+- **QCOW2 oficial preinstalada de Desktop (`1.88 GiB` / `2.0 GB`):** Compilada
+  en entorno limpio, saneada y validada punta a punta en KVM UEFI para arranque
   inmediato en VM local.
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-preview42-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `c1012413227f407d0a312fad7d7a34f789922303db13c752a9a9ed1a324e13c2`
-- **Firma:** Firma GPG desacoplada (`.sig`) y `.sha256` de la clave de
-  releases de HorneroOS `FCFBEE43925AB5429362278AE59EAB44AA2498DC`. La clave
-  pública está en `packaging/keys/hornero-release.pub.asc` dentro de
+    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
+- **Firma:** Firma GPG desacoplada (`.sig`), `.sha256` y `.manifest.json` de la
+  clave de releases de HorneroOS `FCFBEE43925AB5429362278AE59EAB44AA2498DC`.
+  La clave pública está en `packaging/keys/hornero-release.pub.asc` dentro de
   `HorneroOS/hornero`.
 
 Verificá cada copia antes de escribirla en un medio o arrancar una VM:
@@ -42,11 +41,11 @@ La clave pública viene directo del tag de la release, sin checkout:
 ```sh
 key_base="https://raw.githubusercontent.com/HorneroOS/hornero"
 curl -fsSL \
-  "$key_base/v0.2.0-preview42/packaging/keys/hornero-release.pub.asc" \
+  "$key_base/v0.2.0/packaging/keys/hornero-release.pub.asc" \
   | gpg --import
-gpg --verify horneroos-2026.11-preview42-x86_64.iso.sig \
-  horneroos-2026.11-preview42-x86_64.iso
-sha256sum -c horneroos-2026.11-preview42-x86_64.iso.sha256
+gpg --verify horneroos-2026.11-x86_64.iso.sig \
+  horneroos-2026.11-x86_64.iso
+sha256sum -c horneroos-2026.11-x86_64.iso.sha256
 ```
 
 ## Requisitos y límites
@@ -62,8 +61,8 @@ sha256sum -c horneroos-2026.11-preview42-x86_64.iso.sha256
   para las diferencias puntuales de capacidades). **Server**, **Agents** y
   **Labwc** siguen **Planificados** sin imágenes booteables.
 - **Alcance validado:** HorneroOS corre a diario en producción en múltiples
-  estaciones físicas, y `v0.2.0-preview42` aprobó validación en KVM UEFI y
-  Legacy BIOS además de verificación en hardware físico. Las pruebas
+  estaciones físicas, y `v0.2.0` aprobó validación en KVM UEFI y Legacy BIOS
+  además de verificación en hardware físico. Las pruebas específicas por
   específicas por dispositivo (GPU/audio/handheld puntuales) se siguen en
   [Probado y no probado](../hardware/tested-and-untested.md); el rollback
   completo de raíz del SO sigue **Planificado**
@@ -75,7 +74,7 @@ con `lsblk` (escribir al dispositivo equivocado destruye sus datos) y
 después ejecutalo con privilegios:
 
 ```sh
-sudo dd if=horneroos-2026.11-preview42-x86_64.iso of=/dev/sdX bs=4M \
+sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M \
   status=progress conv=fsync
 ```
 
@@ -102,7 +101,7 @@ página vieja de wiki como si fueran un instalador.
 - Seguí [Probá HorneroOS sin instalar](try-horneroos.md) para sesiones en el
   navegador, máquinas virtuales locales, Live USB y modo presentador.
 - Revisá el
-  [Anuncio de lanzamiento v0.2.0-preview42](../releases/v0.2.0-preview42-announcement-draft.md)
+  [Anuncio de lanzamiento v0.2.0](../releases/v0.2.0-preview42-announcement-draft.md)
   con lo más destacado del lanzamiento y el checklist de video para YouTube.
 - Mirá capturas reales del producto en el [Showroom](https://horneroos.com/showroom/).
 - Compará los [temas](https://horneroos.com/themes/)

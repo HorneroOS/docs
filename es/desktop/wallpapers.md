@@ -8,8 +8,8 @@ cualquier tema. Para derivar colores de un fondo a propósito, usá
 [Hornero Chromatic](chromatic.md).
 
 > **Estado de release.** Los colores independientes del fondo llegaron con
-> [Hornero Signal](hornero-signal.md) y vienen incluidos en `v0.2.0-preview42`
-> (ISO y QCOW2 de Desktop) además de `main`/AUR. Las ISO anteriores hasta la
+> [Hornero Signal](hornero-signal.md) y vienen incluidos en `v0.2.0` (ISO y
+> QCOW2 de Desktop) además de `main`/AUR. Las ISO anteriores hasta la
 > `v0.2.0-preview32` generaban los colores de la shell a partir del fondo.
 
 ## Poné un fondo local

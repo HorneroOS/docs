@@ -157,9 +157,9 @@ and baseline resolution (`1920×1080` at `60 FPS` unless marked Vertical):
 
 > **Honest product labeling rule:** When recording Scenario 5 (Hornero Apps) or
 > Niri/Studio/Gaming workflows, state on-screen and in video descriptions what
-> is **Supported** (`Desktop`, `Studio`, `Gaming`, `Hyprland`, `Niri` in
-> `v0.2.0-preview42`) versus what remains **Planned** (`Server`, `Agents`,
-> `Labwc`, full OS root rollback) or uncertified per-device.
+> is **Supported** (`Desktop`, `Studio`, `Gaming`, `Hyprland`, `Niri` in `v0.2.0`)
+> versus what remains **Planned** (`Server`, `Agents`, `Labwc`, full OS root
+> rollback) or uncertified per-device.
 
 ---
 

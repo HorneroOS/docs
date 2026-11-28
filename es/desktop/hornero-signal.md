@@ -8,8 +8,8 @@ Reemplaza la apariencia derivada de Material 3 que la shell heredó de
 Caelestia.
 
 > **Estado de release.** Hornero Signal viene integrado como sistema visual por
-> defecto en `v0.2.0-preview42` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las
-> ISO anteriores hasta la `v0.2.0-preview32` inclusive traían el sistema de
+> defecto en `v0.2.0` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las ISO
+> anteriores hasta la `v0.2.0-preview32` inclusive traían el sistema de
 > apariencia previo. Varias superficies de la shell siguen recibiendo ajustes;
 > esta página describe lo que ya está publicado.
 

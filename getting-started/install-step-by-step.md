@@ -2,16 +2,15 @@
 
 HorneroOS is an operating system for everyday use: used and
 maintained daily, with concrete, declared limitations. This guide
-installs the published ISO on a real machine or a virtual machine.
-The ISO file keeps its published name; that name is an artifact
-name, not a statement about how you may use the system day to day.
+installs the published `v0.2.0` offline-capable ISO on a real machine or a
+virtual machine.
 
 ## Before you start
 
 - Back up anything on the target disk you want to keep. Confirming
   a partition operation in the installer can erase data.
 - Both UEFI and Legacy BIOS firmware are validated on the
-  `v0.2.0-preview42` ISO in KVM, alongside daily production use on
+  `v0.2.0` ISO in KVM, alongside daily production use on
   physical workstations. Prefer UEFI on modern hardware when available.
   See [Hardware: tested and untested](../hardware/tested-and-untested.md).
 - LUKS full-disk encryption and copy-to-RAM are available in the
