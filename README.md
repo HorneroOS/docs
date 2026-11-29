@@ -10,12 +10,13 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 
 > HorneroOS is an Arch-based, Wayland-first operating-system family used
 > daily in production across multiple physical workstations and validated in
-> full UEFI and Legacy BIOS KVM. **Desktop**, **Studio**, and **Gaming** are
-> **Supported** editions with **Hyprland** (default) and **Niri** as
-> supported Wayland compositors. The signed **`v0.2.0`** release ships both an
-> offline-capable live & installable ISO and a preinstalled Desktop QCOW2;
-> **Server**, **Agents**, **Labwc**, and full OS root rollback remain
-> **Planned**. The [release page](https://horneroos.com/releases) and
+> UEFI KVM (live + unencrypted install) and Legacy BIOS live boot. **Desktop**,
+> **Studio**, and **Gaming** are **Supported** editions with **Hyprland**
+> (default) and **Niri** as supported Wayland compositors. The signed
+> **`v0.2.0`** release ships both an offline-capable live & installable ISO
+> and a preinstalled Desktop QCOW2; **Server**, **Agents**, **Labwc**, and
+> full OS root rollback remain **Planned**. The
+> [release page](https://horneroos.com/releases) and
 > [installation status](https://horneroos.com/install) track live
 > availability.
 
@@ -25,7 +26,9 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | --- | --- |
 | Understand release and installation status | [Getting started](getting-started/README.md) |
 | Follow the external-user onboarding, launch & triage guide | [Public launch guide](getting-started/public-preview-launch-guide.md) |
-| Review the v0.2.0 launch announcement & YouTube checklist | [v0.2.0 release announcement](releases/v0.2.0-preview42-announcement-draft.md) |
+| Switch from Omarchy, CachyOS, Bazzite, COSMIC, or Ubuntu | [Migrating from Linux](getting-started/migrating-from-linux.md) |
+| Switch from macOS or Windows | [Migrating from macOS and Windows](getting-started/migrating-from-macos-windows.md) |
+| Review the v0.2.0 launch announcement & YouTube checklist | [v0.2.0 release announcement](releases/v0.2.0-announcement.md) |
 | Try HorneroOS in a browser, VM, or Live USB | [Try without installing](getting-started/try-horneroos.md) |
 | Evaluate Playground cloud hosting or deploy it | [Infrastructure](infrastructure/README.md) · [Cloud decision kit](infrastructure/cloud-provider-decision-kit.md) |
 | Record HorneroOS demos and YouTube videos | [Studio and media production](studio/README.md) · [YouTube workflow](studio/youtube-production-workflow.md) |

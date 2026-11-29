@@ -3,14 +3,15 @@
 ## Know what is available
 
 HorneroOS is used daily in production across physical workstations and
-validated in full UEFI and Legacy BIOS KVM. The current signed release is
-**`v0.2.0`** (`x86_64`), which ships two official signed artifacts from
+validated in KVM. The current signed release is **`v0.2.0`** (`x86_64`), which
+ships two official signed artifacts from
 [horneroos.com/install](https://www.horneroos.com/install) and the
 [v0.2.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
 - **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
-  UEFI + Legacy BIOS, validated on physical hardware & KVM):** Installs
-  HorneroOS **Desktop**, **Studio**, or **Gaming** with selectable creative
+  UEFI validated on physical hardware & KVM; Legacy BIOS live boot menu
+  validated in KVM):** Installs HorneroOS **Desktop**, **Studio**, or **Gaming**
+  with selectable creative
   specializations, the 1,107-package `offline-repo`, **Hornero Signal**,
   **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**, and **Calamares
   `3.4.3`** (`v0.2.0` branding).
@@ -45,7 +46,7 @@ sha256sum -c horneroos-2026.11-x86_64.iso.sha256
 
 ## Requirements and limits
 
-- `x86_64` machine or VM; UEFI or Legacy BIOS firmware.
+- `x86_64` machine or VM; UEFI firmware (preferred) or Legacy BIOS.
 - The ISO installs with **Calamares 3.4.3** (Signal Night chrome). Disk
   layout and encryption (LUKS) are chosen during installation; nothing is
   preselected, and confirming a partition operation can erase data.
@@ -56,9 +57,13 @@ sha256sum -c horneroos-2026.11-x86_64.iso.sha256
   compositor-specific capability differences). **Server**, **Agents**, and
   **Labwc** remain **Planned** with no bootable images.
 - **Validation scope:** HorneroOS runs daily in production across multiple
-  physical workstations, and `v0.2.0` passed both UEFI and Legacy BIOS KVM
-  validation plus physical-hardware verification. Specialized per-hardware
-  per-hardware checks (individual GPU/audio/handheld rigs) are tracked in
+  physical workstations. On `v0.2.0`, **UEFI live boot**, **UEFI unencrypted
+  Calamares install (KVM + physical hardware)**, and the **Legacy BIOS live
+  boot menu (KVM)** are validated (alongside E2E UEFI KVM validation of the
+  preinstalled Desktop QCOW2). **Automated Legacy BIOS Calamares install and
+  LUKS full-disk encryption remain unvalidated/advanced paths**—test in a VM or
+  on a machine you can reinstall first. Specialized per-hardware checks
+  (individual GPU/audio/handheld rigs) are tracked in
   [Tested and untested](../hardware/tested-and-untested.md); full OS root
   rollback remains **Planned**
   ([Updates and recovery](../desktop/updates-and-rollback.md)).
@@ -85,15 +90,25 @@ Linux system](install-on-arch.md) for the packages, the missing-only
 first-time setup and the rollback path. Do not treat a bare package
 list, a dotfiles checkout, or an old wiki page as an installer.
 
-## Explore before installing
+## Explore and migrate before installing
 
 - Start with the [Public launch guide](public-preview-launch-guide.md)
   for Windows, macOS (Apple Silicon caveats), and Arch Linux paths, known
   limitations, practical troubleshooting, and hardware/security reporting.
+- **Switching from another Linux distribution:** Read
+  [Migrating from another Linux distribution](migrating-from-linux.md) for
+  Omarchy, CachyOS, Bazzite, Pop!_OS COSMIC, and Ubuntu/Debian package
+  equivalents, Hyprland/Niri keybinds, and safe dotfile seeding with
+  `/usr/share/hornero/seed-user.sh`.
+- **Switching from macOS or Windows:** Read
+  [Migrating from macOS and Windows](migrating-from-macos-windows.md) for
+  Super-key muscle memory, BitLocker/Secure Boot/dual-boot caveats,
+  NTFS/exFAT drives, Steam/Proton, and Creative Studio alternatives.
 - Follow [Try HorneroOS without installing](try-horneroos.md) for browser
   Playground sessions, local virtual machines, Live USB, and Presenter Mode.
-- Review the [v0.2.0 release announcement](../releases/v0.2.0-preview42-announcement-draft.md)
-  for launch highlights and the YouTube demonstration checklist.
+- Review the [v0.2.0 release announcement](../releases/v0.2.0-announcement.md)
+  for launch highlights, verified artifacts, and the YouTube demonstration
+  checklist.
 - See real product captures in the [Showroom](https://horneroos.com/showroom/).
 - Compare the available [themes](https://horneroos.com/themes/)
   and [bar layouts](https://horneroos.com/layouts/).
@@ -106,10 +121,21 @@ Work through [Installing HorneroOS step by step](install-step-by-step.md)
 for the installer choices in order, then
 [Post-install: your first session](../applications/post-install-first-steps.md).
 
-Systems installed from v0.2.0-preview24 need a one-time manual
-migration before normal updates work; follow
-[Upgrading an existing preview24 installation](upgrading-from-preview24.md).
 Follow the release notes for changes to package availability. Use the
 [HorneroOS/installer issue chooser](https://github.com/HorneroOS/installer/issues/new/choose)
-for installation failures and the owning repository's tracker for
-post-install problems.
+for installation failures, the
+[Hardware Compatibility Report form](https://github.com/HorneroOS/hornero/issues/new?template=hardware-report.yml)
+for hardware results, and the owning repository's tracker for post-install
+problems.
+
+## Historical / Legacy pre-release upgrades
+
+Only needed if you are maintaining an older pre-release installation from
+before `v0.2.0`:
+
+- Systems installed from `v0.2.0-preview24` need a one-time manual migration
+  before normal updates work:
+  [Upgrading an existing preview24 installation](upgrading-from-preview24.md).
+- Systems moving from preview25–preview28 (or post-preview24 migration) to
+  `v0.2.0-preview29`:
+  [Upgrading an existing installation to preview29](upgrading-to-preview29.md).

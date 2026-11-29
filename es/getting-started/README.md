@@ -7,16 +7,17 @@ Guía de instalación en orden:
 ## Sabé qué hay disponible
 
 HorneroOS se usa a diario en producción en múltiples estaciones de trabajo
-físicas y está validado en KVM con UEFI y Legacy BIOS. La release firmada actual
-es **`v0.2.0`** (`x86_64`), que publica dos artefactos oficiales firmados en
+físicas y está validado en KVM. La release firmada actual es **`v0.2.0`**
+(`x86_64`), que publica dos artefactos oficiales firmados en
 [horneroos.com/install](https://www.horneroos.com/install) y en la
 [release v0.2.0](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
 - **ISO oficial Live e instalable con soporte offline (`6.55 GiB` / `7.0 GB`,
-  UEFI + Legacy BIOS, validada en hardware físico y KVM):** Instala HorneroOS
-  **Desktop**, **Studio** o **Gaming** con especializaciones creativas a
-  elección, el repositorio `offline-repo` de 1.107 paquetes, **Hornero Signal**,
-  **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)** y **Calamares
+  UEFI validado en hardware físico y KVM; menú de arranque live Legacy BIOS
+  validado en KVM):** Instala HorneroOS **Desktop**, **Studio** o **Gaming** con
+  especializaciones creativas
+  a elección, el repositorio `offline-repo` de 1.107 paquetes, **Hornero
+  Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)** y **Calamares
   `3.4.3`** (branding `v0.2.0`).
   - URL:
     `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
@@ -50,7 +51,7 @@ sha256sum -c horneroos-2026.11-x86_64.iso.sha256
 
 ## Requisitos y límites
 
-- Máquina o VM `x86_64`; firmware UEFI o Legacy BIOS.
+- Máquina o VM `x86_64`; firmware UEFI (preferido) o Legacy BIOS.
 - La ISO instala con **Calamares 3.4.3** (estética Signal Night). El esquema de
   disco y el cifrado (LUKS) se eligen durante la instalación; nada viene
   preseleccionado, y confirmar una operación de particiones puede borrar datos.
@@ -61,9 +62,14 @@ sha256sum -c horneroos-2026.11-x86_64.iso.sha256
   para las diferencias puntuales de capacidades). **Server**, **Agents** y
   **Labwc** siguen **Planificados** sin imágenes booteables.
 - **Alcance validado:** HorneroOS corre a diario en producción en múltiples
-  estaciones físicas, y `v0.2.0` aprobó validación en KVM UEFI y Legacy BIOS
-  además de verificación en hardware físico. Las pruebas específicas por
-  específicas por dispositivo (GPU/audio/handheld puntuales) se siguen en
+  estaciones físicas. En `v0.2.0` están validados el **arranque live UEFI**, la
+  **instalación Calamares UEFI sin cifrar (KVM y hardware físico)** y el
+  **menú de arranque live Legacy BIOS (KVM)** (junto con la validación E2E en
+  KVM UEFI de la QCOW2 preinstalada de Desktop). La **instalación automatizada
+  de Calamares en Legacy BIOS y el cifrado completo LUKS siguen como rutas sin
+  validar / avanzadas**: probalo primero en VM o en un equipo que puedas
+  reinstalar. Las pruebas específicas por dispositivo (GPU/audio/handheld
+  puntuales) se siguen en
   [Probado y no probado](../hardware/tested-and-untested.md); el rollback
   completo de raíz del SO sigue **Planificado**
   ([Actualizaciones y recuperación](../desktop/updates-and-rollback.md)).
@@ -92,17 +98,27 @@ configuración inicial que nunca sobrescribe y el camino de vuelta. No
 trates una lista pelada de paquetes, un checkout de dotfiles ni una
 página vieja de wiki como si fueran un instalador.
 
-## Explorá antes de instalar
+## Explorá y migrá antes de instalar
 
 - Empezá por la
   [Guía de lanzamiento público](public-preview-launch-guide.md)
   para caminos en Windows, macOS (advertencias de Apple Silicon) y Arch Linux,
   limitaciones honestas, diagnóstico práctico y reportes de hardware/seguridad.
+- **Si venís de otra distribución Linux:** Leé
+  [Migrar desde otra distribución Linux](migrating-from-linux.md) con
+  equivalencias de paquetes para Omarchy, CachyOS, Bazzite, Pop!_OS COSMIC y
+  Ubuntu/Debian, atajos Hyprland/Niri y sembrado seguro de dotfiles con
+  `/usr/share/hornero/seed-user.sh`.
+- **Si venís de macOS o Windows:** Leé
+  [Migrar desde macOS y Windows](migrating-from-macos-windows.md) con memoria
+  muscular de la tecla `Super`, cuidados con BitLocker/Secure Boot/dual-boot,
+  discos NTFS/exFAT, Steam/Proton y alternativas creativas Studio.
 - Seguí [Probá HorneroOS sin instalar](try-horneroos.md) para sesiones en el
   navegador, máquinas virtuales locales, Live USB y modo presentador.
 - Revisá el
-  [Anuncio de lanzamiento v0.2.0](../releases/v0.2.0-preview42-announcement-draft.md)
-  con lo más destacado del lanzamiento y el checklist de video para YouTube.
+  [Anuncio de lanzamiento v0.2.0](../releases/v0.2.0-announcement.md)
+  con lo más destacado del lanzamiento, artefactos verificados y el checklist
+  de video para YouTube.
 - Mirá capturas reales del producto en el [Showroom](https://horneroos.com/showroom/).
 - Compará los [temas](https://horneroos.com/themes/)
   y los [layouts de barra](https://horneroos.com/layouts/)
@@ -113,11 +129,21 @@ página vieja de wiki como si fueran un instalador.
 
 ## Después de instalar
 
-Los sistemas instalados desde v0.2.0-preview24 necesitan una migración
-manual única antes de que las actualizaciones normales funcionen; seguí
-[Actualizar una instalación preview24 existente](upgrading-from-preview24.md).
-Seguí las notas de release para los cambios en la disponibilidad de
-paquetes. Usá el
+Seguí las notas de release para los cambios en la disponibilidad de paquetes.
+Usá el
 [selector de issues de HorneroOS/installer](https://github.com/HorneroOS/installer/issues/new/choose)
-para fallos de instalación y el tracker del repositorio dueño para
+para fallos de instalación, el
+[formulario de Reporte de compatibilidad de hardware](https://github.com/HorneroOS/hornero/issues/new?template=hardware-report.yml)
+para resultados en equipos reales y el tracker del repositorio dueño para
 problemas post-instalación.
+
+## Actualizaciones históricas / pre-release heredadas
+
+Solo necesario si mantenés una instalación previa a `v0.2.0`:
+
+- Los sistemas instalados desde `v0.2.0-preview24` necesitan una migración
+  manual única antes de que las actualizaciones normales funcionen:
+  [Actualizar una instalación preview24 existente](upgrading-from-preview24.md).
+- Sistemas que pasan de preview25–preview28 (o tras migrar desde preview24) a
+  `v0.2.0-preview29`:
+  [Actualizar una instalación existente a preview29](upgrading-to-preview29.md).

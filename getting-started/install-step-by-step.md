@@ -9,13 +9,15 @@ virtual machine.
 
 - Back up anything on the target disk you want to keep. Confirming
   a partition operation in the installer can erase data.
-- Both UEFI and Legacy BIOS firmware are validated on the
-  `v0.2.0` ISO in KVM, alongside daily production use on
-  physical workstations. Prefer UEFI on modern hardware when available.
-  See [Hardware: tested and untested](../hardware/tested-and-untested.md).
-- LUKS full-disk encryption and copy-to-RAM are available in the
-  installer; note that encrypted and per-device hardware combinations
-  still benefit from checking your target machine in Live mode first.
+- **Validation scope (`v0.2.0` ISO):** **UEFI live boot**, **UEFI unencrypted
+  Calamares install (KVM + physical hardware)**, and the **Legacy BIOS live
+  boot menu (KVM)** are validated. **Automated Legacy BIOS Calamares install
+  and LUKS full-disk encryption remain unvalidated/advanced paths**—if your
+  setup depends on them, test in a VM or on a machine you can reinstall first.
+  Prefer UEFI on modern hardware when available. See
+  [Hardware: tested and untested](../hardware/tested-and-untested.md).
+- LUKS full-disk encryption and copy-to-RAM are selectable in the installer;
+  check your target machine in Live mode first before committing changes.
 
 ## Download and verify
 
@@ -45,9 +47,10 @@ the VMD/RST note in [Troubleshooting](../troubleshooting/README.md).
    supported as a scrolling Wayland compositor option (see
    [Wayland compositors](../desktop/compositors.md) for capability
    differences).
-4. Disk: prefer a whole-disk or manual layout you understand over
-   an alongside/resize option you have not backed up. LUKS
-   full-disk encryption is optional and selected during partitioning.
+4. Disk: prefer a whole-disk or manual unencrypted UEFI layout you understand
+   over an alongside/resize option you have not backed up. LUKS full-disk
+   encryption is optional and selectable during partitioning, but remains an
+   unvalidated/advanced path on the `v0.2.0` ISO.
 5. User: create your everyday account and a strong password. That
    account is the one you will update and configure from.
 
