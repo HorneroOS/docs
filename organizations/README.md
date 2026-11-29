@@ -168,7 +168,7 @@ ergonomics**:
     ([Wayland compositors](../desktop/compositors.md))
   - **Theme:** Any of the 24 **Hornero Signal** themes or **Hornero Chromatic**
     palettes ([Appearance](../desktop/appearance.md))
-  - **Bar layout:** Any of the 14 **Hornero Shell** presets such as Cockpit,
+  - **Bar layout:** Any of the 16 **Hornero Shell** presets such as Cockpit,
     Hornero Left, Hornero Right, Horizon, or Minimal Top
     ([Bar layouts](../desktop/layouts.md))
   - **Personal apps:** Any personal application permitted under the
@@ -224,10 +224,10 @@ installation runs:
 horneroctl store policy show --json
 
 # Restrict to Official and Verified Flathub entries
-horneroctl store policy set --mode verified-only --yes
+horneroctl store policy set --verified-only true --yes
 
 # Restrict to OSI/FSF-approved open-source licenses
-horneroctl store policy set --mode open-source-only --yes
+horneroctl store policy set --open-source-only true --yes
 
 # Allow explicit sources only (blocks AUR and unverified Flathub)
 horneroctl store policy set \

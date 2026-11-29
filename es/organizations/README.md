@@ -182,7 +182,7 @@ organización** de la **ergonomía personal**:
     desplazables ([Compositores Wayland](../desktop/compositors.md))
   - **Tema:** Cualquiera de los 24 temas **Hornero Signal** o paletas de
     **Hornero Chromatic** ([Apariencia](../desktop/appearance.md))
-  - **Layout de barra:** Cualquiera de los 14 presets de **Hornero Shell** como
+  - **Layout de barra:** Cualquiera de los 16 presets de **Hornero Shell** como
     Cockpit, Hornero Left, Hornero Right, Horizon o Minimal Top
     ([Layouts](../desktop/layouts.md))
   - **Apps personales:** Cualquier aplicación personal permitida por la
@@ -239,10 +239,10 @@ corra cualquier instalación:
 horneroctl store policy show --json
 
 # Restringir a entradas Oficial y Flathub Verificado
-horneroctl store policy set --mode verified-only --yes
+horneroctl store policy set --verified-only true --yes
 
 # Restringir a licencias de código abierto aprobadas por OSI/FSF
-horneroctl store policy set --mode open-source-only --yes
+horneroctl store policy set --open-source-only true --yes
 
 # Permitir solo fuentes explícitas (bloquea AUR y Flathub sin verificar)
 horneroctl store policy set \
