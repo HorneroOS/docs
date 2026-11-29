@@ -10,14 +10,17 @@ máquina real o virtual.
 - Respaldá todo lo que quieras conservar del disco destino.
   Confirmar una operación de particionado en el instalador puede
   borrar datos.
-- Tanto UEFI como Legacy BIOS están validados en KVM sobre la ISO
-  `v0.2.0`, junto con el uso diario en producción sobre
-  estaciones físicas. Preferí UEFI en hardware moderno cuando esté
-  disponible. Mirá
+- **Alcance validado (ISO `v0.2.0`):** Están validados el **arranque live
+  UEFI**, la **instalación Calamares UEFI sin cifrar (KVM y hardware físico)**
+  y el **menú de arranque live en Legacy BIOS (KVM)**. La **instalación
+  automatizada de Calamares en Legacy BIOS y el cifrado completo LUKS siguen
+  como rutas sin validar / avanzadas**: si tu equipo depende de eso, probalo
+  primero en una VM o en un equipo que puedas reinstalar. Preferí UEFI en
+  hardware moderno cuando esté disponible. Mirá
   [Hardware: probado y no probado](../hardware/tested-and-untested.md).
-- El cifrado completo con LUKS y copy-to-RAM están disponibles en el
-  instalador; probá siempre tu equipo en modo Live primero si tenés
-  hardware particular.
+- El cifrado completo con LUKS y copy-to-RAM se pueden elegir en el
+  instalador; probá siempre tu equipo en modo Live primero antes de confirmar
+  cambios en el disco.
 
 ## Descargar y verificar
 
@@ -47,9 +50,10 @@ en [Solución de problemas](../troubleshooting/README.md).
    soportado como opción de compositor Wayland con columnas desplazables
    (mirá [Compositores Wayland](../desktop/compositors.md) para ver las
    diferencias de capacidades).
-4. Disco: preferí todo el disco o un esquema manual que entiendas
-   antes que una opción alongside/resize sin respaldo. El cifrado
-   completo con LUKS es opcional y se elige durante el particionado.
+4. Disco: preferí todo el disco o un esquema UEFI sin cifrar que entiendas
+   antes que una opción alongside/resize sin respaldo. El cifrado completo
+   con LUKS es opcional durante el particionado, pero sigue siendo una ruta
+   sin validar / avanzada sobre la ISO `v0.2.0`.
 5. Usuario: creá tu cuenta de todos los días con una contraseña
    fuerte. Con esa cuenta vas a actualizar y configurar.
 
