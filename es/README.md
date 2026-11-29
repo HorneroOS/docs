@@ -33,6 +33,7 @@ implementación quedan en los repositorios de la
 | Migrar desde macOS o Windows | [Migrar desde macOS y Windows](getting-started/migrating-from-macos-windows.md) |
 | Revisar el anuncio de v0.2.0 y checklist de YouTube | [Anuncio de lanzamiento v0.2.0](releases/v0.2.0-announcement.md) |
 | Probar HorneroOS en navegador, VM o Live USB | [Probar sin instalar](getting-started/try-horneroos.md) |
+| Adoptar HorneroOS en un equipo u organización | [HorneroOS para Organizaciones](organizations/README.md) · [Resumen web](https://www.horneroos.com/organizations/) |
 | Evaluar hosting cloud del Playground o desplegarlo | [Infraestructura](infrastructure/README.md) · [Kit de decisión cloud](infrastructure/cloud-provider-decision-kit.md) |
 | Grabar demos y videos de HorneroOS para YouTube | [Studio y producción](studio/README.md) · [Flujo YouTube](studio/youtube-production-workflow.md) |
 | Armar VMs QCOW2, capturas o entender los niveles CI | [Infraestructura para contribuir](contributing/README.md) · [Estaciones virtuales](contributing/virtual-workstations-and-screenshots.md) |
@@ -79,6 +80,9 @@ copia.
 
 - [Primeros pasos](getting-started/README.md) — estado de releases y una
   primera mirada segura.
+- [HorneroOS para Organizaciones](organizations/README.md) — adoptá el upstream
+  compartido de HorneroOS con un overlay organizacional, políticas, manifiestos
+  por equipo y perfiles.
 - [Desktop](desktop/README.md) — apariencia, fondos, layouts, compositores
   y atajos.
 - [Hornero Signal](desktop/hornero-signal.md) — el lenguaje visual de

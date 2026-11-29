@@ -106,6 +106,11 @@ list, a dotfiles checkout, or an old wiki page as an installer.
   NTFS/exFAT drives, Steam/Proton, and Creative Studio alternatives.
 - Follow [Try HorneroOS without installing](try-horneroos.md) for browser
   Playground sessions, local virtual machines, Live USB, and Presenter Mode.
+- **Adopting across a team or organization:** Read
+  [HorneroOS for Organizations](../organizations/README.md) (and the
+  [web overview](https://www.horneroos.com/en/organizations/)) to roll out
+  shared upstream HorneroOS via `HorneroOS/org-template` without maintaining a
+  private OS fork.
 - Review the [v0.2.0 release announcement](../releases/v0.2.0-announcement.md)
   for launch highlights, verified artifacts, and the YouTube demonstration
   checklist.
