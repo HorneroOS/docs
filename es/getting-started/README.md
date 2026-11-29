@@ -115,6 +115,11 @@ página vieja de wiki como si fueran un instalador.
   discos NTFS/exFAT, Steam/Proton y alternativas creativas Studio.
 - Seguí [Probá HorneroOS sin instalar](try-horneroos.md) para sesiones en el
   navegador, máquinas virtuales locales, Live USB y modo presentador.
+- **Si adoptás HorneroOS en un equipo u organización:** Leé
+  [HorneroOS para Organizaciones](../organizations/README.md) (y el
+  [resumen web](https://www.horneroos.com/organizations/)) para desplegar el
+  upstream compartido con `HorneroOS/org-template` sin mantener un fork privado
+  del SO.
 - Revisá el
   [Anuncio de lanzamiento v0.2.0](../releases/v0.2.0-announcement.md)
   con lo más destacado del lanzamiento, artefactos verificados y el checklist

@@ -30,6 +30,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Switch from macOS or Windows | [Migrating from macOS and Windows](getting-started/migrating-from-macos-windows.md) |
 | Review the v0.2.0 launch announcement & YouTube checklist | [v0.2.0 release announcement](releases/v0.2.0-announcement.md) |
 | Try HorneroOS in a browser, VM, or Live USB | [Try without installing](getting-started/try-horneroos.md) |
+| Roll out HorneroOS across a team or organization | [HorneroOS for Organizations](organizations/README.md) · [Web overview](https://www.horneroos.com/en/organizations/) |
 | Evaluate Playground cloud hosting or deploy it | [Infrastructure](infrastructure/README.md) · [Cloud decision kit](infrastructure/cloud-provider-decision-kit.md) |
 | Record HorneroOS demos and YouTube videos | [Studio and media production](studio/README.md) · [YouTube workflow](studio/youtube-production-workflow.md) |
 | Build official QCOW2 VMs, screenshots, or release CI | [Contributing infrastructure](contributing/README.md) · [Virtual workstations](contributing/virtual-workstations-and-screenshots.md) |
@@ -77,6 +78,9 @@ content; the website does not maintain a second copy.
 
 - [Getting started](getting-started/README.md) — release status and a safe
   first look.
+- [HorneroOS for Organizations](organizations/README.md) — adopt shared
+  upstream HorneroOS with an organization overlay, policies, team manifests,
+  and profiles.
 - [Desktop](desktop/README.md) — appearance, wallpaper, layouts, compositors,
   and shortcuts.
 - [Hornero Signal](desktop/hornero-signal.md) — the HorneroOS visual
