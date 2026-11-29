@@ -30,12 +30,14 @@ HorneroOS. Elegí la opción más segura en
 - **Live USB en hardware `x86_64` real:** Prueba Wi-Fi, Bluetooth, audio y
   pantallas reales en RAM sin tocar tus discos internos salvo que confirmes el
   particionado en Calamares.
-  - **Verificación y grabación USB en Windows:** Verificá el SHA-256 en
+  - **Verificación y grabación USB en Windows:** Imprimí el hash SHA-256 en
     PowerShell con `CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256` y
+    comparalo contra el checksum `.sha256` publicado (`f2c6f8b5...`); luego
     grabá con **Rufus** en **modo imagen DD** (nunca modo ISO) o con
     **balenaEtcher**.
-  - **Verificación en macOS (Intel):** Verificá el SHA-256 en Terminal con
-    `shasum -a 256 horneroos-2026.11-x86_64.iso`.
+  - **Verificación en macOS (Intel):** Imprimí el hash SHA-256 en Terminal con
+    `shasum -a 256 horneroos-2026.11-x86_64.iso` y comparalo contra el checksum
+    `.sha256` publicado antes de grabar.
 
 Las URLs oficiales, checksums SHA-256 y verificación GPG están en
 [Primeros pasos](README.md).
@@ -105,8 +107,9 @@ Antes de arrancar un Live USB o instalar junto a Windows en una PC `x86_64`:
   `exFAT` (con `exfatprogs`) y `NTFS` (con el driver de kernel `ntfs3`) para
   leer y copiar archivos personales.
 - **Advertencia sobre NTFS sucio:** Si Windows hibernó o usó Inicio rápido sobre
-  una partición NTFS, Linux niega la escritura (o monta en solo lectura) para
-  evitar corrupción. Hacé siempre un apagado o reinicio limpio desde Windows.
+  un volumen NTFS, queda marcado como sucio y el driver del kernel (`ntfs3`)
+  rechaza la escritura (o monta en solo lectura) para evitar corrupción. Hacé
+  siempre un apagado o reinicio completo desde Windows.
 - **No pongas bibliotecas Linux de Steam en NTFS:** Los permisos Unix y los
   symlinks de prefijos Proton fallan o se degradan mal en NTFS. Formateá tu
   partición Linux de juegos/datos en `ext4` o `Btrfs`.
@@ -116,12 +119,17 @@ Antes de arrancar un Live USB o instalar junto a Windows en una PC `x86_64`:
 Instalar la edición **Gaming** (o verificar luego una instalación Desktop) te da
 una base lista sin wrappers extraños:
 
-- **Chequeá el estado Gaming en cualquier momento:**
+- **Chequeá la disponibilidad Gaming (solo lectura) y opciones de lanzamiento:**
 
   ```sh
   horneroctl gaming doctor
-  horneroctl mode set gaming
   horneroctl gaming launch-options
+  ```
+
+- **Activá el modo Gaming cuando vayas a jugar:**
+
+  ```sh
+  horneroctl mode set gaming
   ```
 
 - **Steam y Proton:** Instalá Steam desde **Hornero Apps** (`horneroctl store`)

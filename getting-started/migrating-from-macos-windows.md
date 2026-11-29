@@ -29,12 +29,14 @@ desktop. Pick the safest option in [Try without installing](try-horneroos.md):
 - **Live USB on real `x86_64` hardware:** Tests real Wi-Fi, Bluetooth, audio,
   and displays in RAM without touching internal drives unless you confirm
   partitioning in Calamares.
-  - **Windows ISO verification & USB writing:** Verify SHA-256 in PowerShell
-    with `CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256`, then flash
-    with **Rufus** in **DD Image mode** (never ISO Image mode) or
+  - **Windows ISO verification & USB writing:** Print the SHA-256 hash in
+    PowerShell with `CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256`
+    and compare it against the published `.sha256` checksum (`f2c6f8b5...`),
+    then flash with **Rufus** in **DD Image mode** (never ISO Image mode) or
     **balenaEtcher**.
-  - **macOS (Intel) ISO verification:** Verify SHA-256 in Terminal with
-    `shasum -a 256 horneroos-2026.11-x86_64.iso`.
+  - **macOS (Intel) ISO verification:** Print the SHA-256 hash in Terminal with
+    `shasum -a 256 horneroos-2026.11-x86_64.iso` and compare it against the
+    published `.sha256` checksum before flashing.
 
 Full download URLs, SHA-256 checksums, and GPG verification live in
 [Getting started](README.md).
@@ -100,8 +102,9 @@ Before booting a Live USB or installing alongside Windows on an `x86_64` PC:
   (via `exfatprogs`) and `NTFS` (via the Linux kernel `ntfs3` driver) for
   reading and copying personal files.
 - **Dirty NTFS warning:** If Windows hibernated or used Fast Startup on an NTFS
-  partition, Linux refuses write access (or mounts read-only) to prevent
-  corruption. Always perform a full Windows restart/shutdown first.
+  volume, the dirty-volume flag stays set and Linux (`ntfs3`) refuses
+  read-write mounting or falls back to read-only to prevent corruption. Always
+  perform a full Windows shutdown or restart first.
 - **Do not run Linux Steam libraries from NTFS:** File permissions and Proton
   prefix symlinks break or degrade badly on NTFS. Format your Linux game/data
   partition as `ext4` or `Btrfs`.
@@ -111,12 +114,17 @@ Before booting a Live USB or installing alongside Windows on an `x86_64` PC:
 Installing from the **Gaming** edition (or configuring Desktop later) gives you
 a ready baseline without third-party driver wrappers:
 
-- **Check gaming readiness anytime:**
+- **Check gaming readiness (read-only) and launch options:**
 
   ```sh
   horneroctl gaming doctor
-  horneroctl mode set gaming
   horneroctl gaming launch-options
+  ```
+
+- **Switch to Gaming mode when playing:**
+
+  ```sh
+  horneroctl mode set gaming
   ```
 
 - **Steam & Proton:** Install Steam via **Hornero Apps** (`horneroctl store`)

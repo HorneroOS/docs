@@ -13,8 +13,9 @@ físicas y está validado en KVM. La release firmada actual es **`v0.2.0`**
 [release v0.2.0](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
 - **ISO oficial Live e instalable con soporte offline (`6.55 GiB` / `7.0 GB`,
-  arranque UEFI + Legacy BIOS, validada en hardware físico y KVM):** Instala
-  HorneroOS **Desktop**, **Studio** o **Gaming** con especializaciones creativas
+  UEFI validado en hardware físico y KVM; menú de arranque live Legacy BIOS
+  validado en KVM):** Instala HorneroOS **Desktop**, **Studio** o **Gaming** con
+  especializaciones creativas
   a elección, el repositorio `offline-repo` de 1.107 paquetes, **Hornero
   Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)** y **Calamares
   `3.4.3`** (branding `v0.2.0`).

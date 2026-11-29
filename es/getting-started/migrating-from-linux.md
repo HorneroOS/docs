@@ -5,7 +5,7 @@ Esta guía ayuda a quienes vienen de **Omarchy**, **CachyOS**, **Bazzite**,
 `x86_64`)** sin perder sus flujos de trabajo ni adivinar qué cambió.
 
 > **Elegí tu camino de entrada:** Si ya corrés Arch Linux puro (`x86_64`) y
-> querés probar HorneroOS sin tocar el disco, usá el
+> querés probar HorneroOS sin reinstalar ni reparticionar el disco, usá el
 > [camino AUR sobre Arch existente](install-on-arch.md). Si venís de una
 > distro inmutable, basada en Debian o muy modificada, preferí una
 > [instalación limpia paso a paso desde la ISO](install-step-by-step.md) o
@@ -98,9 +98,10 @@ oficiales de proveedores y AUR opcional.
 ## Transición de atajos en Hyprland y Niri
 
 HorneroOS arranca por defecto en **Hyprland** (`Super` = tecla Windows/Meta) y
-soporta **Niri** como alternativa de columnas desplazables. Presioná
-**`Super + /`** en cualquier momento para abrir el **overlay interactivo de
-atajos**, o listalos con `horneroctl hardware keyboard keys`.
+soporta **Niri** como alternativa de columnas desplazables. En Hyprland,
+presioná **`Super + /`** en cualquier momento para abrir el **overlay
+interactivo de atajos**, o listalos con `horneroctl hardware keyboard keys` (en
+Niri, los atajos viven en `~/.config/niri/config.kdl`).
 
 <!-- markdownlint-disable MD013 -->
 
@@ -133,9 +134,13 @@ Omarchy, CachyOS o un Arch previo:
 1. **Hacé un respaldo antes de tocar nada:**
 
    ```sh
-   tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz \
-     ~/.config/hypr ~/.config/niri ~/.config/kitty ~/.config/ghostty \
-     ~/.config/environment.d ~/.zshrc 2>/dev/null
+   dirs=()
+   for p in ~/.config/hypr ~/.config/niri ~/.config/kitty \
+     ~/.config/ghostty ~/.config/environment.d ~/.zshrc; do
+     [ -e "$p" ] && dirs+=("$p")
+   done
+   [ "${#dirs[@]}" -gt 0 ] && \
+     tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz "${dirs[@]}"
    ```
 
 2. **Previsualizá el sembrado solo de faltantes con `seed-user.sh`:**

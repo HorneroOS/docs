@@ -96,9 +96,10 @@ official vendor channels, and opt-in AUR.
 ## Hyprland and Niri keybind transitions
 
 HorneroOS defaults to **Hyprland** (`Super` = Windows/Meta key) and supports
-**Niri** as an alternative scrolling compositor. Press **`Super + /`** at any
-time to open the live searchable **Keybinding overlay**, or list active binds
-with `horneroctl hardware keyboard keys`.
+**Niri** as an alternative scrolling compositor. On Hyprland, press
+**`Super + /`** at any time to open the live searchable **Keybinding overlay**,
+or list active binds with `horneroctl hardware keyboard keys` (on Niri, binds
+live in `~/.config/niri/config.kdl`).
 
 <!-- markdownlint-disable MD013 -->
 
@@ -131,9 +132,13 @@ CachyOS, or an existing Arch install:
 1. **Back up before touching anything:**
 
    ```sh
-   tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz \
-     ~/.config/hypr ~/.config/niri ~/.config/kitty ~/.config/ghostty \
-     ~/.config/environment.d ~/.zshrc 2>/dev/null
+   dirs=()
+   for p in ~/.config/hypr ~/.config/niri ~/.config/kitty \
+     ~/.config/ghostty ~/.config/environment.d ~/.zshrc; do
+     [ -e "$p" ] && dirs+=("$p")
+   done
+   [ "${#dirs[@]}" -gt 0 ] && \
+     tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz "${dirs[@]}"
    ```
 
 2. **Preview missing-only seeding with `seed-user.sh`:**

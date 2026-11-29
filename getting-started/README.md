@@ -9,8 +9,9 @@ ships two official signed artifacts from
 [v0.2.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
 - **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
-  UEFI + Legacy BIOS boot menu, validated on physical hardware & KVM):** Installs
-  HorneroOS **Desktop**, **Studio**, or **Gaming** with selectable creative
+  UEFI validated on physical hardware & KVM; Legacy BIOS live boot menu
+  validated in KVM):** Installs HorneroOS **Desktop**, **Studio**, or **Gaming**
+  with selectable creative
   specializations, the 1,107-package `offline-repo`, **Hornero Signal**,
   **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**, and **Calamares
   `3.4.3`** (`v0.2.0` branding).
