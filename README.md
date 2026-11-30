@@ -52,6 +52,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Understand editions and system boundaries | [Architecture](architecture/README.md) |
 | Build, test, or contribute | [Development](development/README.md) |
 | Write a shell extension | [Extensions 2.0 authoring guide](development/extensions.md) |
+| Author Hornero animations, shaders, or companions | [Motion system](development/motion-system.md) · [Motion ADR](architecture/adr-hornero-motion-system.md) |
 | Design an interface for HorneroOS | [Design language](development/design-language.md) |
 
 ![Keybindings overlay listing live Hyprland binds with search,

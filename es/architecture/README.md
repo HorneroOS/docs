@@ -34,6 +34,9 @@ registra qué revisiones de componentes se compusieron juntas.
 - [ADR: arquitectura de Hornero Welcome (en inglés)][adr-welcome] —
   dirección creativa Signal Flight, tokens de movimiento, vistas previas
   transaccionales y esquema v2.
+- [ADR: arquitectura del Sistema de Movimiento Hornero (en inglés)][adr-motion]
+  — lenguaje consolidado de movimiento, perfiles globales, shaders
+  `#version 440` y reglas de costo cero en reposo.
 - [Modelo de amenazas de Hornero Apps (en inglés)][tm-apps] —
   análisis STRIDE y política de cadena de suministro para Hornero Apps.
 - [ADR: arquitectura de Hornero Playground (en inglés)][adr-playground] —
@@ -64,6 +67,7 @@ Shell.
 
 [adr-apps]: ../../architecture/adr-hornero-apps.md
 [adr-welcome]: ../../architecture/adr-hornero-welcome.md
+[adr-motion]: ../../architecture/adr-hornero-motion-system.md
 [tm-apps]: ../../architecture/hornero-apps-threat-model.md
 [adr-playground]: ../../architecture/adr-hornero-playground.md
 [tm-playground]: ../../architecture/hornero-playground-threat-model.md

@@ -19,6 +19,9 @@ contributor instructions before editing.
   configuration, typed settings schema v2, capability model, versioning.
 - [Signal Visual Language](signal-visual-language.md) — bar anatomy, meters,
   framing, motion choreography, Cockpit Clear and per-preset art direction.
+- [Hornero Motion System](motion-system.md) — consolidated motion tokens,
+  profiles, wallpaper transitions, visualizers, `PluginKit` helpers, and
+  pixel-art companions.
 - [Visual quality audit](visual-quality-audit.md) — independent per-surface
   ratings, prioritised visual defects and the capture coverage gaps.
 - [Testing](testing.md) — select focused checks and graphical acceptance.
