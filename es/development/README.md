@@ -13,6 +13,9 @@ instrucciones para colaboradores de ese repositorio antes de editar.
   instancia.
 - [Lenguaje de diseño](design-language.md) — identidad de producto compartida,
   principios de interfaz y fuentes de diseño autorizadas entre repositorios.
+- [Sistema de Movimiento Hornero](motion-system.md) — tokens consolidados de
+  movimiento, perfiles, transiciones de fondo, visualizadores, helpers de
+  `PluginKit` y compañeros pixel-art.
 - [Contrato de interacción](interaction-contract.md),
   [RFC 0002: Hornero Chromatic](rfc-0002-hornero-chromatic.md),
   [estudio Cozy Hackerpunk](signal-cozy-hackerpunk-study.md) y

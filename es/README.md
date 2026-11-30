@@ -52,6 +52,7 @@ implementación quedan en los repositorios de la
 | Diagnosticar problemas de gráficos o dispositivos | [Hardware](hardware/README.md) · [Solución de problemas](troubleshooting/README.md) |
 | Entender las ediciones y los límites del sistema | [Arquitectura](architecture/README.md) |
 | Compilar, probar o contribuir | [Desarrollo](development/README.md) |
+| Crear animaciones, shaders o compañeros en Hornero | [Sistema de movimiento](development/motion-system.md) · [ADR de movimiento (en inglés)](../architecture/adr-hornero-motion-system.md) |
 | Diseñar una interfaz para HorneroOS | [Lenguaje de diseño](development/design-language.md) |
 
 ![Overlay de atajos de teclado con los binds vivos de Hyprland y

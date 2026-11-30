@@ -30,6 +30,9 @@ component revisions were composed together.
   architecture, rejected options, and provenance taxonomy.
 - [ADR: Hornero Welcome architecture](adr-hornero-welcome.md) — Signal Flight
   creative direction, motion tokens, live preview transactions, and v2 state.
+- [ADR: Hornero Motion System architecture](adr-hornero-motion-system.md) —
+  consolidated motion language, global profiles, `#version 440` shaders, and
+  zero-idle-cost lifecycle rules.
 - [Hornero Apps threat model](hornero-apps-threat-model.md) — STRIDE and
   supply-chain policy for Hornero Apps.
 - [ADR: Hornero Playground architecture](adr-hornero-playground.md) — dedicated
