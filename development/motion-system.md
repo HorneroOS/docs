@@ -28,14 +28,17 @@ stay capped at `90 ms`.
 | `quick` | `"quick"` | `90` | `45` | `0` | Hover tint, exit |
 | `brief` / `short` | `"short"` | `160` | `80` | `0` | Focus, scan-in |
 | `medium` | `"medium"` | `240` | `120` | `0` | Scene fade, OKLab |
-| `settleFast` | `"settleFast"` | `220` | `0` | `0` | Tabs, hover popout |
-| `settle` | `"settle"` | `320` | `0` | `0` | Popout morph |
+| `settleFast` | `"settleFast"` | `220` | `0` / `110`* | `0` | Tabs, hover |
+| `settle` | `"settle"` | `320` | `0` / `160`* | `0` | Popout morph |
 | `extended` / `long` | `"long"` | `360` | `180` | `0` | Drawer `sweep` |
 | `scan` | `"scan"` | `480` | `240` | `0` | Lock clock `sweep` |
 | `fade` | `"fade"` | `90` | `90` | `90` | Pure opacity fades |
 | `hoverOpenDelay` | — | `120` | `120` | `120` | Hover intent delay |
 | `hoverCloseGrace` | — | `240` | `240` | `240` | Trigger-gap grace |
 
+Note: At `reduced`, `Choreography.settle` and `Choreography.settleFast` resolve
+to `0 ms` (`morph` is disabled), while `Appearance.anim.durations` and
+`Theme.duration` halve them (`160 ms` and `110 ms`) with `standard` curves.
 `Choreography.qml` also defines editorial/welcome aliases at scale `1.0`:
 `instantMs` (`90`), `microMs` (`160`), `standardMs` (`240`), `sceneMs` (`320`),
 `arrivalMs` (`360`), `fadeIn` (`160`, `90` when `off`), and `reducedFadeMs`

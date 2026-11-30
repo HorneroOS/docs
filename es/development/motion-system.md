@@ -32,16 +32,19 @@ fundidos puros de opacidad quedan acotados a `90 ms`.
 | `quick` | `"quick"` | `90` | `45` | `0` | Tinte hover, salida |
 | `brief` / `short` | `"short"` | `160` | `80` | `0` | Foco, scan-in |
 | `medium` | `"medium"` | `240` | `120` | `0` | Fundido, OKLab |
-| `settleFast` | `"settleFast"` | `220` | `0` | `0` | Pestañas, hover |
-| `settle` | `"settle"` | `320` | `0` | `0` | Morph de popout |
+| `settleFast` | `"settleFast"` | `220` | `0` / `110`* | `0` | Pestañas, hover |
+| `settle` | `"settle"` | `320` | `0` / `160`* | `0` | Morph de popout |
 | `extended` / `long` | `"long"` | `360` | `180` | `0` | Barrido `sweep` |
 | `scan` | `"scan"` | `480` | `240` | `0` | Reloj de bloqueo |
 | `fade` | `"fade"` | `90` | `90` | `90` | Fundidos opacidad |
 | `hoverOpenDelay` | — | `120` | `120` | `120` | Demora de hover |
 | `hoverCloseGrace` | — | `240` | `240` | `240` | Gracia al salir |
 
-`Choreography.qml` también define alias editoriales y de Welcome a escala
-`1.0`: `instantMs` (`90`), `microMs` (`160`), `standardMs` (`240`), `sceneMs`
+Nota: En `reduced`, `Choreography.settle` y `Choreography.settleFast` resuelven
+a `0 ms` (`morph` desactivado), mientras `Appearance.anim.durations` y
+`Theme.duration` los reducen a la mitad (`160 ms` y `110 ms`) con curvas
+`standard`. `Choreography.qml` también define alias editoriales y de Welcome a
+escala `1.0`: `instantMs` (`90`), `microMs` (`160`), `standardMs` (`240`), `sceneMs`
 (`320`), `arrivalMs` (`360`), `fadeIn` (`160`, `90` en `off`) y
 `reducedFadeMs` (`90`).
 
