@@ -107,7 +107,7 @@ technical, creative, scientific, and general-purpose teams:
 - **Core tools:** Krita, GIMP, Inkscape, darktable, RawTherapee, and Scribus
   from official Arch repositories via declarative manifests.
 - **Visual & color discipline:** The [Hornero Signal](../desktop/hornero-signal.md)
-  system provides 24 contrast-checked palettes (including Signal High
+  system provides 25 contrast-checked palettes (including Signal High
   Contrast, Signal Day, and Signal Night) plus [Hornero Chromatic](../desktop/chromatic.md)
   with transactional rollback, while allowing each designer to choose tiling or
   scrolling window behavior.
@@ -166,7 +166,7 @@ ergonomics**:
 - **What each employee chooses freely:**
   - **Compositor:** **Hyprland** (default) or **Niri** scrolling compositor
     ([Wayland compositors](../desktop/compositors.md))
-  - **Theme:** Any of the 24 **Hornero Signal** themes or **Hornero Chromatic**
+  - **Theme:** Any of the 25 **Hornero Signal** themes or **Hornero Chromatic**
     palettes ([Appearance](../desktop/appearance.md))
   - **Bar layout:** Any of the 16 **Hornero Shell** presets such as Cockpit,
     Hornero Left, Hornero Right, Horizon, or Minimal Top

@@ -122,7 +122,7 @@ and baseline resolution (`1920×1080` at `60 FPS` unless marked Vertical):
 | # | Scenario ID | Title | Size | Len |
 | --- | --- | --- | --- | --- |
 | 1 | `yt-01-first-flight` | First Flight & Welcome | `1080p` | 3–4m |
-| 2 | `yt-02-signal-chromatic` | Signal & 24 Themes | `1080p` | 4–5m |
+| 2 | `yt-02-signal-chromatic` | Signal & 25 Themes | `1080p` | 4–5m |
 | 3 | `yt-03-hyprland-niri` | Hyprland + Niri Dual | `1080p` | 4–6m |
 | 4 | `yt-04-layouts-modes` | Bar Layouts & Modes | `1080p` | 3–4m |
 | 5 | `yt-05-hornero-apps` | Hornero Apps (`main`) | `1080p` | 3–5m |
