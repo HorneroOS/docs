@@ -53,6 +53,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Build, test, or contribute | [Development](development/README.md) |
 | Write a shell extension | [Extensions 2.0 authoring guide](development/extensions.md) |
 | Author Hornero animations, shaders, or companions | [Motion system](development/motion-system.md) · [Motion ADR](architecture/adr-hornero-motion-system.md) |
+| Use the Living Desktop: motion, wallpaper, media, Insights | [Living Desktop guide](desktop/living-desktop.md) |
 | Design an interface for HorneroOS | [Design language](development/design-language.md) |
 
 ![Keybindings overlay listing live Hyprland binds with search,

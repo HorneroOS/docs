@@ -33,7 +33,7 @@ outlines pass 3:1. Meaning is never carried by colour alone.
 ## Themes
 
 Every theme provides the same set of named roles, so any theme works
-everywhere. The catalogue has 24 themes:
+everywhere. The catalogue has 25 themes:
 
 - **Hornero Signal** — Signal Night (factory default), Signal Day, Signal
   Dusk and Signal High Contrast.

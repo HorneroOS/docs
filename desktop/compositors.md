@@ -12,7 +12,11 @@ backends have different maturity and capability boundaries:
 - **Niri — Supported.** Scrolling Wayland compositor option with a real
   Hornero Shell session backend; compositor-specific capability boundaries
   are documented below.
-- **Labwc — Planned.** Not an install choice; no Hornero backend is implemented.
+- **MangoWC, Sway, Scroll, Miracle-WM, labwc — Experimental.** Packaged
+  configurations and Wayland sessions are provided, with compositor
+  detection and `horneroctl compositor` rules/keybinds commands. No live
+  session of these five has been verified yet; see the
+  [Living Desktop guide](living-desktop.md) for the honest matrix.
 
 HorneroOS Desktop is a daily-driven **Supported** edition. Capability
 boundaries are exposed honestly rather than faking identical Hyprland-only
@@ -130,7 +134,12 @@ settings beyond Hornero's defaults.
 
 ## Other compositors
 
-Labwc is planned. Hornero does not currently package or validate a Labwc
-backend. The compositor boundary is capability-based: future support must use
-the compositor's actual APIs and expose gaps honestly rather than copying
-Hyprland assumptions into another session.
+For MangoWC, Sway, Scroll, Miracle-WM and labwc, HorneroOS packages
+configurations and Wayland sessions and provides detection plus rules and
+keybinds commands through the compositor CLI (Miracle-WM keybinds stay
+list-only, with no verified YAML schema fixture). Static validation and CI
+pass, but no live session of these five has been booted end-to-end with the
+Shell, so they are Experimental rather than supported parity. The compositor
+boundary is capability-based: support must use each compositor's actual APIs
+and expose gaps honestly rather than copying Hyprland assumptions into
+another session.

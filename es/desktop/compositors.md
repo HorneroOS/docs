@@ -13,8 +13,11 @@ backends disponibles tienen distintos límites de madurez y capacidades:
 - **Niri — Soportado.** Opción de compositor Wayland de columnas desplazables
   con backend real en Hornero Shell; sus límites específicos de capacidades se
   detallan abajo.
-- **Labwc — Planificado.** No es una opción de instalación; no hay un backend
-  de Hornero implementado.
+- **MangoWC, Sway, Scroll, Miracle-WM, labwc — Experimentales.** Se proveen
+  configuraciones y sesiones Wayland empaquetadas, con detección del
+  compositor y comandos de reglas/keybinds de `horneroctl compositor`.
+  Todavía no se verificó ninguna sesión viva de estos cinco; mirá la
+  [Guía del Living Desktop](living-desktop.md) para la matriz honesta.
 
 HorneroOS Desktop es una edición **Soportada** de uso diario. Las diferencias
 entre backends se documentan con claridad en lugar de simular funciones
@@ -138,7 +141,12 @@ compositor más allá de los valores por defecto de Hornero.
 
 ## Otros compositores
 
-Labwc está planificado. Hoy Hornero no empaqueta ni valida un backend de Labwc.
-El límite del compositor se basa en capacidades: cualquier soporte futuro debe
-usar las APIs reales del compositor y exponer sus límites con honestidad en vez
-de copiar supuestos de Hyprland a otra sesión.
+Para MangoWC, Sway, Scroll, Miracle-WM y labwc, HorneroOS empaqueta
+configuraciones y sesiones Wayland y provee detección más comandos de reglas
+y keybinds vía la CLI del compositor (los keybinds de Miracle-WM quedan solo
+lectura, sin fixture YAML verificada). La validación estática y CI pasan,
+pero ninguna sesión viva de estos cinco se booteó de punta a punta con la
+Shell, así que son Experimentales y no paridad soportada. El límite del
+compositor se basa en capacidades: el soporte debe usar las APIs reales de
+cada compositor y exponer sus límites con honestidad en vez de copiar
+supuestos de Hyprland a otra sesión.

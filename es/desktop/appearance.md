@@ -13,7 +13,7 @@ claro u oscuro. Todos los temas usan el lenguaje de diseño
 
 ## Elegí un tema
 
-El catálogo tiene **24 temas**, todos con paletas Signal completas:
+El catálogo tiene **25 temas**, todos con paletas Signal completas:
 
 - **Hornero Signal**: Signal Night (valor de fábrica, grafito frío de hora
   azul), Signal Day (cerámica blanca y aluminio pálido), Signal Dusk (carbón
