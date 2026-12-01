@@ -123,7 +123,7 @@ base (`1920×1080` a `60 FPS`, salvo el escenario Vertical):
 | # | ID de escenario | Título | Tamaño | Dur. |
 | --- | --- | --- | --- | --- |
 | 1 | `yt-01-first-flight` | First Flight y Welcome | `1080p` | 3–4m |
-| 2 | `yt-02-signal-chromatic` | Signal y 24 temas | `1080p` | 4–5m |
+| 2 | `yt-02-signal-chromatic` | Signal y 25 temas | `1080p` | 4–5m |
 | 3 | `yt-03-hyprland-niri` | Hyprland + Niri dual | `1080p` | 4–6m |
 | 4 | `yt-04-layouts-modes` | Layouts y Modos | `1080p` | 3–4m |
 | 5 | `yt-05-hornero-apps` | Hornero Apps (`main`) | `1080p` | 3–5m |

@@ -117,7 +117,7 @@ corporativos:
   Scribus desde repositorios oficiales de Arch mediante manifiestos
   declarativos.
 - **Disciplina visual y de color:** El sistema
-  [Hornero Signal](../desktop/hornero-signal.md) ofrece 24 paletas con
+  [Hornero Signal](../desktop/hornero-signal.md) ofrece 25 paletas con
   contraste verificado (incluyendo Signal High Contrast, Signal Day y Signal
   Night) además de [Hornero Chromatic](../desktop/chromatic.md) con rollback
   transaccional, dejando que cada diseñador elija tiling o columnas
@@ -180,7 +180,7 @@ organización** de la **ergonomía personal**:
 - **Qué elige libremente cada persona:**
   - **Compositor:** **Hyprland** (por defecto) o **Niri** con columnas
     desplazables ([Compositores Wayland](../desktop/compositors.md))
-  - **Tema:** Cualquiera de los 24 temas **Hornero Signal** o paletas de
+  - **Tema:** Cualquiera de los 25 temas **Hornero Signal** o paletas de
     **Hornero Chromatic** ([Apariencia](../desktop/appearance.md))
   - **Layout de barra:** Cualquiera de los 16 presets de **Hornero Shell** como
     Cockpit, Hornero Left, Hornero Right, Horizon o Minimal Top
