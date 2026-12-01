@@ -36,7 +36,7 @@ depende solo del color.
 ## Temas
 
 Todos los temas definen el mismo conjunto de roles con nombre, así que
-cualquier tema funciona en todos lados. El catálogo tiene 24 temas:
+cualquier tema funciona en todos lados. El catálogo tiene 25 temas:
 
 - **Hornero Signal**: Signal Night (valor de fábrica), Signal Day, Signal
   Dusk y Signal High Contrast.

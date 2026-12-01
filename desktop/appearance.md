@@ -12,7 +12,7 @@ use the [Hornero Signal](hornero-signal.md) design language.
 
 ## Pick a theme
 
-The catalogue has **24 themes**, all complete Signal palettes:
+The catalogue has **25 themes**, all complete Signal palettes:
 
 - **Hornero Signal** — Signal Night (factory default, cool blue-hour
   graphite), Signal Day (white ceramic and pale aluminum), Signal Dusk

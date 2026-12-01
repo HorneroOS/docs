@@ -173,6 +173,16 @@ completion
 completion bash
 completion fish
 completion zsh
+compositor
+compositor detect
+compositor keybinds
+compositor keybinds add
+compositor keybinds list
+compositor keybinds remove
+compositor rules
+compositor rules add
+compositor rules list
+compositor rules remove
 config
 config default-apps
 config default-apps list
@@ -189,6 +199,16 @@ config snapshot create
 config snapshot list
 config snapshot restore
 config validate
+displays
+displays persist
+displays profile
+displays profile apply
+displays profile delete
+displays profile list
+displays profile match
+displays profile save
+displays profile show
+displays status
 doctor
 gaming
 gaming doctor
@@ -388,10 +408,14 @@ system info
 version
 wallpaper
 wallpaper current
+wallpaper discover
+wallpaper download
 wallpaper set
+wallpaper thumb
 welcome
 welcome mark-seen
 welcome open
 welcome reset
 welcome set-show-on-login
 welcome status
+plugin composition
