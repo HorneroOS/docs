@@ -94,8 +94,11 @@ ni restringe el propio QML de la extensión.
 | Clave producto registro comunitario | Sin publicar; falla cerrado |
 | Interruptores por usuario y superficie | Todavía no forma parte del contrato |
 
-El catálogo oficial tiene **36 extensiones, todas portadas a PluginKit 3**
-(mirá [El catálogo oficial](#el-catálogo-oficial)).
+El catálogo oficial tiene **37 extensiones**, construidas sobre PluginKit 3 y
+versiones posteriores (los paquetes que usan capacidades más nuevas, como
+comandos, pestañas de Dashboard o compañeros, declaran `"pluginKit": 4` a
+`6` y las shells anteriores los omiten; mirá
+[El catálogo oficial](#el-catálogo-oficial)).
 
 ### Todavía sin verificar en un escritorio en vivo
 
@@ -104,7 +107,7 @@ esquema y QML offscreen en los repositorios de shell, CLI y plugins. Eso no es
 lo mismo que aceptación gráfica, y esta página no la afirma:
 
 - Ninguna extensión de PluginKit 3 se validó todavía en la máquina virtual de
-  QA ni en un escritorio físico. El puerto de las 36 extensiones del catálogo,
+  QA ni en un escritorio físico. El puerto de las 37 extensiones del catálogo,
   los widgets de instrumentos y el deck Signal están verificados por
   validadores, pruebas de esquema y QML offscreen, no por un render capturado.
 - El layout de contexto de host entre bordes de barra, pantallas y escalas de
@@ -500,25 +503,25 @@ comportamiento viejo del host.
 
 ## El catálogo oficial
 
-El catálogo `HorneroOS/plugins` lista **36 extensiones oficiales**, cada una un
+El catálogo `HorneroOS/plugins` lista **37 extensiones oficiales**, cada una un
 paquete PluginKit 3 con confianza `official` (revisado por mantenedores de
-HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por superficie
-primaria:
+HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por categoría:
 
-- **Widgets de escritorio (6):** Agenda, Audio Deck, Calendar, Moon Phase,
-  Network Scope, System Insight. Estos seis forman el deck Signal. Calendar y
-  Agenda muestran datos de fecha y el mes; no tienen datos de eventos porque
-  PluginKit no tiene fuente de calendario, y lo aclaran.
-- **Barra (18):** Base Converter, Battery, Calculator, Color Converter, Date
-  Calculator, Countdown, Dual Clock, JSON Tools, Metronome, Microphone, Now
-  Playing, Pomodoro, Stopwatch, Studio Audio, Text Tools, Unit Converter,
-  Uptime y Volume.
-- **Dashboard (12):** AI Usage, Disk Usage, Focus Card, Network Monitor, Quick
-  Notes, Quiet Notes, Studio Jobs, Sun Card, System Health, System Monitor,
-  Weather y World Clock.
+- **Productividad (8):** Agenda, Calendar, Countdown, Elsewhen, Metronome,
+  Pomodoro, Quick Notes y World Clock. Calendar y Agenda muestran eventos
+  compartidos del calendario cuando están disponibles y, si no, muestran solo
+  datos de fecha y la vista mensual.
+- **Desarrollo (7):** AI Usage (Agent Deck), Containers, Dev Pulse, Forge
+  Board, Git Board, Port Watch y Studio Jobs.
+- **Sistema (7):** Battery, Device Battery, Disk Usage, Network Scope,
+  System Insight, Tailscale y Uptime.
+- **Medios (6):** Audio Deck, Microphone, Now Playing, Spectrum Visualizer,
+  Studio Audio y Volume.
+- **Utilidades (5):** Clipboard, Emoji, Moon Phase, Toolbox y Weather.
+- **Compañeros (2):** Bitín y Capi.
+- **Gaming (2):** Game Library y Gaming Readiness.
 
-Varios paquetes suman una segunda superficie (por ejemplo una tarjeta de
-dashboard o una entrada de lanzador para los conversores y calculadoras). Usá
+Varios paquetes suman una segunda superficie. Usá
 `horneroctl plugin catalog --json` para la lista en vivo, con el id, versión,
 categoría, capacidades declaradas y hash del payload de cada entrada. El
 índice del catálogo es generado y nunca se edita a mano.
@@ -811,7 +814,7 @@ que la auditoría no puede sobre-afirmar ni quedar vieja en silencio.
 dimensiones fallidas o sin verificar son advertencias por defecto y errores en
 el modo estricto del gate.
 
-Estado actual, dicho con claridad: las 36 extensiones del catálogo están
+Estado actual, dicho con claridad: las 37 extensiones del catálogo están
 clasificadas `needs-upgrade`, y la auditoría dice en su propio descargo que es
 estática y no aceptación gráfica. Tratá "premium" en esta guía como la vara
 contra la cual escribir — primitivas de PluginKit, ajustes tipados,

@@ -54,10 +54,37 @@ Running-desktop capture from the maintainer's machine,
   it. The gap between a floating bar and its card does not count as
   leaving.
 - **Tooltips.** Short hints appear on hover **and** on keyboard focus after
-  the same delay, and never hold anything you need to read or press.
-- **Dashboard and utilities** open when the pointer touches their screen
-  edge and close when it leaves. They do not take keyboard focus from other
-  apps on hover. Opening them from a shortcut does take focus.
+  the same delay, and never hold anything you need to read or press. A
+  resize-grace timer keeps an active tooltip open while its trigger widget
+  resizes or re-lays out.
+- **Hover-resize and click-latch stability.** Hover-opened drawers and
+  popouts track geometry changes and pointer clicks with one-shot resize
+  grace timers and a click latch. Switching `Controls | Tools | Window`
+  tabs in Utilities, changing Dashboard tabs or clicking inside a hover
+  popout never dismisses the surface while it resizes beneath the pointer.
+- **Dashboard, utilities and sidebar.** Dashboard and utilities open when
+  the pointer touches their screen edge and close when it leaves (without
+  taking keyboard focus from other apps on hover; opening from a shortcut
+  does take focus). **Sidebar** (the Notification Center) lives alongside
+  Dashboard, Utilities, OSD, Session, Launcher and Layout Picker and opens
+  via `qs -c hornero ipc call drawers toggle sidebar`, the
+  `hornero:sidebar` shortcut or dragging inward from the right screen edge.
+
+### Programmatic IPC control
+
+Scripts and tests can inspect or toggle bar popouts and jump directly to
+native Dashboard tabs (`dash`, `media`, `performance`, `weather`,
+`workspaces`) or contributed extension tabs without simulating pointer
+coordinates:
+
+```sh
+qs -c hornero ipc call popouts list
+qs -c hornero ipc call popouts open audio
+qs -c hornero ipc call popouts toggle clock
+qs -c hornero ipc call popouts close
+qs -c hornero ipc call popouts status
+qs -c hornero ipc call drawers dashboardTab media
+```
 
 ### Escape
 

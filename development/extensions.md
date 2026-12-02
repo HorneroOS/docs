@@ -88,8 +88,11 @@ not sandbox, observe, or restrict the extension's own QML.
 | Community registry product key | Not shipped; fails closed |
 | Per-user per-surface toggles | Not part of the contract yet |
 
-The official catalogue has **36 extensions, all ported to PluginKit 3**
-(see [The official catalogue](#the-official-catalogue)).
+The official catalogue has **37 extensions**, built on PluginKit 3 and
+later (packages that use newer features, such as command contributions,
+Dashboard tabs, or companions, declare `"pluginKit": 4` through `6` and
+are skipped by older shells; see
+[The official catalogue](#the-official-catalogue)).
 
 ### Not yet verified on a live desktop
 
@@ -98,7 +101,7 @@ QML tests in the shell, CLI, and plugins repositories. That is not
 the same as graphical acceptance, and this page does not claim it:
 
 - No PluginKit 3 extension has been validated in the QA virtual machine
-  or on a physical desktop yet. The port of the 36 catalogue extensions,
+  or on a physical desktop yet. The port of the 37 catalogue extensions,
   the instrument widgets and the Signal deck are checked by validators,
   schema tests and offscreen QML, not by a captured render.
 - Host-context layout across bar edges, displays, and output scales
@@ -488,25 +491,25 @@ host behavior.
 
 ## The official catalogue
 
-The `HorneroOS/plugins` catalogue lists **36 official extensions**, every
+The `HorneroOS/plugins` catalogue lists **37 official extensions**, every
 one a PluginKit 3 package with trust `official` (reviewed by HorneroOS
-maintainers, pinned by commit and SHA-256, still unsandboxed). By primary
-surface:
+maintainers, pinned by commit and SHA-256, still unsandboxed). By category:
 
-- **Desktop widgets (6):** Agenda, Audio Deck, Calendar, Moon Phase,
-  Network Scope, System Insight. These six form the Signal deck. Calendar
-  and Agenda show date facts and the month; they have no event data
-  because PluginKit has no calendar source, and say so.
-- **Bar (18):** Base Converter, Battery, Calculator, Color Converter, Date
-  Calculator, Countdown, Dual Clock, JSON Tools, Metronome, Microphone,
-  Now Playing, Pomodoro, Stopwatch, Studio Audio, Text Tools, Unit
-  Converter, Uptime and Volume.
-- **Dashboard (12):** AI Usage, Disk Usage, Focus Card, Network Monitor,
-  Quick Notes, Quiet Notes, Studio Jobs, Sun Card, System Health, System
-  Monitor, Weather and World Clock.
+- **Productivity (8):** Agenda, Calendar, Countdown, Elsewhen, Metronome,
+  Pomodoro, Quick Notes and World Clock. Calendar and Agenda display shared
+  calendar events when available and fall back to date-only facts and the
+  month view otherwise.
+- **Developer (7):** AI Usage (Agent Deck), Containers, Dev Pulse, Forge
+  Board, Git Board, Port Watch and Studio Jobs.
+- **System (7):** Battery, Device Battery, Disk Usage, Network Scope,
+  System Insight, Tailscale and Uptime.
+- **Media (6):** Audio Deck, Microphone, Now Playing, Spectrum
+  Visualizer, Studio Audio and Volume.
+- **Utilities (5):** Clipboard, Emoji, Moon Phase, Toolbox and Weather.
+- **Companions (2):** Bitín and Capi.
+- **Gaming (2):** Game Library and Gaming Readiness.
 
-Several packages add a second surface (for example a dashboard card or a
-launcher entry for the converters and calculators). Use
+Several packages add a second surface. Use
 `horneroctl plugin catalog --json` for the live list, with each entry's id,
 version, category, declared capabilities and payload hash. The catalogue
 index is generated and never edited by hand.
@@ -796,7 +799,7 @@ silently go stale. `premium-ready` additionally requires a
 recorded graphical review. Failing or unverified dimensions are
 warnings by default and errors in the gate's strict mode.
 
-Current state, stated plainly: all 36 catalogue extensions are
+Current state, stated plainly: all 37 catalogue extensions are
 classified `needs-upgrade`, and the audit says in its own disclaimer that
 it is static and not graphical acceptance. Treat "premium" in this guide
 as the bar to author to — PluginKit primitives, typed settings,

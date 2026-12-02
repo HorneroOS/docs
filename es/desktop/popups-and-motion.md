@@ -60,10 +60,37 @@ maintainer, 19 de noviembre de 2026.*
   cuenta como salir.
 - **Tooltips.** Las pistas cortas aparecen con hover **y** con foco de
   teclado después de la misma demora, y nunca contienen algo que necesites
-  leer o apretar.
-- **Dashboard y utilities** se abren cuando el puntero toca el borde de la
-  pantalla y se cierran cuando se va. No le sacan el foco del teclado a
-  otras apps con hover. Abrirlos con un atajo sí toma el foco.
+  leer o apretar. Un temporizador de gracia por redimensionado mantiene el
+  tooltip abierto mientras su disparador cambia de tamaño o se reacomoda.
+- **Estabilidad hover-resize y click-latch.** Los cajones y popouts
+  abiertos por hover siguen cambios de geometría y clics con
+  temporizadores de gracia por redimensionado y un latch de clic. Cambiar
+  entre `Controls | Tools | Window` en Utilities, cambiar de pestaña en el
+  Dashboard o hacer clic dentro de un popout abierto por hover nunca lo
+  cierra mientras se redimensiona bajo el puntero.
+- **Dashboard, utilities y sidebar.** Dashboard y utilities se abren cuando
+  el puntero toca el borde de la pantalla y se cierran cuando se va (sin
+  sacar el foco del teclado a otras apps con hover; abrirlos con un atajo
+  sí toma el foco). **Sidebar** (el Centro de notificaciones) convive con
+  Dashboard, Utilities, OSD, Session, Launcher y Layout Picker y se abre con
+  `qs -c hornero ipc call drawers toggle sidebar`, el atajo
+  `hornero:sidebar` o deslizando hacia adentro desde el borde derecho.
+
+### Control programático por IPC
+
+Los scripts y pruebas pueden inspeccionar o alternar popouts de barra y
+saltar directo a pestañas nativas del Dashboard (`dash`, `media`,
+`performance`, `weather`, `workspaces`) o de extensiones sin simular
+coordenadas del puntero:
+
+```sh
+qs -c hornero ipc call popouts list
+qs -c hornero ipc call popouts open audio
+qs -c hornero ipc call popouts toggle clock
+qs -c hornero ipc call popouts close
+qs -c hornero ipc call popouts status
+qs -c hornero ipc call drawers dashboardTab media
+```
 
 ### Escape
 

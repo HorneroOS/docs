@@ -22,6 +22,14 @@ which lists every bind your session runs right now (see
 | `Super + W` | Open the browser |
 | `Super + L` | Lock the session |
 | `Print` / `Shift + Print` | Capture the screen / choose an area |
+| `>wallpaper` | Open the Cinematic Wallpaper Gallery |
+| `hornero:sidebar` | Toggle the Sidebar (Notification Center) drawer |
+
+Shell global shortcuts without a factory key combo (`hornero:wallpaperGallery`,
+`hornero:sidebar`) can be bound in your compositor config or triggered from
+the Launcher (`>wallpaper` or `>wallpaper <query>`) and IPC
+(`qs -c hornero ipc call wallpaper toggle`,
+`qs -c hornero ipc call drawers toggle sidebar`).
 
 ## Windows and workspaces
 
