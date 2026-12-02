@@ -1,5 +1,5 @@
+# horneroctl command paths, generated from HorneroOS/hornero@dd2ce672187b0d3aeebc916d5d1561da26f5e0d6
 # cli/modules/hornero_cli/help.v by scripts/gen-horneroctl-commands.py
-# horneroctl command paths, generated from HorneroOS/hornero@10078375a835dadcf05da0d1c35034caa9d58408
 agent
 agent config
 agent config apply
@@ -59,12 +59,17 @@ appearance night-mode
 appearance night-mode backends
 appearance night-mode off
 appearance night-mode on
+appearance night-mode override
 appearance night-mode schedule
 appearance night-mode set
 appearance night-mode status
 appearance night-mode status-icon
 appearance night-mode status-text
+appearance night-mode sync
 appearance night-mode toggle
+appearance personality
+appearance personality get
+appearance personality set
 appearance scheme
 appearance scheme current
 appearance scheme status
@@ -153,6 +158,8 @@ assistant tool
 assistant tools
 assistant usage
 assistant workspace
+audio
+audio eq
 backup
 backup create
 backup list
@@ -166,6 +173,11 @@ bluetooth restart
 bluetooth status
 capture
 capture clipboard
+capture color
+capture ocr
+capture ocr-langs
+capture ocr-langs dir
+capture ocr-langs list
 capture record
 capture screenshot
 capture status
@@ -238,6 +250,7 @@ hardware brightness set
 hardware brightness status
 hardware brightness up
 hardware keyboard
+hardware keyboard keymap
 hardware keyboard keys
 hardware keyboard layout
 hardware keyboard rebind
@@ -300,15 +313,28 @@ mode set gaming
 mode set signal
 mode set studio
 mode status
+nest
+nest apply
+nest export
+nest list
+nest show
 package
 package check
 package deps
 package updates
 package upgrade
+playground
+playground doctor
+playground down
+playground profiles
+playground scenarios
+playground status
+playground up
 plugin
 plugin action
 plugin catalog
 plugin community
+plugin composition
 plugin disable
 plugin enable
 plugin install
@@ -325,6 +351,13 @@ power reboot
 power shutdown
 power status
 power suspend
+presenter
+presenter export
+presenter record
+presenter start
+presenter status
+presenter stop
+presenter stop-recording
 profile
 profile apply
 profile capture
@@ -364,17 +397,31 @@ store installed
 store launch
 store list
 store manifest
+store manifest apply
+store manifest export
+store manifest import
 store permissions
 store policy
+store policy reset
+store policy set
+store policy show
 store profile-show
 store profiles
 store queue
+store queue add
+store queue clear
+store queue list
+store queue remove
+store queue run
 store remove
 store search
 store show
 store sources
 store update
 store webapp
+store webapp add
+store webapp list
+store webapp remove
 studio
 studio app
 studio audio
@@ -405,6 +452,7 @@ studio selection set
 studio selection show
 system
 system info
+update
 version
 wallpaper
 wallpaper current
@@ -415,7 +463,14 @@ wallpaper thumb
 welcome
 welcome mark-seen
 welcome open
+welcome preview-tx
+welcome preview-tx begin
+welcome preview-tx clear
+welcome preview-tx commit
+welcome preview-tx revert
+welcome preview-tx status
+welcome preview-tx update
+welcome preview-tx write
 welcome reset
 welcome set-show-on-login
 welcome status
-plugin composition

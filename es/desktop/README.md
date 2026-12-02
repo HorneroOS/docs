@@ -14,6 +14,8 @@ los ajustes persistentes del sistema y de la shell.
 | Usar juntos motion, wallpapers, medios e Insights | [Guía del Living Desktop](living-desktop.md) |
 | Entender el aspecto Hornero Signal | [Hornero Signal](hornero-signal.md) |
 | Elegir un aspecto coordinado | [Temas y apariencia](appearance.md) |
+| Ajustar esquinas, bordes y carácter de superficies | [Personalidades visuales](personalities.md) |
+| Aplicar o compartir un preset completo solo de datos | [Hornero Nests](nests.md) |
 | Colorear el escritorio desde un fondo o un color | [Hornero Chromatic](chromatic.md) |
 | Encontrar un ajuste en el Centro de control | [Mapa del Centro de control](control-center.md) |
 | Instalar, actualizar o quitar una extensión | [Extensiones](extensions.md) |

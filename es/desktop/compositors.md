@@ -13,11 +13,14 @@ backends disponibles tienen distintos límites de madurez y capacidades:
 - **Niri — Soportado.** Opción de compositor Wayland de columnas desplazables
   con backend real en Hornero Shell; sus límites específicos de capacidades se
   detallan abajo.
-- **MangoWC, Sway, Scroll, Miracle-WM, labwc — Experimentales.** Se proveen
-  configuraciones y sesiones Wayland empaquetadas, con detección del
-  compositor y comandos de reglas/keybinds de `horneroctl compositor`.
-  Todavía no se verificó ninguna sesión viva de estos cinco; mirá la
-  [Guía del Living Desktop](living-desktop.md) para la matriz honesta.
+- **MangoWC, Sway, Scroll, Miracle-WM, labwc — Experimentales (`NOT RUN`).**
+  Existen configuraciones empaquetadas, sesiones Wayland filtradas por `TryExec`
+  y rotuladas `(Experimental)`, detección del compositor y comandos de
+  reglas/keybinds en `horneroctl compositor`, validados de forma estática y con
+  tests unitarios mock-IPC. **No se ejecutó ninguna sesión viva en VM ni
+  hardware real de estos cinco** (`NOT RUN`); mirá
+  [Compositores experimentales](#compositores-experimentales-not-run) y la
+  [Guía del Living Desktop](living-desktop.md).
 
 HorneroOS Desktop es una edición **Soportada** de uso diario. Las diferencias
 entre backends se documentan con claridad en lugar de simular funciones
@@ -139,14 +142,47 @@ los [atajos de teclado](https://niri-wm.github.io/niri/Configuration%3A-Key-Bind
 y la [referencia IPC](https://niri-wm.github.io/niri/IPC.html) para ajustes del
 compositor más allá de los valores por defecto de Hornero.
 
-## Otros compositores
+## Compositores experimentales (`NOT RUN`)
 
-Para MangoWC, Sway, Scroll, Miracle-WM y labwc, HorneroOS empaqueta
-configuraciones y sesiones Wayland y provee detección más comandos de reglas
-y keybinds vía la CLI del compositor (los keybinds de Miracle-WM quedan solo
-lectura, sin fixture YAML verificada). La validación estática y CI pasan,
-pero ninguna sesión viva de estos cinco se booteó de punta a punta con la
-Shell, así que son Experimentales y no paridad soportada. El límite del
-compositor se basa en capacidades: el soporte debe usar las APIs reales de
-cada compositor y exponer sus límites con honestidad en vez de copiar
-supuestos de Hyprland a otra sesión.
+HorneroOS soporta y garantiza públicamente **únicamente a Hyprland y Niri**.
+Cinco compositores adicionales (**Sway**, **Scroll**, **MangoWC**,
+**Miracle-WM** y **labwc**) tienen configuraciones experimentales y backends
+en la Shell, pero siguen sin verificación en sesiones vivas:
+
+| Compositor | Backend de Shell | CLI (`horneroctl compositor`) | KVM vivo |
+| --- | --- | --- | --- |
+| Sway | `I3Backend` | `detect`, `rules`, `keybinds` | `NOT RUN` |
+| Scroll | `I3Backend` | `detect`, `rules`, `keybinds` | `NOT RUN` |
+| MangoWC | `MangoBackend` | `detect`, `rules`, `keybinds` | `NOT RUN` |
+| Miracle-WM | `I3Backend` | `detect`; solo lectura | `NOT RUN` |
+| labwc | `LabwcBackend` | `detect`, reglas/binds `rc.xml` | `NOT RUN` |
+
+Qué está validado frente a qué sigue en **`NOT RUN`**:
+
+- **Validación estática y mock-IPC (pasa en CI):** Los archivos de sesión en
+  `HorneroOS/config/desktop/wayland-sessions/` están rotulados
+  `(Experimental)` y filtrados con `TryExec` para quedar ocultos salvo que
+  instales el compositor manualmente. `HorneroOS/config` valida la sintaxis de
+  XML/configs, los perfiles de portales `xdg-desktop-portal-wlr` y los atajos
+  de Hornero (`Super+D`, `Super+Shift+B`, `Super+,`, `Super+L`);
+  `HorneroOS/shell` prueba el flujo de eventos y el gating de capacidades
+  `supports(...)` con IPC simulado; `HorneroOS/hornero` prueba detección y
+  escritores de config; y `HorneroOS/qa` valida los cinco escenarios base.
+- **Sesiones vivas en KVM y compositores reales (`NOT RUN`):** Ninguno de los
+  cinco binarios viene incluido en las imágenes instaladoras de HorneroOS, y
+  los constructores de imagen de `hornero-qa` solo provisionan `hyprland` y
+  `niri`. El arranque, atajos reales, renderizado de barras, screencast por
+  portales y bloqueo en sesiones vivas siguen en **`NOT RUN`**.
+- **Límites reales por backend:** `I3Backend` (`sway`, `scroll`, `miracle`)
+  informa `allWindowSummaries` vacío; `MangoBackend` expone `tags` y
+  `windowGeometry` con `workspaces: false` y `workspaceFocus: false`;
+  `Miracle-WM` omite atajos de cambio de workspace y deja reglas/keybinds de
+  CLI en solo lectura; y `LabwcBackend` informa `available: false`
+  (`ext-workspace-unsupported-by-quickshell`, solo toplevels Wayland
+  genéricos) mientras `editions/catalogue.yaml` mantiene `labwc` como
+  **Planificado**.
+
+Mirá
+[COMPOSITOR-EXPERIMENTAL-REPORT.md](https://github.com/HorneroOS/qa/blob/main/docs/COMPOSITOR-EXPERIMENTAL-REPORT.md)
+en `HorneroOS/qa` para el registro completo de evidencia, o inspeccioná tu
+equipo con `horneroctl doctor --compositors` y `horneroctl compositor detect`.

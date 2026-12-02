@@ -13,6 +13,8 @@ Center contains persistent system and shell settings.
 | Use motion, wallpapers, media and Insights together | [Living Desktop guide](living-desktop.md) |
 | Understand the Hornero Signal look | [Hornero Signal](hornero-signal.md) |
 | Pick a coordinated look | [Themes and appearance](appearance.md) |
+| Adjust corner feel, borders, and surface character | [Visual personalities](personalities.md) |
+| Apply or share a complete data-only look preset | [Hornero Nests](nests.md) |
 | Colour the desktop from a wallpaper or a colour | [Hornero Chromatic](chromatic.md) |
 | Find a setting in the Control Center | [Control Center map](control-center.md) |
 | Install, update or remove an extension | [Extensions](extensions.md) |
