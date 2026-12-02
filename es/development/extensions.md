@@ -94,8 +94,11 @@ ni restringe el propio QML de la extensión.
 | Clave producto registro comunitario | Sin publicar; falla cerrado |
 | Interruptores por usuario y superficie | Todavía no forma parte del contrato |
 
-El catálogo oficial tiene **37 extensiones, todas portadas a PluginKit 3**
-(mirá [El catálogo oficial](#el-catálogo-oficial)).
+El catálogo oficial tiene **37 extensiones**, construidas sobre PluginKit 3 y
+versiones posteriores (los paquetes que usan capacidades más nuevas, como
+comandos, pestañas de Dashboard o compañeros, declaran `"pluginKit": 4` a
+`6` y las shells anteriores los omiten; mirá
+[El catálogo oficial](#el-catálogo-oficial)).
 
 ### Todavía sin verificar en un escritorio en vivo
 
@@ -505,9 +508,9 @@ paquete PluginKit 3 con confianza `official` (revisado por mantenedores de
 HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por categoría:
 
 - **Productividad (8):** Agenda, Calendar, Countdown, Elsewhen, Metronome,
-  Pomodoro, Quick Notes y World Clock. Calendar y Agenda muestran datos de
-  fecha y el mes; no tienen datos de eventos porque PluginKit no tiene fuente
-  de calendario, y lo aclaran.
+  Pomodoro, Quick Notes y World Clock. Calendar y Agenda muestran eventos
+  compartidos del calendario cuando están disponibles y, si no, muestran solo
+  datos de fecha y la vista mensual.
 - **Desarrollo (7):** AI Usage (Agent Deck), Containers, Dev Pulse, Forge
   Board, Git Board, Port Watch y Studio Jobs.
 - **Sistema (7):** Battery, Device Battery, Disk Usage, Network Scope,
@@ -518,8 +521,7 @@ HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por categoría:
 - **Compañeros (2):** Bitín y Capi.
 - **Gaming (2):** Game Library y Gaming Readiness.
 
-Varios paquetes suman una segunda superficie (por ejemplo una tarjeta de
-dashboard o una entrada de lanzador para los conversores y calculadoras). Usá
+Varios paquetes suman una segunda superficie. Usá
 `horneroctl plugin catalog --json` para la lista en vivo, con el id, versión,
 categoría, capacidades declaradas y hash del payload de cada entrada. El
 índice del catálogo es generado y nunca se edita a mano.

@@ -33,7 +33,8 @@ que las transiciones de revelado sigan visibles detrás:
 - **Lanzador e IPC:** Escribir `>wallpaper` o `>Wallpaper` (o
   `>wallpaper <consulta>`) en el Lanzador abre directamente la galería en vez
   de duplicar una tira interna. También podés automatizarla con
-  `qs -c hornero ipc call wallpaper open|close|toggle|next|prev|random|status`.
+  `qs -c hornero ipc call wallpaper open` (o `close`, `toggle`, `next`,
+  `prev`, `random` y `status`).
 
 ## Poné un fondo local
 

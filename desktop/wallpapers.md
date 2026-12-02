@@ -33,7 +33,8 @@ transitions remain visible behind it:
 - **Launcher and IPC:** Typing `>wallpaper` or `>Wallpaper` (or
   `>wallpaper <query>`) in the Launcher opens the gallery directly rather than
   embedding a duplicate strip. Script or bind actions with
-  `qs -c hornero ipc call wallpaper open|close|toggle|next|prev|random|status`.
+  `qs -c hornero ipc call wallpaper open` (or `close`, `toggle`, `next`,
+  `prev`, `random`, and `status`).
 
 ## Set a local wallpaper
 

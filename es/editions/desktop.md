@@ -2,8 +2,10 @@
 
 La edición base: Hornero Shell sobre Wayland, con Hyprland (por defecto) y
 Niri como backends de compositor soportados, visuales Hornero Signal, 16
-layouts, temas, modos de experiencia y un sistema de plugins. Studio y
-Gaming la extienden; no la reemplazan.
+layouts en `main`/AUR (14 en los medios firmados `v0.2.0` antes de que se
+restauraran **Floating Island** y **Productivity**), temas, modos de
+experiencia y un sistema de plugins. Studio y Gaming la extienden; no la
+reemplazan.
 
 **Madurez: Supported.** Usada a diario en producción en múltiples estaciones
 físicas y validada en KVM con UEFI y Legacy BIOS. Se instala desde la ISO o
