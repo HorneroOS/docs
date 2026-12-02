@@ -34,7 +34,8 @@ las ediciones y después de un reseteo de fábrica.
 | --- | --- |
 | Rieles | Hornero Left, Hornero Right, Minimal Left |
 | Barras horizontales | Minimal Top, Classic Top, Classic Bottom |
-| Multisuperficie | Cockpit, Cockpit Clear, Horizon, Islands, Floating Island, Minimal Float |
+| Multisuperficie | Cockpit, Cockpit Clear, Horizon |
+| Flotantes | Islands, Floating Island, Minimal Float |
 | Dock y enfoque | Dock Bottom, Productivity, Studio, Gaming |
 
 Para qué sirve cada uno:

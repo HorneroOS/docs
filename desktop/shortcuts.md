@@ -22,7 +22,7 @@ which lists every bind your session runs right now (see
 | `Super + W` | Open the browser |
 | `Super + L` | Lock the session |
 | `Print` / `Shift + Print` | Capture the screen / choose an area |
-| `>wallpaper` / `hornero:wallpaperGallery` | Open the Cinematic Wallpaper Gallery (Launcher prefix or global shortcut) |
+| `>wallpaper` | Open the Cinematic Wallpaper Gallery |
 | `hornero:sidebar` | Toggle the Sidebar (Notification Center) drawer |
 
 Shell global shortcuts without a factory key combo (`hornero:wallpaperGallery`,

@@ -31,7 +31,8 @@ edition and after a factory reset.
 | --- | --- |
 | Rails | Hornero Left, Hornero Right, Minimal Left |
 | Horizontal bars | Minimal Top, Classic Top, Classic Bottom |
-| Multi-surface | Cockpit, Cockpit Clear, Horizon, Islands, Floating Island, Minimal Float |
+| Multi-surface | Cockpit, Cockpit Clear, Horizon |
+| Floating | Islands, Floating Island, Minimal Float |
 | Docked and focused | Dock Bottom, Productivity, Studio, Gaming |
 
 What each one is for:

@@ -101,12 +101,12 @@ o con Reduced Motion, más respaldos por software completos:
   decae a una barra plana al pausar, detiene su `FrameAnimation` y recurre
   a una barra de progreso por software en Reduced Motion o renderizado
   software.
-- **Curva de historial de telemetría (`historygraph.frag.qsb` / `SignalHistoryGraph`):**
+- **Curva de historial (`historygraph.frag.qsb` / `SignalHistoryGraph`):**
   Renderiza hasta 64 muestras normalizadas con desplazamiento suave
   `OutCubic` (`<= 700 ms`) solo al llegar una muestra nueva mientras es
   visible (cero timers o loops de cuadros en reposo u oculto), con respaldo
   por software mediante `Shape` `CurveRenderer`.
-- **Arco orbital de segundos (`clocksecondarc.frag.qsb` en `OrbitalClockWeather`):**
+- **Arco de segundos (`clocksecondarc.frag.qsb` en `OrbitalClockWeather`):**
   Barre un arco radial de segundos con estela de fósforo mediante una
   transición `OutCubic` de `220 ms` sobre `Time.seconds`, habilitado solo
   con visibilidad, modo orbital activo y sin Reduced Motion, con respaldo

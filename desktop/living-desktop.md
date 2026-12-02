@@ -48,7 +48,8 @@ Select it in **Control Center → Taskbar** (`bar.workspaces.face`:
 Open the diagonal parallelogram **Cinematic Wallpaper Gallery**
 (`WallpaperGalleryWindow`) from **Settings → Appearance → Background**, by
 typing `>Wallpaper` or `>wallpaper <query>` in the Launcher, via
-`hornero:wallpaperGallery`, or via IPC (`qs -c hornero ipc call wallpaper toggle`).
+`hornero:wallpaperGallery`, or via IPC
+(`qs -c hornero ipc call wallpaper toggle`).
 Wallpaper changes use GPU shader transitions (`circular`, `diagonal`,
 `aperture`, `crossfade`, `scanline`) with **freeze-frame anti-flicker**
 settling (`ShaderEffectSource` locks across two settle frames or an 80 ms

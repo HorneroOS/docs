@@ -25,7 +25,7 @@ pantalla.
 | `Super + W` | Abrir el navegador |
 | `Super + L` | Bloquear la sesión |
 | `Print` / `Shift + Print` | Capturar la pantalla / elegir un área |
-| `>wallpaper` / `hornero:wallpaperGallery` | Abrir la Galería Cinemática de Fondos (prefijo del Lanzador o atajo global) |
+| `>wallpaper` | Abrir la Galería Cinemática de Fondos |
 | `hornero:sidebar` | Alternar el cajón Sidebar (Centro de notificaciones) |
 
 Los atajos globales de la shell sin combinación de fábrica
