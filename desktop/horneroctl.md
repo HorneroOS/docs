@@ -22,26 +22,31 @@ horneroctl shell preset apply cockpit --yes
 
 ## Command groups
 
-`horneroctl` organizes its subcommands into 27 top-level groups:
+`horneroctl` organizes its subcommands into 36 top-level groups:
 
 - `agent` — manage local AI coding agents, defaults, config, sandboxed runs,
   and usage (`horneroctl agent list`).
-- `appearance` — themes, Chromatic palettes, GTK/Qt sync, night mode, and
-  colors (`horneroctl appearance status --json`).
+- `appearance` — themes, visual personalities, Chromatic palettes, GTK/Qt
+  sync, night mode, and colors (`horneroctl appearance status --json`).
 - `apps` — app launcher, switcher, git-status watcher, toggles,
   performance, and XDG WebApp/TUI launchers (`horneroctl apps toggle launcher`).
 - `assistant` — optional Hermes AI assistant gateway, sessions, tools,
   ABAC policy, workspaces, and prompts (`horneroctl assistant status`).
+- `audio` — PipeWire DSP equalizer (`horneroctl audio eq`).
 - `backup` — create, list, restore, and schedule user backups
   (`horneroctl backup list`).
 - `bluetooth` — Bluetooth diagnostics, status, devices, power, and service
   restart (`horneroctl bluetooth doctor`).
-- `capture` — screenshots, screen recording, and clipboard capture
-  (`horneroctl capture status`).
+- `capture` — screenshots, screen recording, OCR, color picker, and clipboard
+  capture (`horneroctl capture status`).
 - `completion` — generate shell completion scripts for `bash`, `fish`, and
   `zsh` (`horneroctl completion bash`).
+- `compositor` — Wayland compositor detection, rules, and keybinds across
+  supported and experimental backends (`horneroctl compositor detect`).
 - `config` — Control Center GUI, paths, validation, snapshots, and default
   apps (`horneroctl config validate`).
+- `displays` — display inspection, drop-in persistence, VRR/HDR, and named
+  profiles (`horneroctl displays status`).
 - `doctor` — run system and session health checks (`horneroctl doctor`).
 - `gaming` — Gaming edition diagnostics, launch options, and selections
   (`horneroctl gaming doctor`).
@@ -56,26 +61,38 @@ horneroctl shell preset apply cockpit --yes
 - `lock` — lock screen control and status (`horneroctl lock status`).
 - `mode` — switch or inspect desktop experience modes
   (`horneroctl mode list`).
+- `nest` — list, inspect, export, and apply data-only Hornero Nests
+  (`horneroctl nest list`).
 - `package` — query repository/AUR updates, dependencies, and upgrades
   (`horneroctl package check`).
+- `playground` — Playground VM diagnostics, profiles, scenarios, and local
+  sessions (`horneroctl playground status`).
 - `plugin` — browse PluginKit catalogs, install, validate, trust,
   enable/disable, run typed actions, or scaffold plugins
   (`horneroctl plugin catalog`).
 - `power` — lock, logout, suspend, reboot, shutdown, and power status
   (`horneroctl power status`).
+- `presenter` — Presenter mode and YouTube recording studio export
+  (`horneroctl presenter status`).
+- `profile` — universal 5-domain workspace profiles and snapshots
+  (`horneroctl profile list`).
 - `recovery` — read-only snapshot and recovery readiness diagnostics
   (`horneroctl recovery doctor`).
 - `shell` — start, stop, restart, inspect logs, IPC, and bar presets
   (`horneroctl shell status`).
+- `store` — Verified Application Store search, install, policies, manifests,
+  and queue (`horneroctl store list`).
 - `studio` — Studio audio profiles, jobs, modes, apps, and diagnostics
   (`horneroctl studio doctor`).
 - `system` — installed edition profile and active compositor info
   (`horneroctl system info`).
+- `update` — unified system update orchestrator across pacman, AUR, Flatpak,
+  and Btrfs checkpoints (`horneroctl update --check`).
 - `version` — print the `horneroctl` version (`horneroctl version`).
-- `wallpaper` — inspect or change the active wallpaper
+- `wallpaper` — inspect, discover, or change the active wallpaper
   (`horneroctl wallpaper current`).
-- `welcome` — open, reset, or configure the Welcome Center on login
-  (`horneroctl welcome status`).
+- `welcome` — open, reset, configure login behavior, and inspect
+  `preview-tx` state for Hornero Welcome (`horneroctl welcome status`).
 
 Run `horneroctl <group> --help` to inspect every subcommand and flag in a
 group.
@@ -103,6 +120,8 @@ run the corresponding CLI command directly; see `horneroctl <command> --help`.
 | See resolved config and state paths | `horneroctl config paths` |
 | Validate the shell configuration | `horneroctl config validate` |
 | See active theme and appearance | `horneroctl appearance status --json` |
+| Get or set visual personality | `horneroctl appearance personality get` |
+| List or apply Hornero Nests | `horneroctl nest list` |
 | Check theme consistency | `horneroctl appearance doctor` |
 | List installed themes | `horneroctl appearance theme list` |
 | Find the current wallpaper | `horneroctl wallpaper current` |
@@ -278,6 +297,45 @@ horneroctl appearance chromatic preview --seed "#D98A3A"
 horneroctl appearance chromatic apply --dry-run
 horneroctl appearance chromatic rollback --yes
 horneroctl appearance chromatic off --yes
+```
+
+## Personalities, Nests, and Welcome preview
+
+`horneroctl appearance personality` reads and updates `appearance.personality`
+atomically in `shell.json` (`cozy` default, `signal`, `kawaii`, `quiet`,
+`neo`, `arcade`) without touching your theme palette or other settings. See
+[Visual personalities](personalities.md):
+
+```sh
+horneroctl appearance personality get
+horneroctl appearance personality get --json
+horneroctl appearance personality set signal --dry-run
+horneroctl appearance personality set kawaii --yes
+```
+
+`horneroctl nest` manages data-only `schemaVersion: 1` Hornero Nests with
+strict allowlist validation, zero code execution, and an automatic snapshot
+backup before `apply` mutates theme, layout, personality, workspace face, or
+experience mode. See [Hornero Nests](nests.md):
+
+```sh
+horneroctl nest list --json
+horneroctl nest show cozy-desktop
+horneroctl nest export ./my-nest.json --dry-run
+horneroctl nest apply cozy-desktop --dry-run
+horneroctl nest apply cozy-desktop --yes
+```
+
+`horneroctl welcome preview-tx` is the single-writer transaction interface
+for `$XDG_STATE_HOME/hornero/welcome-preview-tx.json`, backing reversible
+Welcome previews across theme, personality, wallpaper, layout, and experience
+mode (and tolerating pre-2.0.0 recovery payloads):
+
+```sh
+horneroctl welcome preview-tx status
+horneroctl welcome preview-tx begin --personality cozy --dry-run
+horneroctl welcome preview-tx update --personality signal --experience signal --yes
+horneroctl welcome preview-tx revert --yes
 ```
 
 ## Studio, hardware rollcall, and WebApp/TUI launchers

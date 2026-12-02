@@ -42,7 +42,7 @@ implementación quedan en los repositorios de la
 | Conocer qué está probado y qué no | [Probado y no probado](hardware/tested-and-untested.md) · [Problemas por síntoma](troubleshooting/by-symptom.md) |
 | Usar el escritorio, las apps y el Centro de control | [Desktop](desktop/README.md) · [Apps y flujos](applications/README.md) |
 | Conocer el aspecto Hornero Signal: temas, tipografía, accesibilidad | [Hornero Signal](desktop/hornero-signal.md) |
-| Cambiar temas, colores o el fondo | [Apariencia](desktop/appearance.md) · [Fondos](desktop/wallpapers.md) |
+| Cambiar temas, colores o el fondo | [Apariencia](desktop/appearance.md) · [Personalidades](desktop/personalities.md) · [Nests](desktop/nests.md) · [Fondos](desktop/wallpapers.md) |
 | Elegir una disposición de barra | [Layouts](desktop/layouts.md) |
 | Bloquear, reiniciar o apagar la sesión | [Menú de sesión](desktop/session-menu.md) |
 | Buscar un atajo de teclado | [Atajos](desktop/shortcuts.md) |

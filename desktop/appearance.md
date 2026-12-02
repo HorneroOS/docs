@@ -3,7 +3,9 @@
 Start in **Settings → Appearance** when you want a coordinated change. A
 theme is a complete look: it sets every interface colour and also chooses a
 default wallpaper, GTK theme, icon theme and light or dark mode. All themes
-use the [Hornero Signal](hornero-signal.md) design language.
+use the [Hornero Signal](hornero-signal.md) design language, paired with the
+orthogonal [Visual personalities](personalities.md) layer (**`Cozy + Signal`**
+by default) and portable [Hornero Nests](nests.md) composition presets.
 
 > **Release status.** This page describes Hornero Signal, shipped in `v0.2.0`
 > (ISO and Desktop QCOW2) and on `main`/AUR. Earlier ISOs up to
@@ -107,6 +109,20 @@ shell's theme.
   Animations**. The shell also follows the GNOME `enable-animations`
   preference.
 - **Text size** and **animation speed** — in **Settings → Accessibility**.
+
+## Visual personalities and Nests
+
+Themes govern colour only. **Visual personalities** (`cozy` default for
+`Cozy + Signal`, `signal`, `kawaii`, `quiet`, `neo`, `arcade`) adjust corner
+softness, border weight, surface framing, and motion curve bias without
+changing your theme colours. You can change them in **Settings → Appearance →
+Visual personality** or via `horneroctl appearance personality get` and
+`horneroctl appearance personality set <id> --yes`.
+
+To switch personality, theme, layout preset, experience mode, and workspace
+face together with an automatic snapshot backup, use portable data-only
+[Hornero Nests](nests.md) (`horneroctl nest list`, `horneroctl nest apply`).
+See [Visual personalities](personalities.md).
 
 ## Wallpapers
 

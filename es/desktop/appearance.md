@@ -4,7 +4,9 @@ Empezá en **Ajustes → Apariencia** cuando quieras un cambio coordinado. Un
 tema es un aspecto completo: define todos los colores de la interfaz y
 además elige un fondo por defecto, un tema GTK, un tema de íconos y el modo
 claro u oscuro. Todos los temas usan el lenguaje de diseño
-[Hornero Signal](hornero-signal.md).
+[Hornero Signal](hornero-signal.md), combinado con la capa ortogonal de
+[Personalidades visuales](personalities.md) (**`Cozy + Signal`** por defecto)
+y los presets portables [Hornero Nests](nests.md).
 
 > **Estado de release.** Esta página describe Hornero Signal, incluido en
 > `v0.2.0` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las ISO anteriores hasta
@@ -110,6 +112,20 @@ el tema de la shell.
   `enable-animations` de GNOME.
 - **Tamaño del texto** y **velocidad de animación**: en **Ajustes →
   Accesibilidad**.
+
+## Personalidades visuales y Nests
+
+Los temas definen solo colores. Las **personalidades visuales** (`cozy` por
+defecto para `Cozy + Signal`, `signal`, `kawaii`, `quiet`, `neo`, `arcade`)
+ajustan la suavidad de esquinas, peso de bordes, marco de superficie y sesgo
+de curvas de movimiento sin cambiar los colores del tema. Podés cambiarlas en
+**Ajustes → Apariencia → Personalidad visual** o con `horneroctl appearance
+personality get` y `horneroctl appearance personality set <id> --yes`.
+
+Para cambiar personalidad, tema, preset de layout, modo de experiencia y cara
+de workspaces juntos con respaldo automático de snapshot, usá los presets
+solo de datos [Hornero Nests](nests.md) (`horneroctl nest list`, `horneroctl
+nest apply`). Mirá [Personalidades visuales](personalities.md).
 
 ## Fondos
 

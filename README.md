@@ -41,7 +41,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Use the desktop, apps, and Control Center | [Desktop](desktop/README.md) · [Apps and workflows](applications/README.md) |
 | Know what Desktop, Studio and Gaming really offer, verified and not | [Editions](editions/README.md) |
 | Learn the Hornero Signal look: themes, type, accessibility | [Hornero Signal](desktop/hornero-signal.md) |
-| Change themes, colors, or wallpaper | [Appearance](desktop/appearance.md) · [Wallpapers](desktop/wallpapers.md) |
+| Change themes, colors, or wallpaper | [Appearance](desktop/appearance.md) · [Personalities](desktop/personalities.md) · [Nests](desktop/nests.md) · [Wallpapers](desktop/wallpapers.md) |
 | Choose a bar arrangement | [Layouts](desktop/layouts.md) |
 | Lock, restart, or shut down the desktop session | [Session menu](desktop/session-menu.md) |
 | Find a keyboard shortcut | [Shortcuts](desktop/shortcuts.md) |
