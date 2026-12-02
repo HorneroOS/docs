@@ -43,21 +43,28 @@ Select it in **Control Center → Taskbar** (`bar.workspaces.face`:
   measured frame-by-frame on real hardware yet, so no frame-time or
   flicker number is claimed for it.
 
-## Cinematic wallpaper, slideshow and CC0 discovery
+## Cinematic wallpaper, gallery, slideshow and CC0 discovery
 
-Set images from **Settings → Appearance → Background**. Wallpaper changes
-use shader transitions (`circular`, `diagonal`, `aperture`, `crossfade`,
-`scanline`) with cursor, centre or thumbnail reveal origins; Performance
-and Reduced Motion fall back to a plain crossfade. See
+Open the diagonal parallelogram **Cinematic Wallpaper Gallery**
+(`WallpaperGalleryWindow`) from **Settings → Appearance → Background**, by
+typing `>Wallpaper` or `>wallpaper <query>` in the Launcher, via
+`hornero:wallpaperGallery`, or via IPC (`qs -c hornero ipc call wallpaper toggle`).
+Wallpaper changes use GPU shader transitions (`circular`, `diagonal`,
+`aperture`, `crossfade`, `scanline`) with **freeze-frame anti-flicker**
+settling (`ShaderEffectSource` locks across two settle frames or an 80 ms
+safety fallback before animating) and cursor, centre or thumbnail reveal
+origins; Performance and Reduced Motion fall back to a plain crossfade. See
 [Wallpapers](wallpapers.md).
 
 - **Slideshow** rotates your collection or only your favourites,
   sequentially or at random, at 1, 5, 15, 30 or 60 minute intervals. It
   pauses on battery, over fullscreen windows and when every screen is
   occluded, and says why it is paused.
-- **Discovery (CLI)** searches public wallpaper sources — Wikimedia,
-  Wallhaven and the CC0 collections of the Art Institute of Chicago,
-  NASA and the Metropolitan Museum of Art:
+- **Opt-in discovery (Gallery & CLI)** searches public wallpaper sources —
+  Wikimedia, Wallhaven and the CC0 collections of the Art Institute of
+  Chicago, NASA and the Metropolitan Museum of Art — using a safe local
+  thumbnail proxy (`horneroctl wallpaper thumb` over allowlisted HTTPS CDNs)
+  and only downloads full images after explicit user action:
 
 ```sh
 horneroctl wallpaper discover "patagonia" --source all --json
@@ -80,8 +87,25 @@ previews and a per-mode variant preference, so dark and light can keep
 different characters. The curated catalogue has **25 themes**; start
 from [Appearance](appearance.md) and [Hornero Signal](hornero-signal.md).
 
-## Media surfaces: radial, liquid, vinyl, EQ and lyrics
+## Signal shaders and media surfaces (0% idle)
 
+Three clean-room Signal shaders render live telemetry, media scrubbing and
+temporal sweep with strict pause/hidden/Reduced-Motion gating and full
+software fallbacks:
+
+- **Seekbar carrier wave (`seekbarwave.frag.qsb` / `SignalSeekBar`):**
+  Animates a subtle carrier wave while media is playing and the surface is
+  visible; decays to a crisp flat bar when paused, stops its
+  `FrameAnimation`, and falls back to a software progress bar under
+  Reduced Motion or software rendering.
+- **Telemetry history curve (`historygraph.frag.qsb` / `SignalHistoryGraph`):**
+  Renders up to 64 normalized samples with a `<= 700 ms` `OutCubic` shift
+  only when a new sample arrives while visible (zero timers or frame loops
+  when settled or hidden), with a `Shape` `CurveRenderer` software fallback.
+- **Orbital seconds arc (`clocksecondarc.frag.qsb` in `OrbitalClockWeather`):**
+  Sweeps a radial seconds arc with trailing phosphor glow via a `220 ms`
+  `OutCubic` transition on `Time.seconds`, gated on visibility, active
+  orbital mode and `!reducedMotion`, with a `PathAngleArc` software fallback.
 - **Radial spectrum** in the media surfaces is backed by real audio
   values (Cava), not a decorative loop.
 - **Liquid gauges** show bounded levels (volume, battery-style meters)
@@ -92,6 +116,29 @@ from [Appearance](appearance.md) and [Hornero Signal](hornero-signal.md).
 - **10-band EQ** lives in the audio controls; **lyrics** sync to the
   playing track when the media source provides them. Without a lyrics
   source, no lyrics are shown rather than invented ones.
+
+## Drawers, Sidebar, Dashboard tabs and IPC
+
+Alongside **Dashboard**, **Utilities**, **OSD**, **Session**, **Launcher**
+and **Layout Picker**, the **Sidebar** (Notification Center) drawer holds
+grouped notifications and can be opened via
+`qs -c hornero ipc call drawers toggle sidebar`, the `hornero:sidebar`
+shortcut, or an inward drag from the right screen edge.
+
+- **Hover-resize stabilization:** Switching `Controls | Tools | Window`
+  tabs in Utilities, changing Dashboard tabs or clicking inside
+  hover-opened popouts engages resize grace timers and a passive click
+  latch so surfaces never dismiss while resizing under the pointer.
+- **Dashboard tab deep-linking & popout IPC:** Jump directly to native
+  (`dash`, `media`, `performance`, `weather`, `workspaces`) or extension
+  Dashboard tabs, and open or inspect bar popouts deterministically over IPC:
+
+```sh
+qs -c hornero ipc call drawers dashboardTab media
+qs -c hornero ipc call popouts list
+qs -c hornero ipc call popouts open audio
+qs -c hornero ipc call popouts status
+```
 
 ## Temporal dashboard and Insights privacy
 

@@ -45,21 +45,29 @@ resortan a cápsula al aterrizar. Elegila en
   midió cuadro a cuadro en hardware real, así que no se afirma ningún
   número de frame-time ni de flicker.
 
-## Wallpaper cinematográfico, slideshow y descubrimiento CC0
+## Wallpaper cinematográfico, galería, slideshow y descubrimiento CC0
 
-Elegí imágenes desde **Ajustes → Apariencia → Fondo**. Los cambios de
-wallpaper usan transiciones con shaders (`circular`, `diagonal`,
-`aperture`, `crossfade`, `scanline`) con origen de revelado en el cursor,
-el centro o la miniatura; Performance y Reduced Motion caen a un
-crossfade simple. Mirá [Wallpapers](wallpapers.md).
+Abrí la **Galería Cinemática de Fondos** diagonal en paralelogramo
+(`WallpaperGalleryWindow`) desde **Ajustes → Apariencia → Fondo**,
+escribiendo `>Wallpaper` o `>wallpaper <consulta>` en el Lanzador, mediante
+`hornero:wallpaperGallery` o por IPC
+(`qs -c hornero ipc call wallpaper toggle`). Los cambios de fondo usan
+transiciones con shaders GPU (`circular`, `diagonal`, `aperture`,
+`crossfade`, `scanline`) con estabilización **freeze-frame anti-parpadeo**
+(`ShaderEffectSource` bloqueado durante dos cuadros de asentamiento o un
+respaldo seguro de 80 ms antes de animar) y origen de revelado en el cursor,
+el centro o la miniatura; Performance y Reduced Motion caen a un crossfade
+simple. Mirá [Fondos](wallpapers.md).
 
 - **Slideshow** rota tu colección o solo tus favoritos, en orden o al
   azar, cada 1, 5, 15, 30 o 60 minutos. Se pausa con batería, sobre
   ventanas en pantalla completa y cuando todas las pantallas están
   ocluidas, y dice por qué se pausó.
-- **Descubrimiento (CLI)** busca en fuentes públicas de wallpapers:
-  Wikimedia, Wallhaven y las colecciones CC0 del Art Institute of
-  Chicago, la NASA y el Metropolitan Museum of Art:
+- **Descubrimiento opcional (Galería y CLI)** busca en fuentes públicas de
+  wallpapers —Wikimedia, Wallhaven y las colecciones CC0 del Art Institute
+  of Chicago, la NASA y el Metropolitan Museum of Art— mediante un proxy
+  local seguro de miniaturas (`horneroctl wallpaper thumb` sobre CDNs HTTPS
+  permitidos) y descarga imágenes completas solo tras una acción explícita:
 
 ```sh
 horneroctl wallpaper discover "patagonia" --source all --json
@@ -82,8 +90,27 @@ y una preferencia de variante por modo, así dark y light pueden tener
 caracteres distintos. El catálogo curado tiene **25 temas**; empezá por
 [Apariencia](appearance.md) y [Hornero Signal](hornero-signal.md).
 
-## Superficies de medios: radial, liquid, vinyl, EQ y letras
+## Shaders Signal y superficies de medios (0 % en reposo)
 
+Tres shaders Signal clean-room dibujan telemetría en vivo, búsqueda de
+medios y barrido temporal con bloqueo estricto cuando están en pausa, ocultos
+o con Reduced Motion, más respaldos por software completos:
+
+- **Onda portadora del seekbar (`seekbarwave.frag.qsb` / `SignalSeekBar`):**
+  Anima una onda sutil mientras el medio suena y la superficie es visible;
+  decae a una barra plana al pausar, detiene su `FrameAnimation` y recurre
+  a una barra de progreso por software en Reduced Motion o renderizado
+  software.
+- **Curva de historial de telemetría (`historygraph.frag.qsb` / `SignalHistoryGraph`):**
+  Renderiza hasta 64 muestras normalizadas con desplazamiento suave
+  `OutCubic` (`<= 700 ms`) solo al llegar una muestra nueva mientras es
+  visible (cero timers o loops de cuadros en reposo u oculto), con respaldo
+  por software mediante `Shape` `CurveRenderer`.
+- **Arco orbital de segundos (`clocksecondarc.frag.qsb` en `OrbitalClockWeather`):**
+  Barre un arco radial de segundos con estela de fósforo mediante una
+  transición `OutCubic` de `220 ms` sobre `Time.seconds`, habilitado solo
+  con visibilidad, modo orbital activo y sin Reduced Motion, con respaldo
+  `PathAngleArc` por software.
 - **Espectro radial** en las superficies de medios se respalda en valores
   de audio reales (Cava), no en un loop decorativo.
 - **Medidores liquid** muestran niveles acotados (volumen, batería) y
@@ -94,6 +121,31 @@ caracteres distintos. El catálogo curado tiene **25 temas**; empezá por
   sincronizan con el tema en curso cuando la fuente de medios las
   provee. Sin fuente de letras, no se muestra ninguna en vez de
   inventarla.
+
+## Cajones, Sidebar, pestañas del Dashboard e IPC
+
+Junto con **Dashboard**, **Utilities**, **OSD**, **Session**, **Launcher**
+y **Layout Picker**, el cajón **Sidebar** (Centro de notificaciones) agrupa
+las notificaciones y se abre con
+`qs -c hornero ipc call drawers toggle sidebar`, el atajo
+`hornero:sidebar` o deslizando hacia adentro desde el borde derecho.
+
+- **Estabilización hover-resize:** Cambiar entre las pestañas
+  `Controls | Tools | Window` en Utilities, cambiar de pestaña en el
+  Dashboard o hacer clic dentro de popouts abiertos por hover activa
+  temporizadores de gracia por redimensionado y un latch pasivo de clic
+  para que la superficie no se cierre al cambiar de tamaño bajo el puntero.
+- **Acceso directo a pestañas del Dashboard e IPC de popouts:** Saltá directo
+  a pestañas nativas (`dash`, `media`, `performance`, `weather`,
+  `workspaces`) o de extensiones del Dashboard, y abrí o inspeccioná
+  popouts de barra de forma determinista por IPC:
+
+```sh
+qs -c hornero ipc call drawers dashboardTab media
+qs -c hornero ipc call popouts list
+qs -c hornero ipc call popouts open audio
+qs -c hornero ipc call popouts status
+```
 
 ## Dashboard temporal y privacidad de Insights
 

@@ -1,16 +1,39 @@
 # Fondos
 
-Usá **Ajustes → Apariencia → Fondo** para trabajar con el fondo del
-escritorio. Un fondo es solo la imagen detrás de tus ventanas: por defecto
-nunca cambia los colores de la interfaz. Los colores salen del
-[tema](appearance.md) elegido, así que podés combinar cualquier imagen con
-cualquier tema. Para derivar colores de un fondo a propósito, usá
-[Hornero Chromatic](chromatic.md).
+Abrí la **Galería Cinemática de Fondos** desde el Lanzador con `>wallpaper` o
+`>Wallpaper` (o `>wallpaper <consulta>` para filtrar directo), desde
+**Ajustes → Apariencia → Fondo**, mediante el atajo `hornero:wallpaperGallery`
+o por IPC (`qs -c hornero ipc call wallpaper toggle`). Un fondo es solo la
+imagen detrás de tus ventanas: por defecto nunca cambia los colores de la
+interfaz. Los colores salen del [tema](appearance.md) elegido, así que podés
+combinar cualquier imagen con cualquier tema. Para derivar colores de un
+fondo a propósito, usá [Hornero Chromatic](chromatic.md).
 
 > **Estado de release.** Los colores independientes del fondo llegaron con
 > [Hornero Signal](hornero-signal.md) y vienen incluidos en `v0.2.0` (ISO y
 > QCOW2 de Desktop) además de `main`/AUR. Las ISO anteriores hasta la
 > `v0.2.0-preview32` generaban los colores de la shell a partir del fondo.
+
+## Galería cinemática y revelados en GPU
+
+La ventana unificada `WallpaperGalleryWindow` dibuja un carrusel diagonal en
+paralelogramo (más vistas en grilla y lista) sobre el escritorio vivo para
+que las transiciones de revelado sigan visibles detrás:
+
+- **Pestañas y filtros:** Cambiá entre **Local**, **Favoritos** y
+  **Descubrir**, filtrá por texto o resolución (`All`, `1080p`, `4K`), elegí
+  un monitor específico o todas las pantallas y controlá el slideshow.
+- **Revelados anti-parpadeo con freeze-frame:** Al cambiar de fondo se usan
+  transiciones por shader GPU (`circular`, `diagonal`, `aperture`,
+  `crossfade`, `scanline`). Antes de arrancar el revelado, la shell congela
+  las texturas `ShaderEffectSource` de origen y destino durante dos cuadros
+  de estabilización (con un respaldo seguro de 80 ms) para evitar parpadeos
+  al cargar o escalar la imagen nueva. Con movimiento reducido cae a un
+  fundido de 90 ms.
+- **Lanzador e IPC:** Escribir `>wallpaper` o `>Wallpaper` (o
+  `>wallpaper <consulta>`) en el Lanzador abre directamente la galería en vez
+  de duplicar una tira interna. También podés automatizarla con
+  `qs -c hornero ipc call wallpaper open|close|toggle|next|prev|random|status`.
 
 ## Poné un fondo local
 
@@ -74,12 +97,33 @@ fotografías, ilustraciones originales, renders conceptuales y capturas del
 escritorio en funcionamiento según su procedencia real; las capturas
 tomadas antes de Hornero Signal están etiquetadas como apariencia anterior.
 
+## Descubrimiento CC0 y abierto opcional
+
+Por defecto, Hornero se mantiene offline y nunca descarga fondos en segundo
+plano (`horneroctl wallpaper set` y `horneroctl wallpaper current` no hacen
+ningún pedido de red). Cuando buscás explícitamente con
+`horneroctl wallpaper discover` o abrís la pestaña **Descubrir** en la
+Galería de Fondos, podés explorar fuentes públicas: **Wikimedia**,
+**Wallhaven** y las colecciones CC0/Dominio Público del **Art Institute of
+Chicago**, la **NASA** y **The Met**:
+
+```sh
+horneroctl wallpaper discover "patagonia" --source all --json
+```
+
+- **Proxy local seguro para miniaturas:** Las miniaturas remotas se descargan
+  bajo demanda con `horneroctl wallpaper thumb` únicamente desde CDNs HTTPS en
+  lista blanca y se cachean localmente antes de mostrarse.
+- **Descarga solo por acción explícita:** Ninguna imagen en resolución
+  completa se descarga hasta que la elegís y confirmás en la galería o
+  corrés `horneroctl wallpaper download`.
+
 ## Cuando el fondo de un tema no está disponible
 
 El manifiesto de un tema puede nombrar una imagen por defecto y una
 colección sin incluir la imagen. Si ese archivo no está, el tema se aplica
-igual; elegí una imagen instalada o pasale a la CLI un archivo local.
-Hornero no descarga imágenes por su cuenta.
+igual; elegí una imagen instalada, pasale a la CLI un archivo local o usá
+la pestaña opcional **Descubrir** para bajar uno por tu cuenta.
 
 Para inspeccionar los metadatos de fondos de todos los temas instalados:
 

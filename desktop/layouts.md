@@ -5,10 +5,10 @@ the window arrangement: that is controlled by the compositor's window-layout
 profile. This keeps two useful choices separate — **where shell controls
 live** and **how windows are arranged**.
 
-> **Release status.** The 14-preset catalogue, the Cockpit default, and
-> Cockpit Clear ship in `v0.2.0` (ISO and Desktop QCOW2) and on `main`/AUR,
-> covered by Shell automated tests, live KVM checks, and daily production use.
-> Earlier ISOs up to `v0.2.0-preview32` shipped the 15-preset catalogue.
+> **Release status.** The 16-preset catalogue, the Cockpit default, and
+> Cockpit Clear ship on `main`/AUR, covered by Shell automated tests, live
+> KVM checks, and daily production use. Signed `v0.2.0` media shipped with
+> 14 presets before **Floating Island** and **Productivity** were restored.
 
 Open the Layout Picker with **Super + Shift + B**. Its topology previews show
 whether a preset uses a side rail, one or two horizontal bars, clear surfaces,
@@ -19,22 +19,20 @@ without applying.
 topology thumbnails. Cockpit, described as top plus bottom, is marked
 as the active layout.](https://www.horneroos.com/captures/cap-cc-02.png)
 
-*Settings → Layout: pick a bar arrangement; it applies at once. This
-capture is from the maintainer's machine (19 November 2026) and predates
-the catalogue trim described below, so its grid still lists presets
-that have since been removed.*
+*Settings → Layout: pick a bar arrangement; it applies at once. Running-desktop
+capture from the maintainer's machine, 19 November 2026.*
 
 ## Presets
 
-Hornero ships fourteen presets. **Cockpit is the factory default** on every
+Hornero ships sixteen presets. **Cockpit is the factory default** on every
 edition and after a factory reset.
 
 | Family | Presets |
 | --- | --- |
 | Rails | Hornero Left, Hornero Right, Minimal Left |
 | Horizontal bars | Minimal Top, Classic Top, Classic Bottom |
-| Multi-surface | Cockpit, Cockpit Clear, Horizon, Islands, Minimal Float |
-| Docked and focused | Dock Bottom, Studio, Gaming |
+| Multi-surface | Cockpit, Cockpit Clear, Horizon, Islands, Floating Island, Minimal Float |
+| Docked and focused | Dock Bottom, Productivity, Studio, Gaming |
 
 What each one is for:
 
@@ -48,6 +46,8 @@ What each one is for:
 - **Horizon** — one slab carries every control and reading; workspaces rest
   on a clear line below.
 - **Islands** — three floating islands: controls, time, status.
+- **Floating Island** — one compact floating module: workspaces, clock and
+  status in a hairline frame.
 - **Minimal Float** — a soft floating top ribbon with workspaces, the time
   and a few tools (preset id `cozy-minimal`, formerly named Cozy Minimal).
 - **Classic Top** and **Classic Bottom** — a traditional bar with the full
@@ -56,6 +56,8 @@ What each one is for:
   workspaces and power, and little else.
 - **Dock Bottom** — a bottom dock with launcher, workspaces, pinned apps,
   tools and status.
+- **Productivity** — a calm focused-work rail with workspaces, the active
+  window, the clock and only the essential tray.
 - **Studio** — a top bar for creative work: media and audio at hand and a
   stable reserved canvas.
 - **Gaming** — a minimal bottom bar with no logo.
@@ -76,18 +78,12 @@ windows are open.](https://www.horneroos.com/captures/cap-layout-01.png)
 of the screen is left to windows. Running-desktop capture from the
 maintainer's machine, 19 November 2026.*
 
-### Presets that were removed
+### Catalogue history
 
-The catalogue shrank from fifteen to fourteen because two presets repeated
-others: **Floating Island** duplicated Minimal Float and **Productivity**
-duplicated Minimal Top. Cozy Minimal was renamed Minimal Float.
-
-Nothing breaks if you were using one of them. Applying a preset copies its
-bars into your own configuration, so a desktop that already uses a removed
-preset keeps working unchanged; only the picker no longer lists it. If an
-Experience mode named a removed preset as its preferred layout, the shell
-migrates that choice once (Floating Island to Minimal Float, Productivity to
-Minimal Top). Re-apply a layout from the picker whenever you want to move.
+Applying a preset copies its bars into your own configuration, so custom
+bars keep working unchanged across catalogue updates. Cozy Minimal is
+displayed as **Minimal Float** (`cozy-minimal`), and **Floating Island**
+and **Productivity** sit alongside it in the 16-preset picker.
 
 ## Cockpit Clear
 

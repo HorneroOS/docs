@@ -1,7 +1,7 @@
 # Desktop: build your world
 
 The base edition: Hornero Shell on Wayland, Hyprland (default) and Niri as
-supported compositor backends, Hornero Signal visuals, 14 bar layouts,
+supported compositor backends, Hornero Signal visuals, 16 bar layouts,
 themes, experience modes and a plugin system. Studio and Gaming extend it;
 they do not replace it.
 

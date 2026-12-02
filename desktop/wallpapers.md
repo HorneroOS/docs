@@ -1,15 +1,39 @@
 # Wallpapers
 
-Use **Settings → Appearance → Background** to work with the desktop
-background. A wallpaper is only the image behind your windows: by default it
-never changes interface colours. Colours come from the selected
-[theme](appearance.md), so you can pair any image with any theme. To derive
-colours from a wallpaper on purpose, use [Hornero Chromatic](chromatic.md).
+Open the **Cinematic Wallpaper Gallery** from the Launcher with
+`>wallpaper` or `>Wallpaper` (or `>wallpaper <query>` to filter right away),
+from **Settings → Appearance → Background**, via the
+`hornero:wallpaperGallery` shortcut, or through IPC
+(`qs -c hornero ipc call wallpaper toggle`). A wallpaper is only the image
+behind your windows: by default it never changes interface colours. Colours
+come from the selected [theme](appearance.md), so you can pair any image
+with any theme. To derive colours from a wallpaper on purpose, use
+[Hornero Chromatic](chromatic.md).
 
 > **Release status.** Wallpaper-independent colours arrived with
 > [Hornero Signal](hornero-signal.md) and ship in `v0.2.0` (ISO and Desktop
 > QCOW2) as well as `main`/AUR. Earlier ISOs up to `v0.2.0-preview32` generated
 > shell colours from the wallpaper.
+
+## Cinematic Wallpaper Gallery and GPU reveals
+
+The unified `WallpaperGalleryWindow` renders a diagonal parallelogram
+carousel (plus grid and list views) over the live desktop so reveal
+transitions remain visible behind it:
+
+- **Tabs and filters:** Switch between **Local**, **Favorites**, and
+  **Discover**, filter by text or resolution (`All`, `1080p`, `4K`), target a
+  specific monitor or all screens, and toggle slideshow playback.
+- **Freeze-frame anti-flicker reveals:** Switching wallpapers uses GPU shader
+  transitions (`circular`, `diagonal`, `aperture`, `crossfade`, `scanline`).
+  Before starting the reveal, the shell freezes source and destination
+  `ShaderEffectSource` frames across two settle frames (with an 80 ms safety
+  fallback) so loading or scaling the next image never flickers mid-sweep.
+  Reduced Motion falls back to a 90 ms fade.
+- **Launcher and IPC:** Typing `>wallpaper` or `>Wallpaper` (or
+  `>wallpaper <query>`) in the Launcher opens the gallery directly rather than
+  embedding a duplicate strip. Script or bind actions with
+  `qs -c hornero ipc call wallpaper open|close|toggle|next|prev|random|status`.
 
 ## Set a local wallpaper
 
@@ -74,12 +98,33 @@ original artwork, concept renders and running-desktop screenshots by their
 actual provenance; desktop captures taken before Hornero Signal are labelled
 as showing the previous appearance.
 
+## Opt-in CC0 and open discovery
+
+By default, Hornero stays offline and never downloads wallpapers in the
+background (`horneroctl wallpaper set` and `horneroctl wallpaper current` make
+zero network requests). When you explicitly search via
+`horneroctl wallpaper discover` or open the **Discover** tab in the
+Wallpaper Gallery, you can browse public sources — **Wikimedia**,
+**Wallhaven**, and the CC0/Public Domain collections of the **Art Institute
+of Chicago**, **NASA**, and **The Met**:
+
+```sh
+horneroctl wallpaper discover "patagonia" --source all --json
+```
+
+- **Safe local thumbnail proxy:** Remote thumbnails are fetched on demand by
+  `horneroctl wallpaper thumb` only from allowlisted HTTPS CDNs and cached
+  locally before display.
+- **Explicit download only:** No full-resolution image is downloaded until you
+  explicitly choose and confirm it in the gallery or run
+  `horneroctl wallpaper download`.
+
 ## When a theme wallpaper is unavailable
 
 A theme's manifest can name a default image and a wallpaper collection
 without shipping the image. If that media is not present, the theme still
-applies; choose an installed image or point the CLI at a local file. Hornero
-does not download an image on your behalf.
+applies; choose an installed image, point the CLI at a local file, or use
+the opt-in **Discover** tab to fetch one yourself.
 
 To inspect wallpaper metadata for every installed theme:
 

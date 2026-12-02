@@ -37,7 +37,7 @@ contributor instructions before editing.
   the contribution surfaces, settings schema v2 and per-instance widgets.
 - [Extensions authoring guide](extensions.md) — PluginKit 3 and manifest
   v3, the Signal Theme and glyphs, surfaces, desktop widgets, providers,
-  settings, translations, trust model, the catalogue of 36, and a
+  settings, translations, trust model, the catalogue of 37, and a
   complete worked example extension.
 - [Contributing](contributing.md) — branch, review, and cross-repository
   expectations.

@@ -1,7 +1,7 @@
 # Desktop: construí tu mundo
 
 La edición base: Hornero Shell sobre Wayland, con Hyprland (por defecto) y
-Niri como backends de compositor soportados, visuales Hornero Signal, 14
+Niri como backends de compositor soportados, visuales Hornero Signal, 16
 layouts, temas, modos de experiencia y un sistema de plugins. Studio y
 Gaming la extienden; no la reemplazan.
 

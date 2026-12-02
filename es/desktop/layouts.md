@@ -5,11 +5,11 @@ cambian la disposición de las ventanas: eso lo controla el perfil de layout
 de ventanas del compositor. Así se mantienen separadas dos elecciones útiles:
 **dónde viven los controles de la shell** y **cómo se acomodan las ventanas**.
 
-> **Estado de release.** El catálogo de 14 presets, el valor por defecto
-> Cockpit y Cockpit Clear vienen incluidos en `v0.2.0` (ISO y QCOW2 de Desktop)
-> y en `main`/AUR, cubiertos por pruebas automáticas de Shell, verificación en
-> verificación en KVM y uso diario en producción. Las ISO anteriores hasta la
-> `v0.2.0-preview32` inclusive traían el catálogo previo de quince presets.
+> **Estado de release.** El catálogo de 16 presets, el valor por defecto
+> Cockpit y Cockpit Clear están disponibles en `main`/AUR, cubiertos por
+> pruebas automáticas de Shell, verificación en KVM y uso diario en
+> producción. Los medios firmados de `v0.2.0` salieron con 14 presets antes de
+> que se restauraran **Floating Island** y **Productivity**.
 
 Abrí el selector de layouts con **Super + Shift + B**. Las vistas previas de
 topología muestran si un preset usa un riel lateral, una o dos barras
@@ -22,21 +22,20 @@ más inferior, está marcado como layout
 activo.](https://www.horneroos.com/captures/cap-cc-02.png)
 
 *Ajustes → Layout: elegí una disposición de barras; se aplica en el
-momento. La captura es del equipo del maintainer (19 de noviembre de
-2026) y es anterior a la reducción del catálogo, por eso todavía lista
-presets ya eliminados.*
+momento. Captura real del escritorio en el equipo del maintainer, 19 de
+noviembre de 2026.*
 
 ## Presets
 
-Hornero trae catorce presets. **Cockpit es el valor de fábrica** en todas las
-ediciones y después de un reseteo de fábrica.
+Hornero trae dieciséis presets. **Cockpit es el valor de fábrica** en todas
+las ediciones y después de un reseteo de fábrica.
 
 | Familia | Presets |
 | --- | --- |
 | Rieles | Hornero Left, Hornero Right, Minimal Left |
 | Barras horizontales | Minimal Top, Classic Top, Classic Bottom |
-| Multisuperficie | Cockpit, Cockpit Clear, Horizon, Islands, Minimal Float |
-| Dock y enfoque | Dock Bottom, Studio, Gaming |
+| Multisuperficie | Cockpit, Cockpit Clear, Horizon, Islands, Floating Island, Minimal Float |
+| Dock y enfoque | Dock Bottom, Productivity, Studio, Gaming |
 
 Para qué sirve cada uno:
 
@@ -52,6 +51,8 @@ Para qué sirve cada uno:
 - **Horizon** — una sola placa lleva todos los controles y lecturas; los
   espacios de trabajo descansan en una línea clara debajo.
 - **Islands** — tres islas flotantes: controles, hora, estado.
+- **Floating Island** — un módulo flotante compacto: espacios de trabajo,
+  reloj y estado en un marco hairline.
 - **Minimal Float** — una cinta superior flotante y suave con espacios de
   trabajo, la hora y unas pocas herramientas (id de preset `cozy-minimal`,
   antes llamado Cozy Minimal).
@@ -61,6 +62,8 @@ Para qué sirve cada uno:
   espacios de trabajo y energía, y poco más.
 - **Dock Bottom** — un dock inferior con lanzador, espacios de trabajo,
   apps fijadas, herramientas y estado.
+- **Productivity** — un riel tranquilo para trabajo enfocado: espacios de
+  trabajo, ventana activa, reloj y solo la bandeja esencial.
 - **Studio** — una barra superior para trabajo creativo: medios y audio a
   mano y un lienzo estable reservado.
 - **Gaming** — una barra inferior mínima, sin logo.
@@ -82,19 +85,13 @@ abiertas.](https://www.horneroos.com/captures/cap-layout-01.png)
 resto de la pantalla para las ventanas. Captura real del escritorio en
 el equipo del maintainer, 19 de noviembre de 2026.*
 
-### Presets que se eliminaron
+### Historial del catálogo
 
-El catálogo pasó de quince a catorce presets porque dos repetían a otros:
-**Floating Island** duplicaba a Minimal Float y **Productivity** duplicaba a
-Minimal Top. Cozy Minimal pasó a llamarse Minimal Float.
-
-Si usabas alguno, no se rompe nada. Aplicar un preset copia sus barras a tu
-propia configuración, así que un escritorio que ya usa un preset eliminado
-sigue funcionando igual; solo el selector deja de listarlo. Si un modo de
-experiencia nombraba un preset eliminado como layout preferido, la shell
-migra esa elección una sola vez (Floating Island a Minimal Float,
-Productivity a Minimal Top). Volvé a aplicar un layout desde el selector
-cuando quieras cambiarte.
+Aplicar un preset copia sus barras a tu propia configuración, así que tus
+barras personalizadas siguen funcionando igual entre actualizaciones del
+catálogo. Cozy Minimal se muestra como **Minimal Float** (`cozy-minimal`),
+y **Floating Island** y **Productivity** conviven con él en el selector de
+16 presets.
 
 ## Cockpit Clear
 

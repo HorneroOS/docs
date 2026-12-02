@@ -25,6 +25,15 @@ pantalla.
 | `Super + W` | Abrir el navegador |
 | `Super + L` | Bloquear la sesión |
 | `Print` / `Shift + Print` | Capturar la pantalla / elegir un área |
+| `>wallpaper` / `hornero:wallpaperGallery` | Abrir la Galería Cinemática de Fondos (prefijo del Lanzador o atajo global) |
+| `hornero:sidebar` | Alternar el cajón Sidebar (Centro de notificaciones) |
+
+Los atajos globales de la shell sin combinación de fábrica
+(`hornero:wallpaperGallery`, `hornero:sidebar`) se pueden asignar en la
+configuración del compositor o disparar desde el Lanzador (`>wallpaper` o
+`>wallpaper <consulta>`) y por IPC
+(`qs -c hornero ipc call wallpaper toggle`,
+`qs -c hornero ipc call drawers toggle sidebar`).
 
 ## Ventanas y espacios de trabajo
 
