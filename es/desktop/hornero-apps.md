@@ -136,7 +136,7 @@ SHA-256 cuando esté fijada y creá su entrada de escritorio XDG:
 
 ```sh
 horneroctl store appimage list
-horneroctl store appimage add ./MiApp.AppImage --sha256 <hex> --yes
+horneroctl store appimage import ./MiApp.AppImage --sha256 <hex> --yes
 ```
 
 Hornero Apps chequea el soporte FUSE (`fuse2`/`fuse3`) y se integra con Gear

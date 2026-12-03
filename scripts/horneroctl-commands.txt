@@ -1,4 +1,4 @@
-# horneroctl command paths, generated from HorneroOS/hornero@dd2ce672187b0d3aeebc916d5d1561da26f5e0d6
+# horneroctl command paths, generated from HorneroOS/hornero@9820787
 # cli/modules/hornero_cli/help.v by scripts/gen-horneroctl-commands.py
 agent
 agent config
@@ -171,6 +171,10 @@ bluetooth doctor
 bluetooth power
 bluetooth restart
 bluetooth status
+boot
+boot eac-plan
+boot entries
+boot status
 capture
 capture clipboard
 capture color
@@ -298,6 +302,18 @@ hypr windows status
 hypr workspace
 hypr workspace next
 hypr workspace prev
+kernel
+kernel install
+kernel list
+kernel migrate
+kernel plan
+kernel plan install
+kernel plan remove
+kernel plan switch
+kernel recommend
+kernel remove
+kernel status
+kernel switch
 lock
 lock now
 lock status
@@ -321,8 +337,27 @@ nest show
 package
 package check
 package deps
+package history
+package repair
+package status
 package updates
 package upgrade
+perf
+perf list
+perf scheduler
+perf scheduler disable
+perf scheduler list
+perf scheduler set
+perf scheduler status
+perf set
+perf set balanced
+perf set battery
+perf set competitive-gaming
+perf set development
+perf set gaming
+perf set performance
+perf set studio
+perf status
 playground
 playground doctor
 playground down
@@ -371,6 +406,23 @@ profile revert
 profile show
 recovery
 recovery doctor
+repo
+repo apply
+repo apply level1
+repo apply level2
+repo apply level3
+repo plan
+repo plan disable
+repo plan level1
+repo plan level2
+repo plan level3
+repo remove-provider
+repo status
+security
+security eac-check
+security plan
+security probe
+security status
 shell
 shell ipc
 shell lock-process
@@ -388,6 +440,9 @@ shell status
 shell stop
 store
 store appimage
+store appimage import
+store appimage list
+store appimage remove
 store categories
 store collections
 store doctor

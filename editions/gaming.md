@@ -34,10 +34,13 @@ adds no controller rules.
 
 - `horneroctl gaming doctor`: Vulkan loader/ICD (64 and 32-bit), GPU driver
   coherence, Steam, Proton builds, GameMode and its client libraries,
-  `vm.max_map_count`, NVIDIA DRM modeset and 32-bit userspace,
-  PipeWire, portal, controllers. Gamescope and MangoHud are **optional**:
-  absent is `WARN`, not a failure (Gamescope fails only if you selected the
-  Handheld profile).
+  `vm.max_map_count`, `ntsync`, NVIDIA DRM `modeset` / `fbdev` and 32-bit
+  userspace, `scx-scheduler`, `secure-boot`, `tpm2`, `luks-pcr7-recovery`,
+  `eac-kernel-signature`, PipeWire, portal, controllers, and recovery
+  readiness. Explicitly distinguishes local readiness from upstream Epic Games /
+  Easy Anti-Cheat server-side allowlisting. Gamescope and MangoHud are
+  **optional**: absent is `WARN`, not a failure (Gamescope fails only if you
+  selected the Handheld profile).
 - `horneroctl gaming launch-options --gamemode --mangohud`: prints a Steam
   launch string from the tools that are installed. It never edits Steam.
   Gamescope composition (`--gamescope --width --height --refresh
@@ -63,7 +66,10 @@ Running-desktop capture from the maintainer's machine,
 4. `horneroctl mode set gaming`, start the game in fullscreen.
 5. Leave with `horneroctl mode set everyday`.
 
-No default tweaks touch the kernel, scheduler, governor or memory.
+Native EEVDF remains the default scheduler; opt-in `sched-ext` profiles
+(`horneroctl perf set gaming`) and upstream-signed `linux-cachyos-eac`
+(`horneroctl kernel plan install linux-cachyos-eac`) are documented in
+[HorneroOS Performance Platform](../architecture/performance-platform.md).
 
 ## Verified
 
@@ -82,8 +88,10 @@ No default tweaks touch the kernel, scheduler, governor or memory.
 
 ## Not validated
 
-- Any specific game, including Cyberpunk 2077; Proton behaviour; anti-cheat
-  (kernel-level anti-cheat is unsupported).
+- Any specific game (including Cyberpunk 2077 or Fortnite), Proton behaviour,
+  or upstream server-side EAC acceptance (live Epic/Fortnite account validation
+  and physical hardware EAC boot on ASUS ROG Strix G16 G615LR remain gated
+  behind explicit hardware authorization).
 - Performance, frame pacing, latency, VRR, HDR, tearing behaviour.
 - Gamescope on NVIDIA, the Gamescope handheld session, controller-only
   navigation, suspend/resume, battery/TDP on handhelds.

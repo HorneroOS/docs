@@ -94,14 +94,16 @@ shows. Running-desktop capture from the maintainer's machine,
 
 ## Apps & assistants
 
+<!-- markdownlint-disable MD013 -->
 | Page | What it covers | Id |
 | --- | --- | --- |
 | Javi | The desktop companion | `companion` |
 | Agent Center | Coding agents on this machine and Javi state | `agents` |
 | Studio | Creative workloads and applications | `studio` |
-| Gaming | Gaming readiness, profiles and gaming mode | `gaming` |
+| Gaming | Gaming readiness, SCX/performance profiles, Secure Boot/EAC status, launchers, gaming mode | `gaming` |
 | Terminal | The terminal used by Hornero launch actions | `terminal` |
 | Extensions | Extensions, their trust and load state | `extensions` |
+<!-- markdownlint-enable MD013 -->
 
 ![The Javi panel open on the desktop, showing the Ask, Agent and Chat
 tabs, one question sent, and an empty activity area that reads "No
@@ -113,11 +115,13 @@ from the maintainer's machine, 19 November 2026.*
 
 ## System
 
+<!-- markdownlint-disable MD013 -->
 | Page | What it covers | Id |
 | --- | --- | --- |
-| System | System information and diagnostics | `system` |
-| Updates | Updates, backups, config snapshots, recovery status | `updates` |
+| System | System information, Kernel Manager (Arch/CachyOS), and diagnostics | `system` |
+| Updates | Updates, Kernel Manager preview, backups, config snapshots, recovery status | `updates` |
 | Session | Session menu behaviour and keybinds | `session` |
+<!-- markdownlint-enable MD013 -->
 
 ## Where to find common tasks
 

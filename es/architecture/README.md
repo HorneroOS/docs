@@ -57,6 +57,11 @@ registra qué revisiones de componentes se compusieron juntas.
   probadas.
 - [Energía y rendimiento](power-performance.md) —
   medición y datos de referencia actuales.
+- [Plataforma de Rendimiento de HorneroOS](performance-platform.md) —
+  arquitectura multi-proveedor de kernel, integración CachyOS en 3 niveles,
+  perfiles `sched-ext`/SCX, slices systemd y sysctls auditados.
+- [Matriz competitiva y benchmarks de línea base](competitive-benchmarks.md) —
+  línea base en metal de `colibri` y matriz comparativa honesta de 7 distros.
 
 Los contratos detallados quedan cerca de su implementación: ver los
 documentos de

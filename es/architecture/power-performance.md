@@ -70,5 +70,23 @@ vale.
 El trabajo de implementación entra en [HorneroOS/shell][shell] y
 [HorneroOS/hornero][hornero]; esta página es dueña de los números.
 
+## Plataforma de Rendimiento (`sched-ext`, slices y línea base)
+
+Más allá de los presupuestos de cuadro de la Shell, la
+[Plataforma de Rendimiento de HorneroOS](performance-platform.md) define:
+
+- **7 perfiles SCX conscientes del hardware** (`horneroctl perf list --json`)
+  con exclusividad de planificador único y vuelta atrás a EEVDF nativo en 1
+  comando (`horneroctl perf scheduler disable --yes`).
+- **Slices systemd de estación de trabajo** (`app-agents.slice`,
+  `app-models.slice`, `app-studio.slice`, `app-games.slice`) con contabilidad
+  cgroup v2 en `user-.slice.d/`.
+- **9 sysctls auditados** en `/usr/lib/sysctl.d/99-hornero-workstation.conf`,
+  cada uno con compromisos documentados y comandos de restauración.
+- **Línea base en metal y matriz competitiva:** mirá
+  [Matriz competitiva y benchmarks de línea base](competitive-benchmarks.md)
+  para la línea base en vivo de `colibri` (`colibri-baseline.json`) y las
+  compuertas honestas `not_measured_on_metal` en distribuciones pares.
+
 [shell]: https://github.com/HorneroOS/shell
 [hornero]: https://github.com/HorneroOS/hornero

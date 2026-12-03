@@ -36,29 +36,47 @@ the live system, and confirm the installer can see your target
 disk. If an internal NVMe drive is missing on an Intel laptop, see
 the VMD/RST note in [Troubleshooting](../troubleshooting/README.md).
 
-## What to choose in the installer today
+## What to choose in the installer
 
-1. Language, keyboard and timezone: pick your real locale; you can
-   change the keyboard later from the desktop.
-2. Edition: Desktop for a general machine, Studio for audio and
-   creative work, Gaming for a game-focused setup. All three are
-   selectable from the same ISO.
-3. Compositor: Hyprland is the default compositor; Niri is also
-   supported as a scrolling Wayland compositor option (see
-   [Wayland compositors](../desktop/compositors.md) for capability
-   differences).
-4. Disk: prefer a whole-disk or manual unencrypted UEFI layout you understand
-   over an alongside/resize option you have not backed up. LUKS full-disk
-   encryption is optional and selectable during partitioning, but remains an
-   unvalidated/advanced path on the `v0.2.0` ISO.
-5. User: create your everyday account and a strong password. That
-   account is the one you will update and configure from.
+Calamares (`3.4.3`) exposes the declarative choices from
+`editions/catalogue.yaml` and `system-allowlist.yaml` with hardware-aware
+recommendations and honest offline/first-boot boundaries:
 
-The ISO uses the Calamares (`3.4.3`) graphical installer. If it fails,
-reboot before retrying and report the failure in the
+1. **Language, keyboard, and timezone:** pick your real locale; you can
+   change keyboard layouts later from the desktop.
+2. **Edition & capabilities:** Desktop, Studio, Gaming (flagship integrated
+   gaming experience), plus Developer capability and planned Server/Agents
+   definitions from the shared ISO.
+3. **Compositor, Visual Personality & Starter Nest:** Hyprland (default) or
+   Niri, one of six Visual Personalities (`signal`, `cozy`, `kawaii`, `quiet`,
+   `neo`, `arcade`), and a matching Starter Nest (`signal-night`,
+   `cozy-desktop`, `kawaii-desktop`, `professional-light`, `studio`, `gaming`).
+4. **Kernel provider & fallback kernel:** official Arch kernels (`linux`
+   default, `linux-lts`, `linux-zen`, `linux-hardened`) or opt-in upstream
+   CachyOS variants (`linux-cachyos`, `linux-cachyos-lts`,
+   `linux-cachyos-bore`, `linux-cachyos-hardened`, `linux-cachyos-eac`), with
+   hardware-aware guidance, fallback kernel selection, and EFI System Partition
+   (ESP) MiB verification. Offline installs default to bundled Arch artifacts
+   and note when network-only opt-ins require first-boot sync.
+5. **Performance profile & `sched-ext` preset:** choose one of the seven
+   canonical profiles (`balanced` default, `performance`, `development`,
+   `studio`, `gaming`, `competitive-gaming`, `battery`).
+6. **Bootloader, storage & Secure Boot / EAC prep:** choose GRUB or UEFI
+   `systemd-boot`, optional Btrfs subvolumes (`/@snapshots` readiness),
+   optional LUKS encryption, dual-boot preservation, and explicit opt-in
+   Competitive Gaming / EAC Linux v2 boot preparation (never silently wiping or
+   modifying firmware keys). Prefer a whole-disk or understood UEFI layout and
+   verify LUKS paths in a VM or test machine first.
+7. **Curated apps, extensions & gaming launchers:** select extension
+   compositions (`base-graphical`, `developer`, `studio`, `gaming`, `optional`)
+   and gaming launchers (`steam`, `lutris`, `heroic-games-launcher`, or guided
+   `epic-games-launcher` with explicit proprietary consent).
+8. **User account:** create your everyday account and a strong password.
+
+If Calamares fails, reboot before retrying and report the failure in the
 [installer issue chooser](https://github.com/HorneroOS/installer/issues/new/choose)
-with the ISO name, firmware type, encryption choice and the exact
-step that failed.
+with the ISO name, firmware type, encryption choice, and the exact step that
+failed.
 
 ## First boot
 

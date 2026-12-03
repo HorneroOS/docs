@@ -52,6 +52,11 @@ component revisions were composed together.
   tested compositions relate.
 - [Power and performance](power-performance.md) — measurement and current
   reference data.
+- [HorneroOS Performance Platform](performance-platform.md) — multi-provider
+  kernel architecture, 3-level CachyOS integration, `sched-ext`/SCX profiles,
+  systemd slices, and audited sysctls.
+- [Competitive and baseline benchmarks](competitive-benchmarks.md) — `colibri`
+  bare-metal baseline and honest 7-distro comparison matrix.
 
 Detailed contracts stay close to their implementation: see the Shell
 [architecture](https://github.com/HorneroOS/shell/blob/main/docs/ARCHITECTURE.md),
