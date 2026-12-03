@@ -57,11 +57,13 @@ HorneroOS integra los repositorios upstream de CachyOS en tres niveles
 estrictos opt-in definidos en `config/system/pacman/cachyos-policy.toml` y
 aplicados por `horneroctl repo`:
 
+<!-- markdownlint-disable MD013 -->
 | Nivel | Alcance | Precedencia | ¿Reemplaza userspace Arch? |
 | --- | --- | --- | --- |
 | Nivel 1 (`level1`) | Kernels, headers, módulos NVIDIA/ZFS coincidentes, keyring, mirrorlist y artefactos EAC en lista blanca | Debajo de `[core]`, `[extra]`, `[multilib]` | No |
 | Nivel 2 (`level2`) | Extiende Nivel 1 con herramientas SCX en lista blanca (`scx-scheds`, `scx-tools`, `cachyos-rate-mirrors`, `ananicy-cpp` validado) | Debajo de `[core]`, `[extra]`, `[multilib]` | No |
 | Nivel 3 (`level3`) | Opt-in explícito de userspace optimizado por ISA (`cachyos-v3`, `cachyos-v4`, `cachyos-znver4`) | Encima de `[core]`, `[extra]`, `[multilib]` | Sí (solo opt-in explícito) |
+<!-- markdownlint-enable MD013 -->
 
 ```sh
 horneroctl repo status --json
@@ -94,6 +96,7 @@ Reglas de integridad y precedencia:
 Los perfiles de rendimiento se declaran en `config/system/scx/profiles.toml` y
 se administran con `horneroctl perf` y el Centro de control:
 
+<!-- markdownlint-disable MD013 -->
 | ID de perfil | Planificador SCX | Perfil de energía | Slice destino | Modo de experiencia | ¿Requiere kernel EAC? |
 | --- | --- | --- | --- | --- | --- |
 | `balanced` | EEVDF nativo (u opcional `scx_cosmos` `Auto`) | `balanced` | `user.slice` | `everyday` | No |
@@ -103,6 +106,7 @@ se administran con `horneroctl perf` y el Centro de control:
 | `gaming` | `scx_lavd` (`Gaming`) | `performance` | `app-games.slice` | `gaming` | No |
 | `competitive-gaming` | `scx_flash` (`Gaming`) | `performance` | `app-games.slice` | `gaming` | Sí (`linux-cachyos-eac`) |
 | `battery` | `scx_cosmos` (`PowerSave`) | `power-saver` | `user.slice` | `everyday` | No |
+<!-- markdownlint-enable MD013 -->
 
 ### Cambios en ejecución vs límites con reinicio
 
@@ -140,12 +144,14 @@ HorneroOS habilita la contabilidad cgroup v2 en
 `TasksAccounting=true`) y distribuye cuatro slices de usuario para aislar
 cargas pesadas sin ahogar al compositor interactivo, el audio ni los juegos:
 
+<!-- markdownlint-disable MD013 -->
 | Slice | Carga | `CPUWeight` | `IOWeight` | `MemoryHigh` | Política `systemd-oomd` |
 | --- | --- | --- | --- | --- | --- |
 | `app-agents.slice` | Sandboxes de agentes de código, builds, contenedores | `50` | `50` | `60%` | `ManagedOOMSwap=kill`, `ManagedOOMMemoryPressure=kill` |
 | `app-models.slice` | Inferencia local de LLMs (`ollama`, `llama-server`) | `20` | `20` | `50%` | `ManagedOOMSwap=kill`, `ManagedOOMMemoryPressure=kill` |
 | `app-studio.slice` | DAWs, OBS, pipelines creativos de video/3D | `150` | `150` | `75%` | `ManagedOOMSwap=auto`, `ManagedOOMMemoryPressure=auto` |
 | `app-games.slice` | Juegos, Wine/Proton, Gamescope | `200` | `200` | Sin límite | `ManagedOOMSwap=auto`, `ManagedOOMMemoryPressure=auto` |
+<!-- markdownlint-enable MD013 -->
 
 ## Valores sysctl medidos y comandos de restauración
 
@@ -154,6 +160,7 @@ sysctl auditados. Cada uno registra su fundamento, compromiso y comando
 exacto de restauración (enmascarable globalmente con
 `sudo touch /etc/sysctl.d/99-hornero-workstation.conf && sudo sysctl --system`):
 
+<!-- markdownlint-disable MD013 -->
 | Clave | Valor | Default stock | Fundamento y compromiso | Comando de restauración |
 | --- | --- | --- | --- | --- |
 | `vm.swappiness` | `180` | `60` | Prioriza comprimir páginas anónimas frías en zram antes de descartar caché de páginas activa; mayor trabajo de compresión CPU bajo presión | `sudo sysctl -w vm.swappiness=60` |
@@ -165,6 +172,7 @@ exacto de restauración (enmascarable globalmente con
 | `fs.inotify.max_user_instances` | `1024` | `128` | Soporta LSPs y observadores concurrentes sin alcanzar `EMFILE` | `sudo sysctl -w fs.inotify.max_user_instances=128` |
 | `net.core.default_qdisc` | `fq` | `fq_codel` | Pacing Fair Queue requerido por BBR; costo CPU ligeramente mayor a altísimo PPS | `sudo sysctl -w net.core.default_qdisc=fq_codel` |
 | `net.ipv4.tcp_congestion_control` | `bbr` | `cubic` | Mantiene rendimiento y bajo RTT interactivo/gaming durante descargas concurrentes; sondeo apenas más agresivo en Wi-Fi de buffer corto | `sudo sysctl -w net.ipv4.tcp_congestion_control=cubic` |
+<!-- markdownlint-enable MD013 -->
 
 ## Relacionado
 

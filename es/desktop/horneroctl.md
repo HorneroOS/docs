@@ -175,9 +175,10 @@ horneroctl package check --dry-run
 la salida JSON. Si no hay `yay` ni `paru` disponibles, los resultados de
 repositorios siguen estando disponibles y el carril de AUR queda marcado
 explícitamente como no verificado. Un dry run muestra qué comandos se correrían
-sin invocar ninguna consulta. Una actualización completa del sistema es una operación separada y explícita:
-`horneroctl package upgrade`, y `horneroctl package repair` previsualiza o
-ejecuta la recuperación de transacciones cuando hace falta.
+sin invocar ninguna consulta. Una actualización completa del sistema es una
+operación separada y explícita: `horneroctl package upgrade`, y
+`horneroctl package repair` previsualiza o ejecuta la recuperación de
+transacciones cuando hace falta.
 
 ## Kernel, repos CachyOS, perfiles SCX y Secure Boot / EAC
 

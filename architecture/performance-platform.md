@@ -149,6 +149,7 @@ workloads do not starve interactive compositors, audio pipelines, or games:
 parameters. Every parameter records its rationale, tradeoff, and exact restore
 command (mask globally with `sudo touch /etc/sysctl.d/99-hornero-workstation.conf && sudo sysctl --system`):
 
+<!-- markdownlint-disable MD013 -->
 | Key | Value | Stock default | Rationale & tradeoff | Restore command |
 | --- | --- | --- | --- | --- |
 | `vm.swappiness` | `180` | `60` | Favors compressing cold anonymous pages into fast zram before dropping active page cache; higher zram CPU compression under memory pressure | `sudo sysctl -w vm.swappiness=60` |
@@ -160,6 +161,7 @@ command (mask globally with `sudo touch /etc/sysctl.d/99-hornero-workstation.con
 | `fs.inotify.max_user_instances` | `1024` | `128` | Supports concurrent LSPs and file watchers without `EMFILE` | `sudo sysctl -w fs.inotify.max_user_instances=128` |
 | `net.core.default_qdisc` | `fq` | `fq_codel` | Fair Queue pacing required by BBR; slightly higher per-packet pacing CPU cost at very high PPS | `sudo sysctl -w net.core.default_qdisc=fq_codel` |
 | `net.ipv4.tcp_congestion_control` | `bbr` | `cubic` | Maintains throughput and low interactive/gaming RTT during concurrent downloads; slightly more aggressive probing on shallow-buffer Wi-Fi | `sudo sysctl -w net.ipv4.tcp_congestion_control=cubic` |
+<!-- markdownlint-enable MD013 -->
 
 ## Related
 

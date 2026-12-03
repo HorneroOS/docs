@@ -165,9 +165,9 @@ horneroctl package check --dry-run
 combined `count`, plus `repository_count`, `aur_count`, and `aur_status` in
 JSON output. If neither `yay` nor `paru` is available, repository results
 remain available and the AUR lane is explicitly marked as unchecked. A dry run
-shows which commands would run without invoking either query. A full system upgrade is a separate, explicit operation:
-`horneroctl package upgrade`, and `horneroctl package repair` previews or runs
-transaction recovery when needed.
+shows which commands would run without invoking either query. A full system
+upgrade is a separate, explicit operation: `horneroctl package upgrade`, and
+`horneroctl package repair` previews or runs transaction recovery when needed.
 
 ## Kernel, CachyOS repos, SCX profiles, and Secure Boot / EAC
 

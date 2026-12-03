@@ -2,7 +2,8 @@
 
 - **Status:** Draft — DO NOT SEND without human review (`GATE-OUTREACH`)
 - **To:** CachyOS Maintainers (`https://github.com/CachyOS` / CachyOS channels)
-- **Subject:** HorneroOS Attribution & Non-Replacing 3-Level CachyOS Repository and EAC Linux v2 Integration
+- **Subject:** HorneroOS Attribution & Non-Replacing 3-Level CachyOS Repository
+  and EAC Linux v2 Integration
 
 ---
 

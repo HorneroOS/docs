@@ -101,6 +101,7 @@ activo. Captura real del escritorio en el equipo del maintainer,
 
 ## Apps y asistentes
 
+<!-- markdownlint-disable MD013 -->
 | Página | Qué cubre | Id |
 | --- | --- | --- |
 | Javi | El companion del escritorio | `companion` |
@@ -109,6 +110,7 @@ activo. Captura real del escritorio en el equipo del maintainer,
 | Gaming | Preparación para juegos, perfiles SCX, estado Secure Boot/EAC, lanzadores y modo gaming | `gaming` |
 | Terminal | La terminal que usan las acciones de Hornero | `terminal` |
 | Extensions | Extensiones, su confianza y estado de carga | `extensions` |
+<!-- markdownlint-enable MD013 -->
 
 ![El panel de Javi abierto en el escritorio, con las pestañas Ask,
 Agent y Chat, una pregunta enviada y el área de actividad vacía con el
@@ -120,11 +122,13 @@ escritorio en el equipo del maintainer, 19 de noviembre de 2026.*
 
 ## Sistema
 
+<!-- markdownlint-disable MD013 -->
 | Página | Qué cubre | Id |
 | --- | --- | --- |
 | System | Información del sistema, Gestor de Kernels (Arch/CachyOS) y diagnóstico | `system` |
 | Updates | Actualizaciones, vista previa del Gestor de Kernels, copias y recuperación | `updates` |
 | Session | Comportamiento y atajos del menú de sesión | `session` |
+<!-- markdownlint-enable MD013 -->
 
 ## Dónde encontrar tareas comunes
 

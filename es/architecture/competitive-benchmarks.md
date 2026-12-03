@@ -21,6 +21,7 @@ Medido en vivo el `2026-12-03T16:20:27Z` en `colibri` (AMD Ryzen 9 5900X de
 NVIDIA, Linux `7.3.6-arch1-2`, planificador nativo `eevdf`,
 `sched_ext_supported: true` sin herramientas SCX instaladas todavía):
 
+<!-- markdownlint-disable MD013 -->
 | Sonda | Muestras | Mediana | p95 | Desv. est. | Estado |
 | --- | --- | --- | --- | --- | --- |
 | Jitter de despertar en reposo (objetivo 10 ms) | `n=20` | `0.072 ms` | `0.085 ms` | `0.058 ms` | `measured` |
@@ -30,6 +31,7 @@ NVIDIA, Linux `7.3.6-arch1-2`, planificador nativo `eevdf`,
 | `horneroctl --json gaming doctor` | `n=7` | `3.539 ms` | `53.866 ms` | `26.84 ms` | `measured` |
 | `hyprctl -j version` | `n=7` | `3.808 ms` | `19.998 ms` | `8.707 ms` | `measured` |
 | `qs ... ipc call debug dump` | `n=7` | `20.382 ms` | `24.672 ms` | `2.44 ms` | `measured` |
+<!-- markdownlint-enable MD013 -->
 
 Los nueve sysctl de estación de trabajo en
 `/usr/lib/sysctl.d/99-hornero-workstation.conf` (`vm.swappiness=180`,
@@ -55,6 +57,7 @@ Boot / TPM requiere autorización explícita (`GATE-HOST-BOOT` /
 
 ## Matriz arquitectónica competitiva de siete distribuciones
 
+<!-- markdownlint-disable MD013 -->
 | Distribución | Modelo de proveedor de kernel | Orquestación `sched-ext` / SCX | Postura Secure Boot y EAC Linux v2 | Aislamiento por slices | Estado de benchmark en metal |
 | --- | --- | --- | --- | --- | --- |
 | **HorneroOS** | `arch-official` por defecto + integración CachyOS opt-in en 3 niveles (sin fork propio) | 7 perfiles canónicos vía `scx_loader`, preflight exclusivo, vuelta atrás a EEVDF en 1 comando | Diagnóstico solo lectura SB/TPM/LUKS PCR 7; consumo sin re-firma de `linux-cachyos-eac` + `systemd-boot-cachyos-signed` aislado | `user-.slice.d` + `app-agents`, `app-models`, `app-studio`, `app-games` | `measured_on_colibri_baseline` |
@@ -64,6 +67,7 @@ Boot / TPM requiere autorización explícita (`GATE-HOST-BOOT` /
 | **Universal Blue** | Kernel Fedora/UBlue inmutable por etiqueta OCI | Valores por defecto `tuned` de Fedora salvo imagen derivada | Shim de Fedora + flujo MOK UBlue; sin `systemd-boot` CachyOS EAC v2 | Enfoque Podman/devcontainers; sin slices Hornero para agentes/modelos/juegos | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
 | **Fedora** | Kernel oficial de Fedora (EEVDF + `sched_ext` mainline) | `tuned` / `tuned-ppd`; SCX vía paquetes/COPR | Shim oficial + Red Hat UEFI CA | `user.slice` + `systemd-oomd` estándar | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
 | **Nobara** | Kernel propio `kernel-nobara` como principal | Ajustes gaming/planificador + SCX opcional | Secure Boot desactivado/no soportado por defecto por kernel propio sin firma | Slices estándar de Fedora/KDE | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
+<!-- markdownlint-enable MD013 -->
 
 ## Relacionado
 

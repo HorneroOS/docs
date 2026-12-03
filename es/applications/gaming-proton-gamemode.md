@@ -71,8 +71,8 @@ garantía de HorneroOS.
 
 - Los títulos competitivos con Easy Anti-Cheat Linux v2 (como Fortnite
   gestionado por Epic Games Launcher) exigen consentimiento propietario
-  explícito, cuenta de Epic Games, Secure Boot, TPM 2.0, `linux-cachyos-eac`
-  + `systemd-boot-cachyos-signed` con firmas intactas de origen (prohibida la
+  explícito, cuenta de Epic Games, Secure Boot, TPM 2.0, `linux-cachyos-eac` y
+  `systemd-boot-cachyos-signed` con firmas intactas de origen (prohibida la
   re-firma con `sbctl`), cero inyección de overlays y habilitación en los
   servidores de Epic/EAC. La preparación local de `horneroctl gaming doctor` /
   `horneroctl security eac-check` no garantiza aceptación del servidor.

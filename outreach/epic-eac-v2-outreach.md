@@ -2,7 +2,8 @@
 
 - **Status:** Draft — DO NOT SEND without human review (`GATE-OUTREACH`)
 - **To:** `<mailto:linux-gaming@epicgames.com>`
-- **Subject:** HorneroOS Gaming Edition — Upstream CachyOS EAC Linux v2 Signature-Preservation & Non-Injection Integration Summary
+- **Subject:** HorneroOS Gaming Edition — Upstream CachyOS EAC Linux v2
+  Signature-Preservation & Non-Injection Integration Summary
 
 ---
 
