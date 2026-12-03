@@ -69,11 +69,16 @@ garantía de HorneroOS.
 
 ## Límites honestos
 
-- El anti-cheat a nivel kernel no está soportado. Easy
-  Anti-Cheat y BattlEye solo funcionan donde el publisher
-  habilita soporte Proton.
-- Proton lo gestiona Steam; HorneroOS no reemplaza DXVK ni
-  vkd3d-proton.
-- Ningún tweak de kernel, scheduler ni governor viene activado
-  por defecto, y ninguno se recomienda acá sin tu medición.
+- Los títulos competitivos con Easy Anti-Cheat Linux v2 (como Fortnite
+  gestionado por Epic Games Launcher) exigen consentimiento propietario
+  explícito, cuenta de Epic Games, Secure Boot, TPM 2.0, `linux-cachyos-eac`
+  + `systemd-boot-cachyos-signed` con firmas intactas de origen (prohibida la
+  re-firma con `sbctl`), cero inyección de overlays y habilitación en los
+  servidores de Epic/EAC. La preparación local de `horneroctl gaming doctor` /
+  `horneroctl security eac-check` no garantiza aceptación del servidor.
+- HorneroOS nunca omite la autenticación de Epic o Steam ni reemplaza por
+  defecto sus runtimes soportados de Proton, DXVK o vkd3d-proton.
+- EEVDF nativo sigue siendo el planificador por defecto; los perfiles gaming
+  con SCX (`gaming`, `competitive-gaming`) son opt-in mediante
+  `horneroctl perf set`.
 - VRR y HDR son experimentales y necesitan pantalla cualificada.

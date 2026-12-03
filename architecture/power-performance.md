@@ -68,5 +68,23 @@ the comparison is void.
 The implementing work lands in [HorneroOS/shell][shell] and
 [HorneroOS/hornero][hornero]; this page owns the numbers.
 
+## Workstation Performance Platform (`sched-ext`, slices, and baselines)
+
+Beyond Shell frame budgets, the
+[HorneroOS Performance Platform](performance-platform.md) defines:
+
+- **7 hardware-aware SCX profiles** (`horneroctl perf list --json`) with
+  single-scheduler exclusivity and 1-command native EEVDF fallback
+  (`horneroctl perf scheduler disable --yes`).
+- **Workstation systemd slices** (`app-agents.slice`, `app-models.slice`,
+  `app-studio.slice`, `app-games.slice`) under `user-.slice.d/` cgroup v2
+  accounting.
+- **9 audited sysctls** in `/usr/lib/sysctl.d/99-hornero-workstation.conf`,
+  each with documented tradeoffs and restore commands.
+- **Bare-metal baseline & competitive matrix:** see
+  [Competitive and baseline benchmarks](competitive-benchmarks.md) for the
+  live `colibri` baseline (`colibri-baseline.json`) and honest
+  `not_measured_on_metal` gates across peer distributions.
+
 [shell]: https://github.com/HorneroOS/shell
 [hornero]: https://github.com/HorneroOS/hornero

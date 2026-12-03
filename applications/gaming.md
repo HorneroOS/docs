@@ -38,6 +38,8 @@ bundle:
 | vkBasalt | vkbasalt (+ lib32 via AUR) | [arch-extra](https://archlinux.org/packages/extra/x86_64/vkbasalt/) | open-source (MIT) | pacman-repository / manual | Planned | Advanced Compatibility |
 | OBS Studio | obs-studio | [arch-extra](https://archlinux.org/packages/extra/x86_64/obs-studio/) | open-source (GPL-2.0-only) | pacman-repository | Planned | Streaming |
 | Heroic Games Launcher | — | [upstream](https://heroicgameslauncher.com/) | open-source (GPL-3.0-or-later) | none | Reference-only | Multi-Launcher |
+| Epic Games Launcher | — (`guided` setup) | [Epic Games](https://launcher.epicgames.com/) | proprietary (`LicenseRef-Epic-EULA`, account required) | guided proprietary opt-in | Supported — explicit consent | Desktop Gaming, Multi-Launcher |
+| Fortnite | — (launcher-managed) | [Epic Games](https://www.fortnite.com/) | proprietary (`LicenseRef-Epic-EULA`, account required) | launcher-managed via Epic Games Launcher | Preview — EAC Linux v2 opt-in | Desktop Gaming |
 | SteamVR | — | — | — | none | Reference-only, experimental | VR |
 
 AUR entries stay manual and optional: no HorneroOS consumer ever executes
@@ -62,10 +64,26 @@ horneroctl gaming doctor
 horneroctl gaming doctor --json
 ```
 
-Doctor reports capability and registration only (Vulkan ICDs, 32-bit
-loader, Steam, GameMode, Gamescope, MangoHud, audio/portal, controllers,
-recovery readiness). It never claims game compatibility, hardware
-qualification, measured performance, or latency.
+Doctor reports local capability and registration (`vulkan-icd`, 32-bit loader,
+Steam, GameMode, Gamescope, MangoHud, `ntsync`, `vm.max_map_count`,
+`nvidia_drm.modeset` / `fbdev`, `scx-scheduler`, `secure-boot`, `tpm2`,
+`luks-pcr7-recovery`, `eac-kernel-signature`, audio/portal, controllers,
+recovery readiness). It explicitly distinguishes **local system readiness**
+from **upstream Epic Games / Easy Anti-Cheat server-side acceptance**, and
+never claims game compatibility, hardware qualification, or measured frame
+rates.
+
+## Official Gaming plugins (`hornero-game-library` & `hornero-gaming-hud`)
+
+- **`hornero-game-library`:** read-only local manifest discovery across Steam,
+  Heroic/Legendary, Lutris, and Epic Games Launcher (`*.item` manifests). Never
+  reads, caches, or exposes auth tokens, cookies, or credentials, and never
+  performs background polling.
+- **`hornero-gaming-hud`:** displays genuine local telemetry (GameMode,
+  Gamescope, MangoHud, UPower controllers, active SCX/power profile, and
+  kernel/EAC readiness). Performs **zero** process or overlay injection into
+  protected games and disables polling while hidden or while Gaming mode is
+  active.
 
 ![Settings, Gaming page with the Gaming doctor results. A notice
 states Gaming readiness status and installs nothing until you
@@ -79,11 +97,17 @@ Running-desktop capture from the maintainer's machine,
 
 ## Honest limits
 
-- Kernel-level anti-cheat is unsupported. Easy Anti-Cheat and BattlEye
-  work only where the publisher enables Proton support.
-- Proton is managed by Steam; HorneroOS does not replace its DXVK or
-  vkd3d-proton components.
-- No kernel, scheduler, governor, or memory tweak is enabled by default.
+- **Proprietary launchers & EAC Linux v2:** `epic-games-launcher` and
+  launcher-managed `fortnite` in `catalog/apps.v1.json` require explicit
+  proprietary consent (`--accept-proprietary`), an Epic Games account, and
+  intact upstream `linux-cachyos-eac` + `systemd-boot-cachyos-signed`
+  signatures (no `sbctl` re-signing). Local readiness never guarantees
+  upstream Epic/EAC server-side allowlisting.
+- HorneroOS never bypasses Epic authentication, invents unverified deep links,
+  or forces replacement of Epic's or Steam's supported Proton runtime.
+- Opt-in SCX performance profiles (`gaming`, `competitive-gaming`) are managed
+  explicitly via `horneroctl perf set`; native EEVDF remains the baseline
+  default.
 - VRR and HDR are experimental and only meaningful on qualified
   displays; handheld devices need per-device qualification (Steam Deck
   is the reference target; ROG Ally, Legion Go, and others are not

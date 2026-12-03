@@ -18,16 +18,54 @@ partitioning. Nothing is preselected.
   **Super + L** only protects an already-running session. Without LUKS, anyone
   with physical access to the drive can read your files offline.
 
-## Secure Boot
+## Secure Boot, TPM 2.0, and CachyOS EAC Linux v2
 
-HorneroOS does not currently ship signed Secure Boot shims or enroll
-Microsoft/custom Secure Boot keys automatically.
+HorneroOS keeps Secure Boot optional for standard desktop installs and provides
+read-only diagnosis plus authorization-gated planning for Secure Boot, TPM 2.0,
+LUKS PCR 7, and upstream CachyOS Easy Anti-Cheat (EAC) Linux v2 readiness:
 
-- Booting the ISO requires disabling Secure Boot in firmware unless you sign
-  and enroll your own keys (for example with `sbctl`, following the
-  [ArchWiki Secure Boot guide](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot)).
-- Do not assume Secure Boot is active after installation; verify with
-  `bootctl status`.
+```sh
+horneroctl security status --json
+horneroctl security eac-check --json
+horneroctl security plan --mode eac --json
+horneroctl boot status --json
+horneroctl boot eac-plan --dry-run --json
+```
+
+Readiness classifies into `ready`, `unsupported`, `firmware-action`,
+`reboot-required`, or `unverified`.
+
+### Hard safety prohibitions
+
+- **TPM and key preservation:** HorneroOS **never** clears the TPM
+  (`tpm2_clear`), **never** wipes or replaces Microsoft UEFI CA, OEM/ASUS
+  firmware keys, or user keys, and **never** mutates EFI firmware variables
+  without explicit user authorization.
+- **LUKS2 PCR 7 lockout preflight:** when root LUKS2 uses `tpm2` tokens bound
+  to PCR 7, `horneroctl security` checks that a fallback passphrase or recovery
+  key slot exists before planning any Secure Boot key or bootloader binary
+  change.
+
+### Strict no-resign policy & isolated EAC UEFI boot path
+
+- **Upstream-signed artifacts only:** EAC Linux v2 uses upstream
+  `linux-cachyos-eac`, `cachyos-eac-signing-key`,
+  `systemd-boot-cachyos-signed`, and matching signed kernel modules.
+- **No `sbctl` re-signing (fail-closed):** HorneroOS **never** re-signs,
+  strips, or registers `linux-cachyos-eac`, `systemd-boot-cachyos-signed`, or
+  `/boot/EFI/hornero-eac/systemd-bootx64.efi` in `sbctl`'s auto-signing
+  database (`/usr/share/secureboot/files.db`). If detected, `security eac-check`
+  fails closed (`unverified`).
+- **Separate Competitive Gaming UEFI entry:** `horneroctl boot eac-plan` keeps
+  unsigned GRUB chainloading forbidden and leaves `/boot/EFI/BOOT/BOOTX64.EFI`,
+  existing GRUB, standard `systemd-boot`, and Windows Boot Manager untouched,
+  placing the signed EAC loader at `/boot/EFI/hornero-eac/systemd-bootx64.efi`
+  with its own UEFI NVRAM entry (`HorneroOS Competitive Gaming (EAC Linux v2)`).
+- **ASUS ROG Strix G16 G615LR (RTX 5070 Ti Blackwell) target notes:**
+  diagnostics enforce `nvidia-open >= 570`, check `nvidia_drm.modeset=1` and
+  `nvidia_drm.fbdev=1`, and preserve ASUS OEM + Microsoft UEFI CA keys. Live
+  physical validation on this laptop remains gated behind explicit hardware
+  and Secure Boot authorization.
 
 ## Firewall posture
 

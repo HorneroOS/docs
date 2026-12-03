@@ -49,6 +49,9 @@ contributor instructions before editing.
   from them.
 - [Competitive capability matrix](competitive-capability-matrix.md) —
   evidence-backed comparison against upstream desktop references.
+- [Outreach drafts (unsent, review-ready)](../outreach/README.md) —
+  review-ready technical drafts for Epic Games (`linux-gaming@epicgames.com`)
+  and CachyOS maintainers (`GATE-OUTREACH`).
 - [Hermes assistant architecture](hermes-assistant-architecture.md) — the
   design contract for the optional Hermes-backed Hornero Assistant.
 - [Backlog audit 2026-10-19](backlog-audit-2026-10-19.md) — ecosystem

@@ -1,70 +1,100 @@
 # Kernel and fallback boot
 
-HorneroOS does not ship a custom kernel. An installed system runs
-the kernel packages from its Arch base, and HorneroOS does not
-enable kernel, scheduler, governor or memory tweaks by default.
-This guide covers which kernel you are running and how to boot the
-other installed kernel when an update leaves the machine unstable.
+HorneroOS does **not** maintain a custom Hornero kernel fork. Official Arch
+Linux kernels (`linux` default, `linux-lts`, `linux-zen`, `linux-hardened`)
+remain first-class options alongside validated opt-in upstream CachyOS kernel
+variants (`linux-cachyos`, `linux-cachyos-lts`, `linux-cachyos-bore`,
+`linux-cachyos-hardened`, `linux-cachyos-eac`) defined in
+`editions/catalogue.yaml`.
 
 ## See what is running and what is installed
 
 ```sh
+horneroctl kernel status --json
+horneroctl kernel list --json
 uname -r
-pacman -Q | grep -E '^(linux|linux-lts|linux-zen) '
 ```
 
-`uname -r` is the running kernel. A package listed by `pacman -Q`
-is installed; it is bootable only if a boot entry exists for it.
-HorneroOS maintains no kernel manager and no Hornero-specific
-kernel choice screen.
+`uname -r` is the running kernel. `horneroctl kernel status` also reports
+reboot-required state, bootloader type (`systemd-boot` or `grub`), fallback
+kernel presence, and NVIDIA/DKMS module coherence.
+
+## Manage kernels with `horneroctl kernel`
+
+```sh
+horneroctl kernel recommend --mode gaming --json
+horneroctl kernel plan install linux-lts --json
+horneroctl kernel install linux-lts --dry-run
+horneroctl kernel switch linux-lts --next-boot --dry-run
+horneroctl kernel remove linux-lts --dry-run
+horneroctl kernel migrate --target linux-cachyos --dry-run
+```
+
+Safety invariants enforced by `horneroctl kernel`:
+
+- **Full-sync only:** `install` uses `pkexec pacman -Syu --needed`, never
+  partial upgrades.
+- **NVIDIA & ESP preflight:** `plan` verifies NVIDIA kernel/userspace ABI
+  alignment and EFI System Partition (ESP) free space before touching packages.
+- **No unsafe removal:** `remove` refuses to uninstall the currently running
+  kernel or the last remaining bootable kernel (`kernel.remove_unsafe`).
+- **No automatic reboot:** switches and installs set or report next-boot state
+  and wait for an explicit administrator reboot.
+
+## Opt-in CachyOS Level 1 kernel repositories
+
+Installing CachyOS kernels requires opting into Level 1 repository integration
+(`horneroctl repo plan level1`), which places `[cachyos]` below `[core]`,
+`[extra]`, and `[multilib]`, keeps `SigLevel = Required DatabaseOptional`,
+verifies `cachyos-keyring` (`F3B607488DB35A47`), and never replaces the Arch
+userspace. To revert back to Arch-only kernels:
+
+```sh
+horneroctl kernel switch linux --yes
+horneroctl repo remove-provider cachyos --dry-run
+```
+
+See [HorneroOS Performance Platform](../architecture/performance-platform.md)
+for the 3-level repository policy and
+[Security and privacy](../security/README.md) for the strict no-resign
+`linux-cachyos-eac` UEFI boot path.
 
 ## Keep a fallback kernel before you need it
 
-A spare kernel only helps if it is installed and has a boot entry
-before the update that breaks the main one. If you choose to keep
-a long-term-support kernel alongside the main one, install it with
-your normal package workflow, confirm a new entry appears in the
-boot menu, and test-boot it once while the system is healthy.
+A spare kernel only helps if it is installed and has a boot entry before an
+update breaks the main one. Keep `linux-lts` (or `linux`) installed alongside
+any experimental or preview kernel, confirm its entry in `horneroctl boot entries`,
+and test-boot it once while the system is healthy.
 
-Do not remove the running kernel, and do not treat a fallback as a
-system rollback: it changes only the kernel you boot, not the
-packages, configuration or files an upgrade already wrote. System
-rollback does not exist today; see
+Do not treat a fallback kernel as full OS rollback: it changes only the kernel
+you boot, not userspace packages or `/etc` files. See
 [Updates and recovery: no system rollback yet](updates-and-rollback.md).
 
-## Boot the other kernel from GRUB
+## Boot a fallback kernel
 
-1. Reboot and hold or tap the key your firmware needs to show the
-   GRUB menu if it does not appear.
-2. Open the advanced options entry for HorneroOS.
-3. Select the entry naming the fallback kernel and boot it.
-4. Confirm you landed on it:
+- **systemd-boot (UEFI):** use `horneroctl kernel switch linux-lts --next-boot --yes`
+  (via `bootctl set-oneshot`) or hold `Space` at firmware handoff to pick the
+  fallback entry.
+- **GRUB:** hold or tap the firmware key to display the GRUB menu, open
+  **Advanced options for HorneroOS**, and select the fallback kernel entry.
 
-   ```sh
-   uname -r
-   horneroctl doctor
-   ```
+Confirm you landed on the fallback kernel:
 
-Booting a fallback is a diagnostic step. If the machine is stable
-on the fallback, keep using it, save the doctor output, and report
-the failure with both kernel versions. If both kernels fail, the
-problem is below or beyond the kernel choice; see
-[Troubleshooting by symptom](../troubleshooting/by-symptom.md).
+```sh
+uname -r
+horneroctl doctor
+```
+
+If the machine is stable on the fallback, keep using it and save both kernel
+versions and `horneroctl doctor --json` for your bug report. If both kernels
+fail, see [Troubleshooting by symptom](../troubleshooting/by-symptom.md).
 
 ## After a kernel update
 
-- Reboot promptly when an update replaces the kernel; the running
-  kernel and its modules can otherwise disagree.
-- Graphics modules built per kernel (for example NVIDIA through
-  DKMS) must build for the new kernel before you rely on that
-  session. A black screen after a kernel update is a graphics
-  symptom first; see [Hybrid graphics and NVIDIA](../hardware/hybrid-graphics-nvidia.md).
-- GRUB snapshot entries are not recovery: booting a read-only
-  snapshot is a recorded failure, not a fallback path. The manual
-  Btrfs limits in [Updates and recovery](updates-and-rollback.md)
-  apply, including same-kernel only.
-
-This procedure is ordinary GRUB operation on an installed system.
-It has not been separately qualified per machine; test your
-fallback once while healthy rather than discovering its menu in an
-emergency.
+- Reboot promptly when an update replaces the kernel so running kernel and
+  modules match.
+- Graphics modules built per kernel (such as `nvidia-open-dkms` or prebuilt
+  `linux-cachyos*-nvidia-open`) must match the target kernel and `nvidia-utils`.
+  See [Hybrid graphics and NVIDIA](../hardware/hybrid-graphics-nvidia.md).
+- GRUB Btrfs snapshot entries are not proven system recovery; the manual Btrfs
+  limits in [Updates and recovery](updates-and-rollback.md) apply.

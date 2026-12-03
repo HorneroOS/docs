@@ -38,6 +38,8 @@ paquete fijo:
 | vkBasalt | vkbasalt (+ lib32 vía AUR) | [arch-extra](https://archlinux.org/packages/extra/x86_64/vkbasalt/) | open-source (MIT) | pacman-repository / manual | Planificado | Advanced Compatibility |
 | OBS Studio | obs-studio | [arch-extra](https://archlinux.org/packages/extra/x86_64/obs-studio/) | open-source (GPL-2.0-only) | pacman-repository | Planificado | Streaming |
 | Heroic Games Launcher | — | [upstream](https://heroicgameslauncher.com/) | open-source (GPL-3.0-or-later) | none | Solo referencia | Multi-Launcher |
+| Epic Games Launcher | — (instalación `guided`) | [Epic Games](https://launcher.epicgames.com/) | propietaria (`LicenseRef-Epic-EULA`, requiere cuenta) | opt-in guiado propietario | Soportado — consentimiento explícito | Desktop Gaming, Multi-Launcher |
+| Fortnite | — (gestionado por lanzador) | [Epic Games](https://www.fortnite.com/) | propietaria (`LicenseRef-Epic-EULA`, requiere cuenta) | gestionado por Epic Games Launcher | Preview — opt-in EAC Linux v2 | Desktop Gaming |
 | SteamVR | — | — | — | none | Solo referencia, experimental | VR |
 
 Las entradas de AUR quedan manuales y opcionales: ningún consumidor de
@@ -62,10 +64,24 @@ horneroctl gaming doctor
 horneroctl gaming doctor --json
 ```
 
-Doctor informa únicamente capacidades y registro (ICDs de Vulkan, cargador de
-32 bits, Steam, GameMode, Gamescope, MangoHud, audio/portal, controles y
-preparación de recuperación). Nunca afirma compatibilidad de juegos,
-calificación de hardware, rendimiento medido ni latencia.
+Doctor informa únicamente capacidad local y registro (`vulkan-icd`, cargador
+de 32 bits, Steam, GameMode, Gamescope, MangoHud, `ntsync`, `vm.max_map_count`,
+`nvidia_drm.modeset` / `fbdev`, `scx-scheduler`, `secure-boot`, `tpm2`,
+`luks-pcr7-recovery`, `eac-kernel-signature`, audio/portal, controles y
+preparación de recuperación). Distingue explícitamente la **preparación local
+del sistema** de la **aceptación del lado del servidor de Epic Games / Easy
+Anti-Cheat**, y nunca afirma compatibilidad por juego ni tasas de cuadros.
+
+## Plugins oficiales de Gaming (`hornero-game-library` y `hornero-gaming-hud`)
+
+- **`hornero-game-library`:** descubrimiento local de solo lectura sobre
+  manifiestos de Steam, Heroic/Legendary, Lutris y Epic Games Launcher
+  (`*.item`). Nunca lee, almacena ni expone tokens de sesión, cookies ni
+  credenciales, y no realiza sondeo en segundo plano.
+- **`hornero-gaming-hud`:** muestra telemetría local genuina (GameMode,
+  Gamescope, MangoHud, controles UPower, perfil SCX/energía activo y resumen
+  de kernel/EAC). Realiza **cero** inyección de procesos u overlays en juegos
+  protegidos y desactiva el sondeo cuando está oculto o en modo Gaming.
 
 ![Ajustes, página Gaming con los resultados de Gaming doctor. Un aviso indica
 el estado de preparación de Gaming y no instala nada hasta que confirmes;
@@ -78,12 +94,17 @@ escritorio en vivo en el equipo del maintainer, 19 de noviembre de 2026.*
 
 ## Límites honestos
 
-- El anti-cheat a nivel de kernel no está soportado. Easy Anti-Cheat y
-  BattlEye funcionan solo cuando el editor habilita soporte para Proton.
-- Proton lo gestiona Steam; HorneroOS no reemplaza sus componentes DXVK ni
-  vkd3d-proton.
-- No se activa por defecto ningún ajuste de kernel, planificador, gobernador
-  ni memoria.
+- **Lanzadores propietarios y EAC Linux v2:** `epic-games-launcher` y
+  `fortnite` (gestionado por lanzador) en `catalog/apps.v1.json` exigen
+  consentimiento propietario explícito (`--accept-proprietary`), cuenta de
+  Epic Games y firmas intactas de origen en `linux-cachyos-eac` +
+  `systemd-boot-cachyos-signed` (sin re-firma con `sbctl`). La preparación
+  local nunca garantiza habilitación en servidores de Epic/EAC.
+- HorneroOS nunca omite la autenticación de Epic, nunca inventa deep links ni
+  reemplaza por la fuerza el runtime Proton soportado por Epic o Steam.
+- Los perfiles opt-in de rendimiento SCX (`gaming`, `competitive-gaming`) se
+  aplican explícitamente mediante `horneroctl perf set`; EEVDF nativo sigue
+  siendo el valor por defecto.
 - VRR y HDR son experimentales y solo tienen sentido en pantallas calificadas;
   los dispositivos handheld requieren calificación por dispositivo (Steam Deck
   es el objetivo de referencia; ROG Ally, Legion Go y otros no se asumen

@@ -106,7 +106,7 @@ activo. Captura real del escritorio en el equipo del maintainer,
 | Javi | El companion del escritorio | `companion` |
 | Agent Center | Agentes de código en esta máquina y estado de Javi | `agents` |
 | Studio | Cargas de trabajo y aplicaciones creativas | `studio` |
-| Gaming | Preparación para juegos, perfiles y modo gaming | `gaming` |
+| Gaming | Preparación para juegos, perfiles SCX, estado Secure Boot/EAC, lanzadores y modo gaming | `gaming` |
 | Terminal | La terminal que usan las acciones de Hornero | `terminal` |
 | Extensions | Extensiones, su confianza y estado de carga | `extensions` |
 
@@ -122,8 +122,8 @@ escritorio en el equipo del maintainer, 19 de noviembre de 2026.*
 
 | Página | Qué cubre | Id |
 | --- | --- | --- |
-| System | Información del sistema y diagnóstico | `system` |
-| Updates | Actualizaciones, copias y recuperación | `updates` |
+| System | Información del sistema, Gestor de Kernels (Arch/CachyOS) y diagnóstico | `system` |
+| Updates | Actualizaciones, vista previa del Gestor de Kernels, copias y recuperación | `updates` |
 | Session | Comportamiento y atajos del menú de sesión | `session` |
 
 ## Dónde encontrar tareas comunes

@@ -39,6 +39,7 @@ implementación quedan en los repositorios de la
 | Armar VMs QCOW2, capturas o entender los niveles CI | [Infraestructura para contribuir](contributing/README.md) · [Estaciones virtuales](contributing/virtual-workstations-and-screenshots.md) |
 | Instalar y dar los primeros pasos | [Instalar paso a paso](getting-started/install-step-by-step.md) · [Primeros pasos post-instalación](applications/post-install-first-steps.md) |
 | Instalar sobre un Arch Linux existente | [Instalar en Arch](getting-started/install-on-arch.md) |
+| Arrancar un kernel de respaldo, configurar niveles CachyOS, SCX o benchmarks | [Kernel y respaldo](desktop/kernel-and-fallback.md) · [Plataforma de Rendimiento](architecture/performance-platform.md) · [Benchmarks competitivos](architecture/competitive-benchmarks.md) |
 | Conocer qué está probado y qué no | [Probado y no probado](hardware/tested-and-untested.md) · [Problemas por síntoma](troubleshooting/by-symptom.md) |
 | Usar el escritorio, las apps y el Centro de control | [Desktop](desktop/README.md) · [Apps y flujos](applications/README.md) |
 | Conocer el aspecto Hornero Signal: temas, tipografía, accesibilidad | [Hornero Signal](desktop/hornero-signal.md) |

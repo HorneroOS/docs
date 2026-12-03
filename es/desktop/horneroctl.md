@@ -24,7 +24,7 @@ horneroctl shell preset apply cockpit --yes
 
 ## Grupos de comandos
 
-`horneroctl` organiza sus subcomandos en 36 grupos de nivel superior:
+`horneroctl` organiza sus subcomandos en 41 grupos de nivel superior:
 
 - `agent` — gestionar agentes locales de código con IA, valores por defecto,
   configuración, ejecuciones en sandbox y uso (`horneroctl agent list`).
@@ -41,6 +41,8 @@ horneroctl shell preset apply cockpit --yes
   usuario (`horneroctl backup list`).
 - `bluetooth` — diagnósticos, estado, dispositivos, energía y reinicio del
   servicio Bluetooth (`horneroctl bluetooth doctor`).
+- `boot` — inspección del gestor de arranque UEFI, entradas de arranque y
+  planificación aislada para EAC Linux v2 (`horneroctl boot status --json`).
 - `capture` — capturas de pantalla, grabación de pantalla, OCR, selector de
   color y portapapeles (`horneroctl capture status`).
 - `completion` — generar scripts de autocompletado para `bash`, `fish` y `zsh`
@@ -64,14 +66,18 @@ horneroctl shell preset apply cockpit --yes
   (`horneroctl help`).
 - `hypr` — animaciones, cursor, entrada, layouts, monitores y plugins de
   Hyprland (`horneroctl hypr monitors list`).
+- `kernel` — gestor multi-proveedor para kernels oficiales de Arch y variantes
+  opt-in de CachyOS (`horneroctl kernel list --json`).
 - `lock` — control y estado de la pantalla de bloqueo
   (`horneroctl lock status`).
 - `mode` — cambiar o inspeccionar modos de experiencia del escritorio
   (`horneroctl mode list`).
 - `nest` — listar, inspeccionar, exportar y aplicar Hornero Nests de solo
   datos (`horneroctl nest list`).
-- `package` — consultar actualizaciones de repositorios/AUR, dependencias y
-  actualizaciones del sistema (`horneroctl package check`).
+- `package` — consultar actualizaciones de repositorios/AUR, dependencias,
+  actualizaciones y reparación (`horneroctl package check`).
+- `perf` — perfiles de rendimiento conscientes del hardware y control de
+  planificadores `sched-ext`/SCX (`horneroctl perf status --json`).
 - `playground` — diagnósticos, perfiles, escenarios y sesiones locales de
   Playground VM (`horneroctl playground status`).
 - `plugin` — explorar catálogos de PluginKit, instalar, validar, confiar,
@@ -85,6 +91,10 @@ horneroctl shell preset apply cockpit --yes
   snapshots (`horneroctl profile list`).
 - `recovery` — diagnósticos de solo lectura de snapshots y preparación de
   recuperación (`horneroctl recovery doctor`).
+- `repo` — integración de repositorios CachyOS en 3 niveles y verificación de
+  `SigLevel` (`horneroctl repo status --json`).
+- `security` — diagnósticos de solo lectura de Secure Boot, TPM 2.0, LUKS
+  PCR 7 y EAC Linux v2 (`horneroctl security status --json`).
 - `shell` — iniciar, detener, reiniciar, leer logs, IPC y presets de barras
   (`horneroctl shell status`).
 - `store` — búsqueda, instalación, políticas, manifiestos y cola de la tienda
@@ -165,8 +175,32 @@ horneroctl package check --dry-run
 la salida JSON. Si no hay `yay` ni `paru` disponibles, los resultados de
 repositorios siguen estando disponibles y el carril de AUR queda marcado
 explícitamente como no verificado. Un dry run muestra qué comandos se correrían
-sin invocar ninguna consulta. Una actualización completa del sistema es una
-operación separada y explícita: `horneroctl package upgrade`.
+sin invocar ninguna consulta. Una actualización completa del sistema es una operación separada y explícita:
+`horneroctl package upgrade`, y `horneroctl package repair` previsualiza o
+ejecuta la recuperación de transacciones cuando hace falta.
+
+## Kernel, repos CachyOS, perfiles SCX y Secure Boot / EAC
+
+`horneroctl` expone la Plataforma de Rendimiento mediante cinco grupos de
+comandos dedicados sin reemplazar el userspace de Arch por defecto ni reiniciar
+automáticamente:
+
+```sh
+horneroctl kernel list --json
+horneroctl kernel plan install linux-cachyos-eac --json
+horneroctl repo status --json
+horneroctl repo plan level1 --isa auto --json
+horneroctl perf list --json
+horneroctl perf set gaming --dry-run
+horneroctl perf scheduler disable --dry-run
+horneroctl security status --json
+horneroctl security eac-check --json
+horneroctl boot eac-plan --dry-run --json
+```
+
+Mirá [Plataforma de Rendimiento](../architecture/performance-platform.md),
+[Kernel y arranque de respaldo](kernel-and-fallback.md) y
+[Seguridad y privacidad](../security/README.md).
 
 ## Información de edición y compositor
 

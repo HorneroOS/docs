@@ -22,7 +22,7 @@ horneroctl shell preset apply cockpit --yes
 
 ## Command groups
 
-`horneroctl` organizes its subcommands into 36 top-level groups:
+`horneroctl` organizes its subcommands into 41 top-level groups:
 
 - `agent` — manage local AI coding agents, defaults, config, sandboxed runs,
   and usage (`horneroctl agent list`).
@@ -37,6 +37,8 @@ horneroctl shell preset apply cockpit --yes
   (`horneroctl backup list`).
 - `bluetooth` — Bluetooth diagnostics, status, devices, power, and service
   restart (`horneroctl bluetooth doctor`).
+- `boot` — UEFI bootloader inspection, loader entries, and isolated EAC Linux
+  v2 boot planning (`horneroctl boot status --json`).
 - `capture` — screenshots, screen recording, OCR, color picker, and clipboard
   capture (`horneroctl capture status`).
 - `completion` — generate shell completion scripts for `bash`, `fish`, and
@@ -58,13 +60,17 @@ horneroctl shell preset apply cockpit --yes
 - `help` — print CLI help for any command group (`horneroctl help`).
 - `hypr` — Hyprland animations, cursor, input, layouts, monitors, and
   plugins (`horneroctl hypr monitors list`).
+- `kernel` — multi-provider kernel manager for official Arch and opt-in
+  CachyOS kernels (`horneroctl kernel list --json`).
 - `lock` — lock screen control and status (`horneroctl lock status`).
 - `mode` — switch or inspect desktop experience modes
   (`horneroctl mode list`).
 - `nest` — list, inspect, export, and apply data-only Hornero Nests
   (`horneroctl nest list`).
-- `package` — query repository/AUR updates, dependencies, and upgrades
-  (`horneroctl package check`).
+- `package` — query repository/AUR updates, dependencies, upgrades, and
+  repair (`horneroctl package check`).
+- `perf` — hardware-aware performance profiles and `sched-ext`/SCX scheduler
+  controls (`horneroctl perf status --json`).
 - `playground` — Playground VM diagnostics, profiles, scenarios, and local
   sessions (`horneroctl playground status`).
 - `plugin` — browse PluginKit catalogs, install, validate, trust,
@@ -78,6 +84,10 @@ horneroctl shell preset apply cockpit --yes
   (`horneroctl profile list`).
 - `recovery` — read-only snapshot and recovery readiness diagnostics
   (`horneroctl recovery doctor`).
+- `repo` — 3-level CachyOS repository integration and `SigLevel` verification
+  (`horneroctl repo status --json`).
+- `security` — read-only Secure Boot, TPM 2.0, LUKS PCR 7, and EAC Linux v2
+  diagnostics (`horneroctl security status --json`).
 - `shell` — start, stop, restart, inspect logs, IPC, and bar presets
   (`horneroctl shell status`).
 - `store` — Verified Application Store search, install, policies, manifests,
@@ -155,8 +165,31 @@ horneroctl package check --dry-run
 combined `count`, plus `repository_count`, `aur_count`, and `aur_status` in
 JSON output. If neither `yay` nor `paru` is available, repository results
 remain available and the AUR lane is explicitly marked as unchecked. A dry run
-shows which commands would run without invoking either query. A full system
-upgrade is a separate, explicit operation: `horneroctl package upgrade`.
+shows which commands would run without invoking either query. A full system upgrade is a separate, explicit operation:
+`horneroctl package upgrade`, and `horneroctl package repair` previews or runs
+transaction recovery when needed.
+
+## Kernel, CachyOS repos, SCX profiles, and Secure Boot / EAC
+
+`horneroctl` exposes the Performance Platform across five dedicated command
+groups without replacing Arch userspace by default or auto-rebooting:
+
+```sh
+horneroctl kernel list --json
+horneroctl kernel plan install linux-cachyos-eac --json
+horneroctl repo status --json
+horneroctl repo plan level1 --isa auto --json
+horneroctl perf list --json
+horneroctl perf set gaming --dry-run
+horneroctl perf scheduler disable --dry-run
+horneroctl security status --json
+horneroctl security eac-check --json
+horneroctl boot eac-plan --dry-run --json
+```
+
+See [Performance Platform](../architecture/performance-platform.md),
+[Kernel and fallback boot](kernel-and-fallback.md), and
+[Security and privacy](../security/README.md).
 
 ## Edition and compositor information
 

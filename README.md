@@ -37,6 +37,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Install and take the first steps | [Installing step by step](getting-started/install-step-by-step.md) · [Post-install](applications/post-install-first-steps.md) |
 | Install on an existing Arch Linux system | [Install on Arch](getting-started/install-on-arch.md) |
 | Boot a fallback kernel, fix NVIDIA, play, or record | [Kernel and fallback](desktop/kernel-and-fallback.md) · [Hybrid graphics](hardware/hybrid-graphics-nvidia.md) · [Gaming](applications/gaming-proton-gamemode.md) · [Studio audio](applications/studio-low-latency.md) |
+| Configure CachyOS kernel levels, `sched-ext`, slices, or benchmarks | [Performance Platform](architecture/performance-platform.md) · [Competitive benchmarks](architecture/competitive-benchmarks.md) |
 | Know what is tested and what is not | [Tested and untested](hardware/tested-and-untested.md) · [Troubleshooting by symptom](troubleshooting/by-symptom.md) |
 | Use the desktop, apps, and Control Center | [Desktop](desktop/README.md) · [Apps and workflows](applications/README.md) |
 | Know what Desktop, Studio and Gaming really offer, verified and not | [Editions](editions/README.md) |

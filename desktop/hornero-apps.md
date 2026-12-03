@@ -127,7 +127,7 @@ when known, and create an XDG desktop entry:
 
 ```sh
 horneroctl store appimage list
-horneroctl store appimage add ./MyApp.AppImage --sha256 <hex> --yes
+horneroctl store appimage import ./MyApp.AppImage --sha256 <hex> --yes
 ```
 
 Hornero Apps detects FUSE readiness (`fuse2`/`fuse3`) and pairs with Gear

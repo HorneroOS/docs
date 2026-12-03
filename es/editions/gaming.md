@@ -38,10 +38,13 @@ shell no agrega reglas.
 
 - `horneroctl gaming doctor`: loader/ICD Vulkan (64 y 32 bits), coherencia
   del driver de GPU, Steam, builds de Proton, GameMode y sus librerías
-  cliente, `vm.max_map_count`, modeset DRM de NVIDIA y userspace de 32 bits,
-  PipeWire, portal, mandos. Gamescope y MangoHud son **opcionales**: si
-  faltan es `WARN`, no un fallo (Gamescope falla solo si elegiste el perfil
-  Handheld).
+  cliente, `vm.max_map_count`, `ntsync`, `modeset` / `fbdev` DRM de NVIDIA y
+  userspace de 32 bits, `scx-scheduler`, `secure-boot`, `tpm2`,
+  `luks-pcr7-recovery`, `eac-kernel-signature`, PipeWire, portal, mandos y
+  preparación de recuperación. Distingue la preparación local de la aceptación
+  en servidores de Epic Games / Easy Anti-Cheat. Gamescope y MangoHud son
+  **opcionales**: si faltan es `WARN`, no un fallo (Gamescope falla solo si
+  elegiste el perfil Handheld).
 - `horneroctl gaming launch-options --gamemode --mangohud`: imprime una
   cadena de opciones de lanzamiento de Steam con las herramientas
   instaladas. Nunca edita Steam. La composición con Gamescope
@@ -68,8 +71,11 @@ funcione. Captura real del escritorio en el equipo del maintainer,
 4. `horneroctl mode set gaming` e iniciá el juego en pantalla completa.
 5. Salí con `horneroctl mode set everyday`.
 
-Ningún ajuste por defecto toca el kernel, el planificador, el governor ni la
-memoria.
+EEVDF nativo sigue siendo el planificador por defecto; los perfiles opt-in
+`sched-ext` (`horneroctl perf set gaming`) y el kernel firmado de origen
+`linux-cachyos-eac` (`horneroctl kernel plan install linux-cachyos-eac`) se
+documentan en
+[Plataforma de Rendimiento de HorneroOS](../architecture/performance-platform.md).
 
 ## Verificado
 
@@ -89,8 +95,10 @@ memoria.
 
 ## No validado
 
-- Cualquier juego concreto, incluido Cyberpunk 2077; el comportamiento de
-  Proton; anti-cheat (el anti-cheat a nivel kernel no está soportado).
+- Cualquier juego concreto (incluidos Cyberpunk 2077 o Fortnite), el
+  comportamiento de Proton o la aceptación EAC en servidores upstream (la
+  validación en vivo con cuenta Epic/Fortnite y el arranque EAC en hardware
+  físico sobre ASUS ROG Strix G16 G615LR siguen bajo autorización explícita).
 - Rendimiento, frame pacing, latencia, VRR, HDR, tearing.
 - Gamescope en NVIDIA, la sesión Gamescope para handhelds, navegación solo
   con mando, suspensión/reanudación, batería/TDP en handhelds.

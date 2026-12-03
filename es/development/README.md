@@ -40,6 +40,9 @@ instrucciones para colaboradores de ese repositorio antes de editar.
   toma a partir de ellos.
 - [Matriz competitiva](competitive-capability-matrix.md) — comparación
   respaldada por evidencia contra referencias de escritorio upstream.
+- [Borradores de comunicación externa (sin enviar)](../outreach/README.md) —
+  borradores técnicos listos para revisión dirigidos a Epic Games
+  (`linux-gaming@epicgames.com`) y mantenedores de CachyOS (`GATE-OUTREACH`).
 - [Asistente Hermes](hermes-assistant-architecture.md) — el contrato de diseño
   del asistente opcional de Hornero respaldado por Hermes.
 - [Auditoría de backlog](backlog-audit-2026-10-19.md) — hallazgos de la

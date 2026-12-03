@@ -17,7 +17,21 @@ import sys
 WORD = re.compile(r"^[a-z][a-z0-9-]*$")
 
 
-PLACEHOLDERS = {"verb", "true", "false"}
+PLACEHOLDERS = {"verb", "true", "false", "id", "file"}
+
+# Implemented in HorneroOS/hornero dispatch.v even when omitted from help.v
+# usage tables.
+DISPATCH_ONLY_PATHS = {
+    "apps tui",
+    "apps tui add",
+    "apps tui list",
+    "apps tui remove",
+    "apps webapp",
+    "apps webapp add",
+    "apps webapp list",
+    "apps webapp remove",
+    "hardware rollcall",
+}
 
 
 def usage_verbs(rest: str) -> tuple[bool, list[str]]:
@@ -81,7 +95,7 @@ def main() -> int:
                     paths.update(f"{name} {verb}" for verb in verbs)
                 # Indented verb table (two-space indent, lowercase verb first).
                 table = body.split("\n\n", 1)[1] if "\n\n" in body else ""
-                table = re.split(r"\n(?:Options|Examples|Exit codes)", table)[0]
+                table = re.split(r"(?:^|\n)(?:Options|Examples|Exit codes)", table)[0]
                 for line in table.splitlines():
                     vm = re.match(r"^  ([a-z][a-z0-9-]*)(?:\s|$)", line)
                     if vm and vm.group(1) not in PLACEHOLDERS:
@@ -89,6 +103,8 @@ def main() -> int:
                             if " " in name and name != primary:
                                 continue
                             paths.add(f"{name} {vm.group(1)}")
+
+    paths.update(DISPATCH_ONLY_PATHS)
 
     print(f"# horneroctl command paths, generated from HorneroOS/hornero@{ref}")
     print("# cli/modules/hornero_cli/help.v by scripts/gen-horneroctl-commands.py")
