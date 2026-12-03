@@ -54,11 +54,13 @@ HorneroOS integrates upstream CachyOS repositories across three strict opt-in
 levels defined in `config/system/pacman/cachyos-policy.toml` and enforced by
 `horneroctl repo`:
 
+<!-- markdownlint-disable MD013 -->
 | Level | Scope | Precedence | Replaces Arch userspace? |
 | --- | --- | --- | --- |
 | Level 1 (`level1`) | Allowlisted kernels, headers, matching NVIDIA/ZFS modules, keyring, mirrorlist, and EAC artifacts | Below `[core]`, `[extra]`, `[multilib]` | No |
 | Level 2 (`level2`) | Extends Level 1 with allowlisted SCX tooling (`scx-scheds`, `scx-tools`, `cachyos-rate-mirrors`, conflict-checked `ananicy-cpp`) | Below `[core]`, `[extra]`, `[multilib]` | No |
 | Level 3 (`level3`) | Explicit opt-in ISA-optimized userspace (`cachyos-v3`, `cachyos-v4`, `cachyos-znver4`) | Above `[core]`, `[extra]`, `[multilib]` | Yes (explicit opt-in only) |
+<!-- markdownlint-enable MD013 -->
 
 ```sh
 horneroctl repo status --json
@@ -90,6 +92,7 @@ Integrity and precedence rules:
 Performance profiles are declared in `config/system/scx/profiles.toml` and
 managed by `horneroctl perf` and Control Center:
 
+<!-- markdownlint-disable MD013 -->
 | Profile ID | SCX scheduler | Power profile | Target slice | Experience mode | EAC kernel required? |
 | --- | --- | --- | --- | --- | --- |
 | `balanced` | Native EEVDF (or optional `scx_cosmos` `Auto`) | `balanced` | `user.slice` | `everyday` | No |
@@ -99,6 +102,7 @@ managed by `horneroctl perf` and Control Center:
 | `gaming` | `scx_lavd` (`Gaming`) | `performance` | `app-games.slice` | `gaming` | No |
 | `competitive-gaming` | `scx_flash` (`Gaming`) | `performance` | `app-games.slice` | `gaming` | Yes (`linux-cachyos-eac`) |
 | `battery` | `scx_cosmos` (`PowerSave`) | `power-saver` | `user.slice` | `everyday` | No |
+<!-- markdownlint-enable MD013 -->
 
 ### Runtime changes vs reboot boundaries
 
@@ -136,18 +140,21 @@ HorneroOS enables cgroup v2 accounting in
 `TasksAccounting=true`) and ships four user-level isolation slices so heavy
 workloads do not starve interactive compositors, audio pipelines, or games:
 
+<!-- markdownlint-disable MD013 -->
 | Slice | Workload | `CPUWeight` | `IOWeight` | `MemoryHigh` | `systemd-oomd` policy |
 | --- | --- | --- | --- | --- | --- |
 | `app-agents.slice` | Coding agent sandboxes, builds, containers | `50` | `50` | `60%` | `ManagedOOMSwap=kill`, `ManagedOOMMemoryPressure=kill` |
 | `app-models.slice` | Local LLM inference (`ollama`, `llama-server`) | `20` | `20` | `50%` | `ManagedOOMSwap=kill`, `ManagedOOMMemoryPressure=kill` |
 | `app-studio.slice` | DAWs, OBS, video/3D creative pipelines | `150` | `150` | `75%` | `ManagedOOMSwap=auto`, `ManagedOOMMemoryPressure=auto` |
 | `app-games.slice` | Games, Wine/Proton, Gamescope | `200` | `200` | Unbounded | `ManagedOOMSwap=auto`, `ManagedOOMMemoryPressure=auto` |
+<!-- markdownlint-enable MD013 -->
 
 ## Measured sysctl defaults and restore commands
 
 `/usr/lib/sysctl.d/99-hornero-workstation.conf` contains nine audited sysctl
 parameters. Every parameter records its rationale, tradeoff, and exact restore
-command (mask globally with `sudo touch /etc/sysctl.d/99-hornero-workstation.conf && sudo sysctl --system`):
+command (mask globally with
+`sudo touch /etc/sysctl.d/99-hornero-workstation.conf && sudo sysctl --system`):
 
 <!-- markdownlint-disable MD013 -->
 | Key | Value | Stock default | Rationale & tradeoff | Restore command |

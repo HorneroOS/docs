@@ -19,6 +19,7 @@ Measured live on `2026-12-03T16:20:27Z` on `colibri` (AMD Ryzen 9 5900X 12-Core
 `7.3.6-arch1-2`, native `eevdf` scheduler, `sched_ext_supported: true` with SCX
 tools not yet installed):
 
+<!-- markdownlint-disable MD013 -->
 | Probe | Sample count | Median | p95 | Stddev | Status |
 | --- | --- | --- | --- | --- | --- |
 | Idle wakeup jitter (10 ms target) | `n=20` | `0.072 ms` | `0.085 ms` | `0.058 ms` | `measured` |
@@ -28,6 +29,7 @@ tools not yet installed):
 | `horneroctl --json gaming doctor` | `n=7` | `3.539 ms` | `53.866 ms` | `26.84 ms` | `measured` |
 | `hyprctl -j version` | `n=7` | `3.808 ms` | `19.998 ms` | `8.707 ms` | `measured` |
 | `qs ... ipc call debug dump` | `n=7` | `20.382 ms` | `24.672 ms` | `2.44 ms` | `measured` |
+<!-- markdownlint-enable MD013 -->
 
 All nine workstation sysctls in `/usr/lib/sysctl.d/99-hornero-workstation.conf`
 (`vm.swappiness=180`, `vm.page-cluster=0`, `vm.watermark_boost_factor=0`,
@@ -51,6 +53,7 @@ requires explicit user authorization (`GATE-HOST-BOOT` / `GATE-HOST-SB-TPM`):
 
 ## Seven-distribution competitive architecture matrix
 
+<!-- markdownlint-disable MD013 -->
 | Distribution | Kernel provider model | `sched-ext` / SCX orchestration | Secure Boot & EAC Linux v2 posture | Workstation slice isolation | Metal benchmark status |
 | --- | --- | --- | --- | --- | --- |
 | **HorneroOS** | Declarative `arch-official` default + opt-in 3-level CachyOS integration (no Hornero fork) | 7 canonical profiles via `scx_loader`, exclusivity preflight, 1-cmd EEVDF fallback | Read-only SB/TPM/LUKS PCR 7 checks; strict no-resign `linux-cachyos-eac` + isolated `systemd-boot-cachyos-signed` | `user-.slice.d` + `app-agents`, `app-models`, `app-studio`, `app-games` slices | `measured_on_colibri_baseline` |
@@ -60,6 +63,7 @@ requires explicit user authorization (`GATE-HOST-BOOT` / `GATE-HOST-SB-TPM`):
 | **Universal Blue** | Immutable Fedora/UBlue OCI kernel per image tag | Fedora `tuned` defaults unless derived | Fedora shim + UBlue MOK workflow; no CachyOS EAC v2 `systemd-boot` | Podman/devcontainer focus; no Hornero agent/model/game slices | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
 | **Fedora** | Official Fedora kernel (EEVDF + mainline `sched_ext`) | `tuned` / `tuned-ppd`; SCX via packages/COPR | First-party shim + Red Hat UEFI CA | Standard `user.slice` + `systemd-oomd` | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
 | **Nobara** | Custom `kernel-nobara` primary kernel | Gaming/scheduler tweaks + optional SCX | Secure Boot disabled/unsupported by default due to unsigned custom kernel | Standard Fedora/KDE slices | `not_measured_on_metal` (`GATE-HOST-BOOT`) |
+<!-- markdownlint-enable MD013 -->
 
 ## Related
 
