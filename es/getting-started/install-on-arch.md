@@ -68,11 +68,14 @@ yay -S --needed hyprland xdg-desktop-portal-hyprland \
   xdg-desktop-portal-gtk kitty dex hypridle cliphist wl-clipboard
 ```
 
-El greeter es opcional y solo si ya usás SDDM: instala el tema sin
-cambiar tu display manager ni activarlo por vos.
+El greeter es opcional — instalá `hornero-greeter` si usás SDDM o
+`hornero-greeter-greetd` si usás `greetd` + `cage` (ninguno cambia ni habilita
+tu display manager por vos; mirá
+[Pantalla de bloqueo y login](../applications/login-lock.md#hornero-greeter)):
 
 ```sh
-yay -S hornero-greeter
+yay -S hornero-greeter          # tema SDDM
+yay -S hornero-greeter-greetd   # greeter nativo para greetd
 ```
 
 ## 3. Sembrar tu configuración de usuario (solo lo que falta)

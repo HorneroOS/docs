@@ -7,10 +7,9 @@ use the [Hornero Signal](hornero-signal.md) design language, paired with the
 orthogonal [Visual personalities](personalities.md) layer (**`Cozy + Signal`**
 by default) and portable [Hornero Nests](nests.md) composition presets.
 
-> **Release status.** This page describes Hornero Signal, shipped in `v0.2.0`
-> (ISO and Desktop QCOW2) and on `main`/AUR. Earlier ISOs up to
-> `v0.2.0-preview32` shipped the previous, wallpaper-generated appearance
-> system.
+> **Release status.** This page describes Hornero Signal, the active visual
+> system shipped across current releases (`v0.3.0` package wave and
+> `main`/AUR).
 
 ## Pick a theme
 

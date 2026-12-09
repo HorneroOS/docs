@@ -9,10 +9,9 @@ interfaz. Los colores salen del [tema](appearance.md) elegido, así que podés
 combinar cualquier imagen con cualquier tema. Para derivar colores de un
 fondo a propósito, usá [Hornero Chromatic](chromatic.md).
 
-> **Estado de release.** Los colores independientes del fondo llegaron con
-> [Hornero Signal](hornero-signal.md) y vienen incluidos en `v0.2.0` (ISO y
-> QCOW2 de Desktop) además de `main`/AUR. Las ISO anteriores hasta la
-> `v0.2.0-preview32` generaban los colores de la shell a partir del fondo.
+> **Estado de release.** Los colores independientes del fondo llegan con
+> [Hornero Signal](hornero-signal.md) y vienen incluidos en las releases
+> vigentes de HorneroOS (ola de paquetes `v0.3.0` y `main`/AUR).
 
 ## Galería cinemática y revelados en GPU
 

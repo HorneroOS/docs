@@ -8,10 +8,9 @@ claro u oscuro. Todos los temas usan el lenguaje de diseño
 [Personalidades visuales](personalities.md) (**`Cozy + Signal`** por defecto)
 y los presets portables [Hornero Nests](nests.md).
 
-> **Estado de release.** Esta página describe Hornero Signal, incluido en
-> `v0.2.0` (ISO y QCOW2 de Desktop) y en `main`/AUR. Las ISO anteriores hasta
-> la `v0.2.0-preview32` traían el sistema de apariencia previo, generado a partir
-> del fondo.
+> **Estado de release.** Esta página describe Hornero Signal, el sistema visual
+> activo incluido en las releases vigentes (ola de paquetes `v0.3.0` y
+> `main`/AUR).
 
 ## Elegí un tema
 

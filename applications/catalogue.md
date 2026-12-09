@@ -67,7 +67,7 @@ Search the page for either the application name or the task name. For example,
 | Papirus, Numix Circle, Orchis | Optional icon and GTK theme packages used by the personal profile and theme packs. Missing packages produce a documented fallback/degraded state. | [Appearance](../desktop/appearance.md#theme-packs) |
 | IBM Plex Sans, Mono, and Sans Condensed (`ttf-ibm-plex`) | Hornero Signal typefaces for the Shell, GTK, Qt, and terminals; a hard dependency of `hornero-config`. Shell icons are the bundled Hornero Glyphs, so no icon font is required. Other fonts remain available as user choices. | [Appearance](../desktop/appearance.md) |
 | Hyprlock, Hypridle | Optional lock and idle-session tools, separate from Shell notifications and Controls. | [Lock and login](login-lock.md#lock-the-session) |
-| SDDM and Hornero Greeter | Separate display-manager and login-screen components. They are not part of the Preview composition. | [Lock and login](login-lock.md#hornero-greeter) |
+| SDDM, `greetd`, and Hornero Greeter | Separate display-manager and login-screen components (`hornero-greeter` for SDDM, `hornero-greeter-greetd` for `greetd`). | [Lock and login](login-lock.md#hornero-greeter) |
 | Portals, `polkit-gnome`, `libnotify`, `dex` | Session services and helpers used for file dialogs, privilege prompts, notification compatibility, and desktop autostart. They are integration components rather than end-user apps. | [System utilities](system-utilities.md#internal-implementation-tools) |
 
 ## Apps that are not user-facing

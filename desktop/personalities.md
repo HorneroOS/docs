@@ -6,9 +6,9 @@ default motion curve bias — without changing your theme colours, wallpaper, or
 bar layout.
 
 > **Release status.** Visual personalities (`appearance.personality`) and the
-> **`Cozy + Signal`** factory default arrive with `hornero-shell` `2.0.0+`,
-> `hornero-config` `0.12.0+`, and `horneroctl` `0.2.10+` (the `v0.2.1` package
-> wave). Earlier `v0.2.0` ISOs used fixed Signal corner radii and borders.
+> **`Cozy + Signal`** factory default are part of the `v0.3.0` package wave
+> (`hornero-shell` `2.2.0+`, `hornero-config` `0.14.0+`, and `horneroctl`
+> `0.3.1+`).
 
 ## The six personalities
 

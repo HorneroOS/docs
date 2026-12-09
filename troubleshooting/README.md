@@ -124,17 +124,19 @@ Center problem.
 
 ## Login screen
 
-For an SDDM login-screen failure, gather the installed package and selected
-theme plus the current boot log:
+For an SDDM or `greetd` login-screen failure, gather the installed package
+plus the current boot log:
 
 ```sh
-pacman -Q sddm hornero-greeter
-journalctl -b -u sddm --no-pager
+pacman -Q sddm hornero-greeter 2>/dev/null || pacman -Q greetd hornero-greeter-greetd
+journalctl -b -u sddm -u greetd --no-pager
 ```
 
 The [Hornero greeter repository](https://github.com/HorneroOS/greeter) owns
-the theme and packaging contract. Do not restart SDDM during a graphical
-session merely to test a theme.
+the theme and packaging contract. Do not restart SDDM or `greetd` during a
+graphical session merely to test a greeter change. See
+[Lock screen and login](../applications/login-lock.md#hornero-greeter) for
+`greetd` PAM/seat requirements and switching steps.
 
 ## Installation failures
 

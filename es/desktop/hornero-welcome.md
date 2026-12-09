@@ -7,9 +7,9 @@ exploración cuando terminás y muestra novedades concisas tras una
 actualización sin hacerte repetir el recorrido inicial.
 
 > **Estado de release.** La ventana Welcome **Signal Flight** de 3 modos
-> (`v1.6.0` — `First Flight`, `Explore Hornero` y `What's New`) junto con
-> `horneroctl welcome` vienen incluidos en `v0.2.0` (ISO y QCOW2 de Desktop),
-> además de `main`/AUR. Las versiones anteriores hasta `v0.2.0-preview32`
+> (`First Flight`, `Explore Hornero` y `What's New`) junto con
+> `horneroctl welcome` vienen incluidos en las releases vigentes de HorneroOS
+> (ola de paquetes `v0.3.0` y `main`/AUR).
 
 ## Tres modos en una sola ventana
 

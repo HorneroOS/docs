@@ -17,9 +17,8 @@ workstation by itself.
 ### Hornero defaults for optional applications
 
 > **Release status.** Theme palettes below describe
-> [Hornero Signal](../desktop/hornero-signal.md), shipped in `v0.2.0` and on
-> `main`/AUR. Earlier ISOs up to `v0.2.0-preview32` generated application colours
-> from the wallpaper.
+> [Hornero Signal](../desktop/hornero-signal.md), shipped across current
+> HorneroOS releases (`v0.3.0` package wave and `main`/AUR).
 
 These programs remain separate host packages. If installed, they can use
 defaults supplied by Hornero Config:

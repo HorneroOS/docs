@@ -55,9 +55,8 @@ scrollback y atajos de copiar/pegar:
 | `Ctrl + L` | Limpiar la pantalla visible |
 
 > **Estado de release.** El comportamiento de paletas de abajo corresponde a
-> Hornero Signal, incluido en `v0.2.0` y en `main`/AUR. Las ISO anteriores
-> hasta `v0.2.0-preview32` escribían colores de terminal generados desde el
-> fondo de pantalla.
+> Hornero Signal, incluido en las releases vigentes de HorneroOS (ola de
+> paquetes `v0.3.0` y `main`/AUR).
 
 Cada tema trae una paleta de Kitty como `<theme-id>.conf`, y `kitty.conf`
 tiene una sola línea `include <theme-id>.conf` (el valor de fábrica es
