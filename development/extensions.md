@@ -88,7 +88,7 @@ not sandbox, observe, or restrict the extension's own QML.
 | Community registry product key | Not shipped; fails closed |
 | Per-user per-surface toggles | Not part of the contract yet |
 
-The official catalogue has **37 extensions**, built on PluginKit 3 and
+The official catalogue has **38 extensions**, built on PluginKit 3 and
 later (packages that use newer features, such as command contributions,
 Dashboard tabs, or companions, declare `"pluginKit": 4` through `6` and
 are skipped by older shells; see
@@ -101,7 +101,7 @@ QML tests in the shell, CLI, and plugins repositories. That is not
 the same as graphical acceptance, and this page does not claim it:
 
 - No PluginKit 3 extension has been validated in the QA virtual machine
-  or on a physical desktop yet. The port of the 37 catalogue extensions,
+  or on a physical desktop yet. The port of the 38 catalogue extensions,
   the instrument widgets and the Signal deck are checked by validators,
   schema tests and offscreen QML, not by a captured render.
 - Host-context layout across bar edges, displays, and output scales
@@ -491,7 +491,7 @@ host behavior.
 
 ## The official catalogue
 
-The `HorneroOS/plugins` catalogue lists **37 official extensions**, every
+The `HorneroOS/plugins` catalogue lists **38 official extensions**, every
 one a PluginKit 3 package with trust `official` (reviewed by HorneroOS
 maintainers, pinned by commit and SHA-256, still unsandboxed). By category:
 
@@ -506,7 +506,7 @@ maintainers, pinned by commit and SHA-256, still unsandboxed). By category:
 - **Media (6):** Audio Deck, Microphone, Now Playing, Spectrum
   Visualizer, Studio Audio and Volume.
 - **Utilities (5):** Clipboard, Emoji, Moon Phase, Toolbox and Weather.
-- **Companions (2):** Bitín and Capi.
+- **Companions (3):** Bitín, Capi and Frieren.
 - **Gaming (2):** Game Library and Gaming Readiness.
 
 Several packages add a second surface. Use
@@ -799,7 +799,7 @@ silently go stale. `premium-ready` additionally requires a
 recorded graphical review. Failing or unverified dimensions are
 warnings by default and errors in the gate's strict mode.
 
-Current state, stated plainly: all 37 catalogue extensions are
+Current state, stated plainly: all 38 catalogue extensions are
 classified `needs-upgrade`, and the audit says in its own disclaimer that
 it is static and not graphical acceptance. Treat "premium" in this guide
 as the bar to author to — PluginKit primitives, typed settings,
