@@ -7,10 +7,10 @@ una imagen o un color que elijas, y arme con eso una paleta completa de
 Day y Signal High Contrast) siguen siendo el valor de fábrica y el respaldo
 cuando algo sale mal.
 
-> **Estado de release.** Chromatic v3 viene incluido en `v0.2.0` (ISO y QCOW2
-> de Desktop) y en `main`/AUR tanto en Hornero Shell como en `horneroctl`. Las
-> ISO anteriores hasta la `v0.2.0-preview32` no lo incluían. El ajuste de
-> sigue separado.
+> **Estado de release.** Chromatic v3 viene incluido en las releases vigentes
+> de HorneroOS (ola de paquetes `v0.3.0` y `main`/AUR) tanto en Hornero Shell
+> como en `horneroctl`. El ajuste de acento (mirá
+> [Ajuste de acento](#ajuste-de-acento)) sigue con seguimiento propio.
 
 ## Qué es y qué no es
 

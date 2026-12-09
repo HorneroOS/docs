@@ -132,17 +132,19 @@ antes de que arranque la shell no es un problema del Centro de control.
 
 ## Pantalla de login
 
-Para un fallo de la pantalla de login de SDDM, reuní el paquete instalado
-y el tema seleccionado junto con el log del arranque actual:
+Para un fallo de la pantalla de login de SDDM o `greetd`, reuní el paquete
+instalado junto con el log del arranque actual:
 
 ```sh
-pacman -Q sddm hornero-greeter
-journalctl -b -u sddm --no-pager
+pacman -Q sddm hornero-greeter 2>/dev/null || pacman -Q greetd hornero-greeter-greetd
+journalctl -b -u sddm -u greetd --no-pager
 ```
 
 El [repositorio del greeter de Hornero](https://github.com/HorneroOS/greeter)
-es dueño del contrato de tema y empaquetado. No reinicies SDDM durante
-una sesión gráfica solo para probar un tema.
+es dueño del contrato de tema y empaquetado. No reinicies SDDM ni `greetd`
+durante una sesión gráfica solo para probar un cambio. Mirá
+[Pantalla de bloqueo y login](../applications/login-lock.md#hornero-greeter)
+para los requisitos de PAM/seat de `greetd` y cómo alternar entre ambos.
 
 ## Fallos de instalación
 

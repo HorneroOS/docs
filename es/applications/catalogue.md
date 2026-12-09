@@ -68,7 +68,7 @@ la tarea. Por ejemplo, **Kitty**, **Alacritty**, **Ghostty**, **terminal**,
 | Papirus, Numix Circle, Orchis | Paquetes opcionales de íconos y temas GTK usados por el perfil personal y paquetes de temas. Los paquetes faltantes producen un estado de respaldo o degradado documentado. | [Apariencia](../desktop/appearance.md#paquetes-de-temas) |
 | IBM Plex Sans, Mono y Sans Condensed (`ttf-ibm-plex`) | Tipografías de Hornero Signal para la Shell, GTK, Qt y terminales; dependencia dura de `hornero-config`. Los íconos de la Shell son los Hornero Glyphs incluidos, así que no se requiere una fuente de íconos. Otras fuentes siguen disponibles a elección del usuario. | [Apariencia](../desktop/appearance.md) |
 | Hyprlock, Hypridle | Herramientas opcionales de bloqueo y sesión en reposo, separadas de las notificaciones y controles de la Shell. | [Bloqueo y login](login-lock.md#bloquear-la-sesión) |
-| SDDM y Hornero Greeter | Componentes separados de gestor de pantalla y pantalla de login. No forman parte de la composición Preview. | [Bloqueo y login](login-lock.md#hornero-greeter) |
+| SDDM, `greetd` y Hornero Greeter | Componentes separados de gestor de pantalla y pantalla de login (`hornero-greeter` para SDDM, `hornero-greeter-greetd` para `greetd`). | [Bloqueo y login](login-lock.md#hornero-greeter) |
 | Portals, `polkit-gnome`, `libnotify`, `dex` | Servicios y helpers de sesión usados para diálogos de archivos, avisos de privilegios, compatibilidad de notificaciones y autoarranque de escritorio. Son componentes de integración, no apps de usuario final. | [Utilidades del sistema](system-utilities.md#herramientas-de-implementación-interna) |
 
 ## Apps que no son de cara al usuario

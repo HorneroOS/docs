@@ -7,9 +7,9 @@ barra, modo de experiencia, cara de workspaces, fondo opcional y extensiones
 recomendadas.
 
 > **Estado de release.** Hornero Nests (`nest.schema.json`, seis Nests
-> iniciales y `horneroctl nest`) llegan con `hornero-config` `0.12.0+`,
-> `hornero-shell` `2.0.0+` y `horneroctl` `0.2.10+` (la ola de paquetes
-> `v0.2.1`).
+> iniciales y `horneroctl nest`) forman parte de la ola de paquetes `v0.3.0`
+> (`hornero-shell` `2.2.0+`, `hornero-config` `0.14.0+` y `horneroctl`
+> `0.3.1+`).
 
 ## Nests iniciales oficiales
 

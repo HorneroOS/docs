@@ -18,6 +18,10 @@ por sí solo.
 
 ### Valores por defecto de Hornero para aplicaciones opcionales
 
+> **Estado de release.** Las paletas de tema de abajo describen
+> [Hornero Signal](../desktop/hornero-signal.md), incluido en las releases
+> vigentes de HorneroOS (ola de paquetes `v0.3.0` y `main`/AUR).
+
 Estos programas siguen siendo paquetes separados del host. Si están
 instalados, pueden usar los valores por defecto que provee Hornero
 Config:

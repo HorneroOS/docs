@@ -6,10 +6,9 @@ atmósfera, estilo de chips y sesgo de curvas de movimiento— sin cambiar los
 colores de tu tema, el fondo de pantalla ni el layout de barra.
 
 > **Estado de release.** Las personalidades visuales (`appearance.personality`)
-> y el valor de fábrica **`Cozy + Signal`** llegan con `hornero-shell`
-> `2.0.0+`, `hornero-config` `0.12.0+` y `horneroctl` `0.2.10+` (la ola de
-> paquetes `v0.2.1`). Las ISO previas de `v0.2.0` usaban radios y bordes fijos
-> de Signal.
+> y el valor de fábrica **`Cozy + Signal`** forman parte de la ola de paquetes
+> `v0.3.0` (`hornero-shell` `2.2.0+`, `hornero-config` `0.14.0+` y
+> `horneroctl` `0.3.1+`).
 
 ## Las seis personalidades
 

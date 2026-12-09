@@ -68,12 +68,14 @@ yay -S --needed hyprland xdg-desktop-portal-hyprland \
   xdg-desktop-portal-gtk kitty dex hypridle cliphist wl-clipboard
 ```
 
-The greeter is optional and only for current SDDM users — it
-installs the HorneroOS theme and does not switch or enable your
-display manager:
+The greeter is optional — install `hornero-greeter` for SDDM or
+`hornero-greeter-greetd` for `greetd` + `cage` (neither changes or enables
+your display manager automatically; see
+[Lock screen and login](../applications/login-lock.md#hornero-greeter)):
 
 ```sh
-yay -S hornero-greeter
+yay -S hornero-greeter          # SDDM theme
+yay -S hornero-greeter-greetd   # native greetd greeter
 ```
 
 ## 3. Seed your user configuration (missing files only)

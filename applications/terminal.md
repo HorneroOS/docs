@@ -55,8 +55,7 @@ copy/paste bindings:
 | `Ctrl + L` | Clear the visible screen |
 
 > **Release status.** The palette behaviour below is Hornero Signal, shipped
-> in `v0.2.0` and on `main`/AUR. Earlier ISOs up to `v0.2.0-preview32` wrote
-> wallpaper-generated terminal colours.
+> across current HorneroOS releases (`v0.3.0` package wave and `main`/AUR).
 
 Every theme ships a Kitty palette as `<theme-id>.conf`, and `kitty.conf`
 has a single `include <theme-id>.conf` line (the factory default is

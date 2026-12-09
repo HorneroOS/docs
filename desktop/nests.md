@@ -6,8 +6,8 @@ personality, Signal theme, Chromatic settings, bar layout preset, experience
 mode, workspace face, optional wallpaper, and recommended extensions.
 
 > **Release status.** Hornero Nests (`nest.schema.json`, six starter Nests, and
-> `horneroctl nest`) arrive with `hornero-config` `0.12.0+`, `hornero-shell`
-> `2.0.0+`, and `horneroctl` `0.2.10+` (`v0.2.1` package wave).
+> `horneroctl nest`) are part of the `v0.3.0` package wave (`hornero-shell`
+> `2.2.0+`, `hornero-config` `0.14.0+`, and `horneroctl` `0.3.1+`).
 
 ## Official starter Nests
 
