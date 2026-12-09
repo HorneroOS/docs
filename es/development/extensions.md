@@ -94,7 +94,7 @@ ni restringe el propio QML de la extensión.
 | Clave producto registro comunitario | Sin publicar; falla cerrado |
 | Interruptores por usuario y superficie | Todavía no forma parte del contrato |
 
-El catálogo oficial tiene **37 extensiones**, construidas sobre PluginKit 3 y
+El catálogo oficial tiene **38 extensiones**, construidas sobre PluginKit 3 y
 versiones posteriores (los paquetes que usan capacidades más nuevas, como
 comandos, pestañas de Dashboard o compañeros, declaran `"pluginKit": 4` a
 `6` y las shells anteriores los omiten; mirá
@@ -107,7 +107,7 @@ esquema y QML offscreen en los repositorios de shell, CLI y plugins. Eso no es
 lo mismo que aceptación gráfica, y esta página no la afirma:
 
 - Ninguna extensión de PluginKit 3 se validó todavía en la máquina virtual de
-  QA ni en un escritorio físico. El puerto de las 37 extensiones del catálogo,
+  QA ni en un escritorio físico. El puerto de las 38 extensiones del catálogo,
   los widgets de instrumentos y el deck Signal están verificados por
   validadores, pruebas de esquema y QML offscreen, no por un render capturado.
 - El layout de contexto de host entre bordes de barra, pantallas y escalas de
@@ -503,7 +503,7 @@ comportamiento viejo del host.
 
 ## El catálogo oficial
 
-El catálogo `HorneroOS/plugins` lista **37 extensiones oficiales**, cada una un
+El catálogo `HorneroOS/plugins` lista **38 extensiones oficiales**, cada una un
 paquete PluginKit 3 con confianza `official` (revisado por mantenedores de
 HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por categoría:
 
@@ -518,7 +518,7 @@ HorneroOS, fijado por commit y SHA-256, igual sin sandbox). Por categoría:
 - **Medios (6):** Audio Deck, Microphone, Now Playing, Spectrum Visualizer,
   Studio Audio y Volume.
 - **Utilidades (5):** Clipboard, Emoji, Moon Phase, Toolbox y Weather.
-- **Compañeros (2):** Bitín y Capi.
+- **Compañeros (3):** Bitín, Capi y Frieren.
 - **Gaming (2):** Game Library y Gaming Readiness.
 
 Varios paquetes suman una segunda superficie. Usá
@@ -814,7 +814,7 @@ que la auditoría no puede sobre-afirmar ni quedar vieja en silencio.
 dimensiones fallidas o sin verificar son advertencias por defecto y errores en
 el modo estricto del gate.
 
-Estado actual, dicho con claridad: las 37 extensiones del catálogo están
+Estado actual, dicho con claridad: las 38 extensiones del catálogo están
 clasificadas `needs-upgrade`, y la auditoría dice en su propio descargo que es
 estática y no aceptación gráfica. Tratá "premium" en esta guía como la vara
 contra la cual escribir — primitivas de PluginKit, ajustes tipados,

@@ -66,7 +66,7 @@ elecciones actuales:
   `0 ms`.
 - **Shaders, plugins y greeter:** `VisualTokens` lleva la personalidad activa
   tanto a los shaders GPU de la Shell como a los respaldos por software,
-  `PluginKit` expone `Theme.personality` y `Theme.personalityMeta` a las 37
+  `PluginKit` expone `Theme.personality` y `Theme.personalityMeta` a las 38
   [extensiones](extensions.md) oficiales, y el greeter de SDDM/`greetd` refleja
   las mismas seis personalidades vía `theme.conf` o
   `HORNERO_GREETER_PERSONALITY`.

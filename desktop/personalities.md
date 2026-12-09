@@ -61,7 +61,7 @@ your existing choices:
   curves with `0 ms` spatial transitions.
 - **Shaders, plugins, and greeter:** `VisualTokens` feeds the active
   personality to Shell GPU shaders and software fallbacks alike, `PluginKit`
-  exposes `Theme.personality` and `Theme.personalityMeta` to all 37 official
+  exposes `Theme.personality` and `Theme.personalityMeta` to all 38 official
   [extensions](extensions.md), and the SDDM/`greetd` greeter mirrors the same
   six personalities via `theme.conf` or `HORNERO_GREETER_PERSONALITY`.
 
