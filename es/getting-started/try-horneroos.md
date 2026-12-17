@@ -120,10 +120,20 @@ arrancar a mano con UEFI OVMF y VirGL:
 Si lanzás QEMU manualmente con una ISO o QCOW2, activá KVM, máquina `q35`,
 UEFI OVMF y `-device virtio-vga-gl` con `-display gtk,gl=on`.
 
-### Quickemu (`horneroos.conf`)
+### Quickemu (`quickget horneroos latest`)
 
-Si usás [Quickemu](https://github.com/quickemu-project/quickemu), creá un
-archivo `horneroos.conf` junto a tu imagen y arrancá con un solo comando:
+HorneroOS tiene soporte oficial upstream en
+[Quickemu](https://github.com/quickemu-project/quickemu)
+([`quickemu-project/quickemu#1998`](https://github.com/quickemu-project/quickemu/pull/1998)).
+Descargá, verificá por SHA-256 y arrancá la ISO oficial en dos comandos:
+
+```sh
+quickget horneroos latest
+quickemu --vm horneroos-latest.conf
+```
+
+O, si preferís arrancar la imagen Desktop QCOW2 preinstalada, creá un archivo
+`horneroos.conf` junto a tu imagen y arrancá con un solo comando:
 
 ```sh
 cat <<'EOF' > horneroos.conf
@@ -139,9 +149,6 @@ EOF
 
 quickemu --vm horneroos.conf
 ```
-
-*(Si arrancás la ISO live en vez de la QCOW2 preinstalada, agregá la línea
-`iso="horneroos/horneroos-2026.11-x86_64.iso"`.)*
 
 ### libvirt / `virt-manager` / GNOME Boxes
 

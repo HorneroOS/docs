@@ -116,9 +116,19 @@ or you can boot directly with OVMF UEFI and VirGL:
 If launching QEMU manually with an ISO or preinstalled QCOW2, enable KVM,
 `q35`, OVMF UEFI, and `-device virtio-vga-gl` with `-display gtk,gl=on`.
 
-### Quickemu (`horneroos.conf`)
+### Quickemu (`quickget horneroos latest`)
 
-If you use [Quickemu](https://github.com/quickemu-project/quickemu), drop a
+HorneroOS is supported upstream in
+[Quickemu](https://github.com/quickemu-project/quickemu)
+([`quickemu-project/quickemu#1998`](https://github.com/quickemu-project/quickemu/pull/1998)).
+Download, SHA-256 verify, and boot the official Live ISO in two commands:
+
+```sh
+quickget horneroos latest
+quickemu --vm horneroos-latest.conf
+```
+
+Or, to boot the preinstalled Desktop QCOW2 image instead, drop a
 `horneroos.conf` file next to your image and start it in one command:
 
 ```sh
@@ -135,9 +145,6 @@ EOF
 
 quickemu --vm horneroos.conf
 ```
-
-*(If booting the live ISO instead of the prebuilt Desktop QCOW2, add
-`iso="horneroos/horneroos-2026.11-x86_64.iso"`.)*
 
 ### libvirt / `virt-manager` / GNOME Boxes
 
