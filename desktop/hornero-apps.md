@@ -208,14 +208,14 @@ machine:
 horneroctl store policy show --json
 
 # Allow only Official and Verified Flathub entries
-horneroctl store policy set --mode verified-only --yes
+horneroctl store policy set --verified-only true --yes
 
 # Restrict to OSI/FSF-approved open-source licenses
-horneroctl store policy set --mode open-source-only --yes
+horneroctl store policy set --open-source-only true --yes
 
 # Allow explicit sources only (blocks AUR and unverified Flathub)
 horneroctl store policy set \
-  --allowed-sources arch_official,hornero_official,flathub_verified --yes
+  --allowed-sources arch_native,flatpak,vendor_repo --yes
 ```
 
 Policy enforcement runs inside `horneroctl store` before any transaction
