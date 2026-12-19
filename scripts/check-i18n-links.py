@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when an es/ Markdown page links to an EN page that already has an es/ translation."""
+"""Report EN/ES Markdown coverage and detect orphan pages and bypassed translations."""
 import pathlib
 import re
 import sys
@@ -42,16 +42,42 @@ def check_file(md: pathlib.Path) -> list[str]:
     return errors
 
 
+def report_parity(spanish_files: list[pathlib.Path]) -> int:
+    """Print coverage and return the number of Spanish pages without a source."""
+    english: set[pathlib.Path] = set()
+    for path in ROOT.rglob("*.md"):
+        relative = path.relative_to(ROOT)
+        if (
+            path.is_file()
+            and relative.parts[0] != "es"
+            and not any(part.startswith(".") for part in relative.parts)
+        ):
+            english.add(relative)
+    spanish = {path.relative_to(ES_ROOT) for path in spanish_files}
+    missing = english - spanish
+    orphaned = spanish - english
+    print(
+        f"EN/ES coverage: {len(english & spanish)}/{len(english)} English doc(s) translated; "
+        f"{len(spanish)} Spanish doc(s), {len(missing)} missing, {len(orphaned)} orphaned"
+    )
+    for relative in sorted(missing):
+        print(f"missing Spanish translation: es/{relative.as_posix()} (source: {relative.as_posix()})")
+    for relative in sorted(orphaned):
+        print(f"orphan Spanish translation: es/{relative.as_posix()} (no source at {relative.as_posix()})")
+    return len(orphaned)
+
+
 def main() -> int:
-    """Scan all Markdown files under es/."""
+    """Scan all Markdown files under es/ and report translation parity."""
     all_errors: list[str] = []
-    files = sorted(ES_ROOT.rglob("*.md"))
+    files = sorted(path for path in ES_ROOT.rglob("*.md") if path.is_file())
+    orphan_count = report_parity(files)
     for md in files:
         all_errors.extend(check_file(md))
     for err in all_errors:
         print(err)
     print(f"checked {len(files)} Spanish doc(s), {len(all_errors)} bypassed translation(s)")
-    return 1 if all_errors else 0
+    return 1 if all_errors or orphan_count else 0
 
 
 if __name__ == "__main__":

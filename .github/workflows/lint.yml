@@ -28,5 +28,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
-      - name: Check Spanish translation links
+      - name: Report EN/ES coverage and check Spanish translation links
         run: python3 scripts/check-i18n-links.py
