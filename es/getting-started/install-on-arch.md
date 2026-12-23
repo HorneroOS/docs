@@ -37,7 +37,8 @@ sobrescribe tus archivos, pero un respaldo sigue saliendo gratis:
 
 ```sh
 tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz \
-  ~/.config/hypr ~/.config/ghostty ~/.config/environment.d 2>/dev/null
+  ~/.config/hypr ~/.config/kitty ~/.config/ghostty ~/.config/witty \
+  ~/.config/environment.d 2>/dev/null
 ```
 
 Los drivers de GPU quedan a tu cargo, igual que en Arch puro:

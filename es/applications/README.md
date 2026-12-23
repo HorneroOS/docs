@@ -26,12 +26,12 @@ Estos programas siguen siendo paquetes separados del host. Si están
 instalados, pueden usar los valores por defecto que provee Hornero
 Config:
 
-- **Kitty** — colores de terminal, tipografía y ajustes de teclas;
+- **Kitty**: colores de terminal, tipografía y ajustes de teclas;
   seleccionado por defecto para el flujo Yazi con **Super + E**. Esa
-  acción sigue a la terminal configurada, incluyendo Alacritty o Ghostty.
-  Ver [Terminal](terminal.md).
-- **Alacritty** y **Ghostty** — alternativas opcionales de terminal con
-  fallback nativo de Hornero e integración con la paleta del tema.
+  acción sigue a la terminal configurada, incluyendo Alacritty, Ghostty o
+  Witty. Ver [Terminal](terminal.md).
+- **Alacritty**, **Ghostty** y **Witty**: alternativas opcionales de terminal
+  con fallback nativo de Hornero e integración con la paleta del tema.
   No los instala Hornero Config. Ver
   [Terminal](terminal.md).
 - **Thunar** — aceleradores del gestor de archivos, renombrado masivo y
@@ -102,7 +102,7 @@ del producto Hornero no depende de ejecutar sus comandos de provisión.
 
 ## Seguí un flujo
 
-- [Terminal](terminal.md) — Kitty, Alacritty, Ghostty,
+- [Terminal](terminal.md): Kitty, Alacritty, Ghostty, Witty,
   la shell de la cuenta, Zsh y tmux.
 - [Archivos](files.md) — Thunar, Yazi, vistas previas,
   archivos compactados y asociaciones de archivos.

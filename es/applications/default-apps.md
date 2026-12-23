@@ -50,7 +50,7 @@ horneroctl config default-apps set terminal ghostty --yes
 ```
 
 Ajustes lista las terminales soportadas encontradas en `PATH`. El selector de
-terminal soporta Kitty, Alacritty y Ghostty, y requiere que el programa
+terminal soporta Kitty, Alacritty, Ghostty y Witty, y requiere que el programa
 elegido esté instalado. Mantiene alineados el helper `TerminalEmulator` de Exo
 y la preferencia genérica `$XDG_CONFIG_HOME/xdg-terminals.list` (o
 `~/.config/xdg-terminals.list`). Las entradas existentes de helpers,

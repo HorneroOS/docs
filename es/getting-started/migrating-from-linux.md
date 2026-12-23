@@ -136,7 +136,7 @@ Omarchy, CachyOS o un Arch previo:
    ```sh
    dirs=()
    for p in ~/.config/hypr ~/.config/niri ~/.config/kitty \
-     ~/.config/ghostty ~/.config/environment.d ~/.zshrc; do
+     ~/.config/ghostty ~/.config/witty ~/.config/environment.d ~/.zshrc; do
      [ -e "$p" ] && dirs+=("$p")
    done
    [ "${#dirs[@]}" -gt 0 ] && \

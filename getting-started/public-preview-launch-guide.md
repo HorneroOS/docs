@@ -125,7 +125,7 @@ See the full steps in [Install on Arch](install-on-arch.md).
 
    ```sh
    tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz \
-     ~/.config/hypr ~/.config/kitty ~/.config/ghostty \
+     ~/.config/hypr ~/.config/kitty ~/.config/ghostty ~/.config/witty \
      ~/.config/environment.d 2>/dev/null
    yay -Syu hornero-shell
    ```

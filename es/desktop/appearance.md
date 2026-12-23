@@ -75,8 +75,8 @@ Aplicar un tema escribe el esquema de colores en vivo en
 definido). La shell observa ese archivo y cambia los colores al instante.
 El mismo paso reescribe los colores de los bordes de Hyprland y de
 hyprlock, cambia el include del tema de Kitty, regenera las paletas de
-Alacritty, Ghostty, btop y Cava, y aplica el tema GTK del tema. Las apps Qt
-lo siguen cuando qt6ct es el tema de plataforma.
+Alacritty, Ghostty, Witty, btop y Cava, y aplica el tema GTK del tema. Las
+apps Qt lo siguen cuando qt6ct es el tema de plataforma.
 
 Para ver el estado actual sin cambiar nada:
 

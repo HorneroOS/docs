@@ -57,7 +57,7 @@ $XDG_STATE_HOME/hornero/signal/scheme.json   ← escrito de forma atómica
           │
           ├── Shell: observa el archivo → Signal.palette.<role>
           ├── Bordes de Hyprland, variables de hyprlock
-          ├── Include de Kitty, paletas de Alacritty, Ghostty, btop y Cava
+          ├── Include de Kitty, paletas de Alacritty, Ghostty, Witty, btop y Cava
           ├── Recoloreado GTK 3/4 + libadwaita (árbol gtkTheme del paquete)
           └── Qt vía esquema de color de qt6ct
 ```
