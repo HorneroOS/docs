@@ -4,6 +4,9 @@ Contributor guides for reproducible QCOW2 virtual workstations, display and
 image profiles, cross-hypervisor support, Screenshot Factory scenarios, and
 release CI automation tiers.
 
+New to the project? [Choose your first issue](first-issue.md) and find fast
+local checks for the repository you want to contribute to.
+
 ## Guides
 
 - [Virtual workstations, display profiles, and screenshot factory](virtual-workstations-and-screenshots.md)
