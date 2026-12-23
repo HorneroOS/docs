@@ -2,11 +2,11 @@
 
 Hornero separa la ventana de terminal, la shell interactiva adentro y las
 herramientas de línea de comandos que gestionan el escritorio. Kitty es la
-terminal por defecto elegida cuando está instalada; Alacritty y Ghostty son
-alternativas opcionales con sus propios valores por defecto de Hornero. Las
-aplicaciones de terminal son paquetes separados del host, no dependencias de
-la Shell. **Super + E** abre Yazi en la terminal configurada del host, y los
-lanzamientos normales de terminal siguen esa misma asociación.
+terminal por defecto elegida cuando está instalada; Alacritty, Ghostty y
+Witty son alternativas opcionales con sus propios valores por defecto de
+Hornero. Las aplicaciones de terminal son paquetes separados del host, no
+dependencias de la Shell. **Super + E** abre Yazi en la terminal configurada
+del host, y los lanzamientos normales de terminal siguen esa misma asociación.
 
 ## Abrir una terminal
 
@@ -15,7 +15,7 @@ lanzamientos normales de terminal siguen esa misma asociación.
 - Abrí el Lanzador con **Ctrl + Space** y buscá una terminal instalada.
 - Presioná **Super + E** para abrir Yazi en una ventana separada de la
   terminal configurada. Hornero elige Kitty por defecto; también se soportan
-  Alacritty y Ghostty. Este flujo necesita la terminal elegida y Yazi.
+  Alacritty, Ghostty y Witty. Este flujo necesita la terminal elegida y Yazi.
 
 Elegí una terminal instalada en **Ajustes → Terminal**. Hornero mantiene la
 selección alineada entre el helper Xfce del host, la preferencia XDG y las
@@ -28,8 +28,8 @@ horneroctl config default-apps set terminal ghostty --dry-run
 horneroctl config default-apps set terminal ghostty --yes
 ```
 
-Los destinos soportados son Kitty, Alacritty y Ghostty. El comando actualiza
-`$XDG_CONFIG_HOME/xfce4/helpers.rc` del usuario y el archivo genérico
+Los destinos soportados son Kitty, Alacritty, Ghostty y Witty. El comando
+actualiza `$XDG_CONFIG_HOME/xfce4/helpers.rc` del usuario y el archivo genérico
 `$XDG_CONFIG_HOME/xdg-terminals.list` (o las rutas equivalentes bajo
 `~/.config`), dejando intactos los valores MIME por defecto y otras entradas
 de helpers. También quita una exclusión de respaldo para la terminal elegida.
@@ -109,15 +109,34 @@ apariencias siguientes lo actualicen. Mirá la
 [guía de configuración](https://ghostty.org/docs/config) y la
 [guía de temas de color](https://ghostty.org/docs/features/theme) de Ghostty.
 
+## Witty
+
+Witty es un emulador de terminal opcional acelerado por GPU y escrito en V
+(empaquetado en Arch Linux mediante la receta `witty-bin` del AUR, que instala
+`com.witty_terminal.witty.desktop`). Hornero Config provee un tema de respaldo
+`Hornero Dynamic` bajo `/usr/share/witty/themes/` y siembra
+`/etc/skel/.config/witty/config.witty` para cuentas recién creadas. Esa
+configuración selecciona el tema de Hornero y fija 88% de opacidad de fondo.
+Las cuentas existentes no se sobrescriben con el esqueleto; agregá
+`theme = Hornero Dynamic` en tu propio `~/.config/witty/config.witty` para
+activarlo.
+
+Cuando se aplica un tema, Hornero escribe su paleta Signal en
+`~/.config/witty/themes/Hornero Dynamic`, que tiene precedencia sobre el
+respaldo del sistema, y envía `SIGUSR2` a las instancias activas de Witty para
+recargar el tema en vivo. Mantené estable el nombre del tema en tu
+configuración para que las apariencias siguientes lo actualicen. Mirá el
+[repositorio de Witty](https://github.com/witty-terminal/witty).
+
 ## Comportamiento compartido de apariencia
 
-Aplicar un tema actualiza los archivos de paleta de Kitty, Alacritty y Ghostty
-desde la paleta de terminal de 16 colores de ese tema. Cada emulador lee su
-formato nativo. El fondo de pantalla nunca cambia los colores de la terminal.
-Kitty y Alacritty caen a la paleta empaquetada Signal Night; Ghostty tiene un
-respaldo estático `Hornero Dynamic`. Los archivos de nivel usuario siguen
-siendo tuyos para personalizar. Para inspeccionar los colores en vivo, corré
-`horneroctl appearance colors status`. Mirá
+Aplicar un tema actualiza los archivos de paleta de Kitty, Alacritty, Ghostty y
+Witty desde la paleta de terminal de 16 colores de ese tema. Cada emulador lee
+su formato nativo. El fondo de pantalla nunca cambia los colores de la
+terminal. Kitty y Alacritty caen a la paleta empaquetada Signal Night; Ghostty
+y Witty usan un respaldo estático `Hornero Dynamic`. Los archivos de nivel
+usuario siguen siendo tuyos para personalizar. Para inspeccionar los colores
+en vivo, corré `horneroctl appearance colors status`. Mirá
 [Apariencia](../desktop/appearance.md) para los controles de temas.
 
 ## Shell y flujo de comandos
@@ -158,13 +177,14 @@ preferencias a otra máquina.
   apariencia deseada en **Ajustes → Apariencia** y revisá
   `horneroctl appearance colors status`.
 - Verificá si una configuración de nivel usuario está sobrescribiendo el
-  respaldo del sistema de Hornero. Para Ghostty, confirmá que
-  `theme = Hornero Dynamic` esté presente en el archivo `config.ghostty`
-  activo.
+  respaldo del sistema de Hornero. Para Ghostty y Witty, confirmá que
+  `theme = Hornero Dynamic` esté presente en el archivo `config.ghostty` o
+  `config.witty` activo.
 
 Referencias útiles: [Kitty](https://sw.kovidgoyal.net/kitty/),
 [Alacritty](https://alacritty.org/config-alacritty.html),
 [Ghostty](https://ghostty.org/docs),
+[Witty](https://github.com/witty-terminal/witty),
 [manual de Zsh](https://zsh.sourceforge.io/Doc/Release/),
 [wiki de tmux](https://github.com/tmux/tmux/wiki),
 [Apariencia](../desktop/appearance.md) y

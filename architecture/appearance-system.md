@@ -56,7 +56,7 @@ $XDG_STATE_HOME/hornero/signal/scheme.json   ← written atomically
           │
           ├── Shell: watches the file → Signal.palette.<role>
           ├── Hyprland borders, hyprlock variables
-          ├── Kitty include, Alacritty, Ghostty, btop, Cava palettes
+          ├── Kitty include, Alacritty, Ghostty, Witty, btop, Cava palettes
           ├── GTK 3/4 + libadwaita recolour (pack's gtkTheme tree)
           └── Qt via qt6ct colour scheme
 ```

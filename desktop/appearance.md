@@ -72,9 +72,9 @@ Applying a theme writes the live colour scheme to
 `~/.local/state/hornero/signal/scheme.json` (under `$XDG_STATE_HOME` when
 set). The shell watches that file and recolours at once. The same apply
 step rewrites the Hyprland border and hyprlock colours, switches Kitty's
-theme include, regenerates the Alacritty, Ghostty, btop and Cava palettes,
-and applies the theme's GTK theme. Qt apps follow when qt6ct is the platform
-theme.
+theme include, regenerates the Alacritty, Ghostty, Witty, btop and Cava
+palettes, and applies the theme's GTK theme. Qt apps follow when qt6ct is the
+platform theme.
 
 To see the current state without changing anything:
 
