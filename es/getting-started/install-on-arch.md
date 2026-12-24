@@ -66,8 +66,13 @@ el soporte de sesión; salteá lo que ya tengas.
 ```sh
 yay -Syu hornero-shell
 yay -S --needed hyprland xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk kitty dex hypridle cliphist wl-clipboard
+  xdg-desktop-portal-gtk dex hypridle cliphist wl-clipboard
 ```
+
+Instalá la terminal predeterminada de HorneroOS,
+[Witty](https://witty-terminal.github.io/) (`witty-bin` `0.0.9` desde
+`witty-terminal/aur-package`), o una alternativa opcional como `kitty`,
+`alacritty` o `ghostty`.
 
 El greeter es opcional — instalá `hornero-greeter` si usás SDDM o
 `hornero-greeter-greetd` si usás `greetd` + `cage` (ninguno cambia ni habilita

@@ -1,8 +1,8 @@
 # Terminal and shell
 
 Hornero separates the terminal window, the interactive shell inside it, and
-the command-line tools that manage the desktop. Kitty is the selected default
-terminal when installed; Alacritty, Ghostty, and Witty are optional
+the command-line tools that manage the desktop. Witty is the selected default
+terminal in HorneroOS; Kitty, Alacritty, and Ghostty are supported optional
 alternatives with their own Hornero defaults. The terminal applications are
 separate host packages, not dependencies of the Shell. **Super + E** opens
 Yazi in the host's configured terminal, while regular terminal launches follow
@@ -15,7 +15,7 @@ that same association.
 - Open the Launcher with **Ctrl + Space** and search for an installed
   terminal.
 - Press **Super + E** for Yazi in a separate window from the configured
-  terminal. Hornero selects Kitty by default; Alacritty, Ghostty, and Witty
+  terminal. Hornero selects Witty by default; Kitty, Alacritty, and Ghostty
   are also supported. This workflow needs the selected terminal and Yazi.
 
 Choose an installed terminal in **Settings → Terminal**. Hornero keeps the
@@ -28,7 +28,7 @@ horneroctl config default-apps set terminal ghostty --dry-run
 horneroctl config default-apps set terminal ghostty --yes
 ```
 
-Supported targets are Kitty, Alacritty, Ghostty, and Witty. The command updates
+Supported targets are Witty, Kitty, Alacritty, and Ghostty. The command updates
 the user's `$XDG_CONFIG_HOME/xfce4/helpers.rc` and generic
 `$XDG_CONFIG_HOME/xdg-terminals.list` (or the equivalent paths under
 `~/.config`), while leaving MIME defaults and other helper entries alone. It
@@ -38,9 +38,29 @@ desktop-specific preference file can take precedence. See
 [Default applications](default-apps.md) and
 [keyboard shortcuts](../desktop/shortcuts.md).
 
+## Witty
+
+[Witty](https://witty-terminal.github.io/) is the default HorneroOS terminal
+emulator: an independent, GPU-accelerated terminal written in V (packaged for
+Arch Linux via `witty-bin` `0.0.9` from `witty-terminal/aur-package`,
+installing `com.witty_terminal.witty.desktop`). Hornero Config provides a
+`Hornero Dynamic` fallback theme under `/usr/share/witty/themes/` and seeds
+`/etc/skel/.config/witty/config.witty` for newly created accounts. That config
+selects the Hornero theme and sets 88% background opacity. Existing accounts
+are not overwritten by the skeleton; add `theme = Hornero Dynamic` to your own
+`~/.config/witty/config.witty` to opt in.
+
+When a theme is applied, Hornero writes its Signal palette to
+`~/.config/witty/themes/Hornero Dynamic`, which takes precedence over the
+system fallback, and sends `SIGUSR2` to running Witty instances for live
+theme reload. Keep the theme name stable in your config so subsequent
+appearances update it. See the
+[Witty website](https://witty-terminal.github.io/) and
+[Witty repository](https://github.com/witty-terminal/witty).
+
 ## Kitty
 
-Kitty is a GPU-accelerated terminal emulator. Hornero Config provides its
+Kitty is an optional GPU-accelerated terminal emulator. Hornero Config provides its
 system defaults under `/etc/xdg/kitty`; your user configuration at
 `~/.config/kitty/kitty.conf` can override them. The defaults include the
 Hornero Signal Night palette, IBM Plex Mono, window spacing, scrollback, and
@@ -104,28 +124,10 @@ theme name stable in your config so subsequent appearances update it. See
 Ghostty's [configuration guide](https://ghostty.org/docs/config) and
 [color-theme guide](https://ghostty.org/docs/features/theme).
 
-## Witty
-
-Witty is an optional GPU-accelerated terminal emulator written in V (packaged
-on Arch Linux via the `witty-bin` AUR recipe, installing
-`com.witty_terminal.witty.desktop`). Hornero Config provides a
-`Hornero Dynamic` fallback theme under `/usr/share/witty/themes/` and seeds
-`/etc/skel/.config/witty/config.witty` for newly created accounts. That config
-selects the Hornero theme and sets 88% background opacity. Existing accounts
-are not overwritten by the skeleton; add `theme = Hornero Dynamic` to your own
-`~/.config/witty/config.witty` to opt in.
-
-When a theme is applied, Hornero writes its Signal palette to
-`~/.config/witty/themes/Hornero Dynamic`, which takes precedence over the
-system fallback, and sends `SIGUSR2` to running Witty instances for live
-theme reload. Keep the theme name stable in your config so subsequent
-appearances update it. See the
-[Witty repository](https://github.com/witty-terminal/witty).
-
 ## Shared appearance behavior
 
-Applying a theme updates the palette files for Kitty, Alacritty, Ghostty,
-and Witty from that theme's 16-colour terminal palette. Each emulator reads its
+Applying a theme updates the palette files for Witty, Kitty, Alacritty,
+and Ghostty from that theme's 16-colour terminal palette. Each emulator reads its
 native format. The wallpaper never changes terminal colours. Kitty and
 Alacritty fall back to the packaged Signal Night palette; Ghostty and Witty
 use a static `Hornero Dynamic` fallback. User-level files remain yours to
@@ -171,10 +173,10 @@ copying those preferences to another machine.
   For Ghostty and Witty, confirm `theme = Hornero Dynamic` is present in the
   active `config.ghostty` or `config.witty` file.
 
-Useful references: [Kitty](https://sw.kovidgoyal.net/kitty/),
+Useful references: [Witty](https://witty-terminal.github.io/),
+[Kitty](https://sw.kovidgoyal.net/kitty/),
 [Alacritty](https://alacritty.org/config-alacritty.html),
 [Ghostty](https://ghostty.org/docs),
-[Witty](https://github.com/witty-terminal/witty),
 [Zsh manual](https://zsh.sourceforge.io/Doc/Release/),
 [tmux wiki](https://github.com/tmux/tmux/wiki),
 [Appearance](../desktop/appearance.md), and

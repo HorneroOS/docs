@@ -38,8 +38,8 @@ Running-desktop capture from the maintainer's machine,
 ## Yazi for keyboard-driven browsing
 
 Press **Super + E** to open Yazi in a window from the configured terminal and
-restore its last directory. The initial Hornero default is Kitty. Choose
-Alacritty, Ghostty, or Witty as the terminal and the same workflow follows
+restore its last directory. The initial Hornero default is Witty. Choose
+Kitty, Alacritty, or Ghostty as the terminal and the same workflow follows
 that selection. From inside an existing terminal, `horneroctl apps terminal-file`
 opens Yazi in the current window; use `--new-window` for a separate terminal
 window. The CLI can also open a directory or select a file:

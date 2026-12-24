@@ -65,8 +65,12 @@ session support; skip anything you already have.
 ```sh
 yay -Syu hornero-shell
 yay -S --needed hyprland xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk kitty dex hypridle cliphist wl-clipboard
+  xdg-desktop-portal-gtk dex hypridle cliphist wl-clipboard
 ```
+
+Install the default HorneroOS terminal, [Witty](https://witty-terminal.github.io/)
+(`witty-bin` `0.0.9` from `witty-terminal/aur-package`), or an optional
+alternative such as `kitty`, `alacritty`, or `ghostty`.
 
 The greeter is optional — install `hornero-greeter` for SDDM or
 `hornero-greeter-greetd` for `greetd` + `cage` (neither changes or enables

@@ -7,7 +7,7 @@ Config. La disponibilidad de paquetes depende del host y la composición
 elegida.
 
 Buscá en la página tanto por el nombre de la aplicación como por el nombre de
-la tarea. Por ejemplo, **Kitty**, **Alacritty**, **Ghostty**, **Witty**,
+la tarea. Por ejemplo, **Witty**, **Kitty**, **Alacritty**, **Ghostty**,
 **terminal**, **Thunar**, **archivos**, **Yazi**, **portapapeles**, **CopyQ**,
 **PDF**, **navegador**, **video** y **captura** están indexados junto con sus
 flujos.
@@ -26,10 +26,10 @@ flujos.
 
 | App o herramienta | Estado en Hornero | Configuración / flujo |
 | --- | --- | --- |
-| Kitty | Paquete opcional del host elegido como terminal por defecto de fábrica. Hornero provee valores de sistema; **Super + E** usa la terminal configurada, incluyendo Kitty, Alacritty, Ghostty o Witty. | [`~/.config/kitty/kitty.conf`](terminal.md#kitty), [Guía de terminal](terminal.md), [manual de Kitty](https://sw.kovidgoyal.net/kitty/) |
+| Witty | Terminal predeterminada de HorneroOS (`witty-bin` 0.0.9, `com.witty_terminal.witty.desktop`), emulador de terminal independiente acelerado por GPU escrito en V con tema del sistema `Hornero Dynamic`, semilla `config.witty` para usuarios nuevos y recarga en vivo por `SIGUSR2`. **Super + E** usa la terminal configurada, incluyendo Witty, Kitty, Alacritty o Ghostty. | [Guía de Witty](terminal.md#witty), [sitio web de Witty](https://witty-terminal.github.io/), [repositorio de Witty](https://github.com/witty-terminal/witty) |
+| Kitty | Alternativa opcional con valores de sistema de Hornero bajo `/etc/xdg/kitty` y archivos de paleta por tema. | [`~/.config/kitty/kitty.conf`](terminal.md#kitty), [Guía de Kitty](terminal.md#kitty), [manual de Kitty](https://sw.kovidgoyal.net/kitty/) |
 | Alacritty | Alternativa opcional con respaldo empaquetado `/etc/alacritty/alacritty.toml` e import de la paleta del tema aplicado. La configuración de usuario puede sobrescribir el respaldo. | [Guía de Alacritty](terminal.md#alacritty), [referencia de configuración](https://alacritty.org/config-alacritty.html) |
 | Ghostty | Alternativa opcional con tema del sistema `Hornero Dynamic`, semilla de configuración para usuarios nuevos y paletas por usuario escritas desde el tema aplicado. Las configuraciones existentes no se sobrescriben. | [Guía de Ghostty](terminal.md#ghostty), [guía de configuración](https://ghostty.org/docs/config) |
-| Witty | Alternativa opcional (`witty-bin` AUR, `com.witty_terminal.witty.desktop`) con tema del sistema `Hornero Dynamic`, semilla `config.witty` para usuarios nuevos y recarga en vivo por `SIGUSR2`. Las configuraciones existentes no se sobrescriben. | [Guía de Witty](terminal.md#witty), [repositorio de Witty](https://github.com/witty-terminal/witty) |
 | Bash | Requerido por `hornero-config`; usado por scripts de paquete y helpers de shell. | [Guía de terminal](terminal.md#shell-y-flujo-de-comandos), [manual de Bash](https://www.gnu.org/software/bash/manual/) |
 | Zsh | Elección de estación de trabajo personal, no es dependencia de Hornero Config. El perfil de dotfiles configura su prompt y archivos de inicio. | [Guía de terminal](terminal.md#shell-y-flujo-de-comandos), [documentación de Zsh](https://zsh.sourceforge.io/Doc/) |
 | tmux | Multiplexor de terminal opcional personal con configuración y helpers de sesión gestionados por dotfiles. | [Guía de terminal](terminal.md#shell-y-flujo-de-comandos), [manual de tmux](https://github.com/tmux/tmux/wiki) |
