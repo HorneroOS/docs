@@ -40,7 +40,7 @@ de escritorio en vivo en el equipo del maintainer, 19 de noviembre de 2026.*
 
 Presioná **Super + E** para abrir Yazi en una ventana de la terminal
 configurada y restaurar su último directorio. El valor inicial de Hornero es
-Kitty. Si elegís Alacritty, Ghostty o Witty como terminal, el mismo flujo
+Witty. Si elegís Kitty, Alacritty o Ghostty como terminal, el mismo flujo
 sigue esa selección. Desde adentro de una terminal existente,
 `horneroctl apps terminal-file` abre Yazi en la ventana actual; usá
 `--new-window` para abrir una ventana de terminal aparte. La CLI también puede

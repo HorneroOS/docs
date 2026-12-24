@@ -1,9 +1,9 @@
 # Terminal y shell
 
 Hornero separa la ventana de terminal, la shell interactiva adentro y las
-herramientas de línea de comandos que gestionan el escritorio. Kitty es la
-terminal por defecto elegida cuando está instalada; Alacritty, Ghostty y
-Witty son alternativas opcionales con sus propios valores por defecto de
+herramientas de línea de comandos que gestionan el escritorio. Witty es la
+terminal por defecto elegida en HorneroOS; Kitty, Alacritty y Ghostty son
+alternativas opcionales soportadas con sus propios valores por defecto de
 Hornero. Las aplicaciones de terminal son paquetes separados del host, no
 dependencias de la Shell. **Super + E** abre Yazi en la terminal configurada
 del host, y los lanzamientos normales de terminal siguen esa misma asociación.
@@ -14,8 +14,8 @@ del host, y los lanzamientos normales de terminal siguen esa misma asociación.
   `TerminalEmulator` del host mediante `exo-open`.
 - Abrí el Lanzador con **Ctrl + Space** y buscá una terminal instalada.
 - Presioná **Super + E** para abrir Yazi en una ventana separada de la
-  terminal configurada. Hornero elige Kitty por defecto; también se soportan
-  Alacritty, Ghostty y Witty. Este flujo necesita la terminal elegida y Yazi.
+  terminal configurada. Hornero elige Witty por defecto; también se soportan
+  Kitty, Alacritty y Ghostty. Este flujo necesita la terminal elegida y Yazi.
 
 Elegí una terminal instalada en **Ajustes → Terminal**. Hornero mantiene la
 selección alineada entre el helper Xfce del host, la preferencia XDG y las
@@ -28,7 +28,7 @@ horneroctl config default-apps set terminal ghostty --dry-run
 horneroctl config default-apps set terminal ghostty --yes
 ```
 
-Los destinos soportados son Kitty, Alacritty, Ghostty y Witty. El comando
+Los destinos soportados son Witty, Kitty, Alacritty y Ghostty. El comando
 actualiza `$XDG_CONFIG_HOME/xfce4/helpers.rc` del usuario y el archivo genérico
 `$XDG_CONFIG_HOME/xdg-terminals.list` (o las rutas equivalentes bajo
 `~/.config`), dejando intactos los valores MIME por defecto y otras entradas
@@ -38,9 +38,30 @@ de preferencias específico del escritorio puede tener precedencia. Mirá
 [Aplicaciones por defecto](default-apps.md) y
 [atajos de teclado](../desktop/shortcuts.md).
 
+## Witty
+
+[Witty](https://witty-terminal.github.io/) es la terminal predeterminada de
+HorneroOS: un emulador de terminal independiente acelerado por GPU y escrito en
+V (empaquetado en Arch Linux mediante `witty-bin` `0.0.9` desde
+`witty-terminal/aur-package`, que instala `com.witty_terminal.witty.desktop`).
+Hornero Config provee un tema de respaldo `Hornero Dynamic` bajo
+`/usr/share/witty/themes/` y siembra `/etc/skel/.config/witty/config.witty`
+para cuentas recién creadas. Esa configuración selecciona el tema de Hornero y
+fija 88% de opacidad de fondo. Las cuentas existentes no se sobrescriben con el
+esqueleto; agregá `theme = Hornero Dynamic` en tu propio
+`~/.config/witty/config.witty` para activarlo.
+
+Cuando se aplica un tema, Hornero escribe su paleta Signal en
+`~/.config/witty/themes/Hornero Dynamic`, que tiene precedencia sobre el
+respaldo del sistema, y envía `SIGUSR2` a las instancias activas de Witty para
+recargar el tema en vivo. Mantené estable el nombre del tema en tu
+configuración para que las apariencias siguientes lo actualicen. Mirá el
+[sitio web de Witty](https://witty-terminal.github.io/) y el
+[repositorio de Witty](https://github.com/witty-terminal/witty).
+
 ## Kitty
 
-Kitty es un emulador de terminal acelerado por GPU. Hornero Config provee sus
+Kitty es un emulador de terminal opcional acelerado por GPU. Hornero Config provee sus
 valores de sistema bajo `/etc/xdg/kitty`; tu configuración de usuario en
 `~/.config/kitty/kitty.conf` puede sobrescribirlos. Los valores por defecto
 incluyen la paleta Hornero Signal Night, IBM Plex Mono, espaciado de ventana,
@@ -109,29 +130,10 @@ apariencias siguientes lo actualicen. Mirá la
 [guía de configuración](https://ghostty.org/docs/config) y la
 [guía de temas de color](https://ghostty.org/docs/features/theme) de Ghostty.
 
-## Witty
-
-Witty es un emulador de terminal opcional acelerado por GPU y escrito en V
-(empaquetado en Arch Linux mediante la receta `witty-bin` del AUR, que instala
-`com.witty_terminal.witty.desktop`). Hornero Config provee un tema de respaldo
-`Hornero Dynamic` bajo `/usr/share/witty/themes/` y siembra
-`/etc/skel/.config/witty/config.witty` para cuentas recién creadas. Esa
-configuración selecciona el tema de Hornero y fija 88% de opacidad de fondo.
-Las cuentas existentes no se sobrescriben con el esqueleto; agregá
-`theme = Hornero Dynamic` en tu propio `~/.config/witty/config.witty` para
-activarlo.
-
-Cuando se aplica un tema, Hornero escribe su paleta Signal en
-`~/.config/witty/themes/Hornero Dynamic`, que tiene precedencia sobre el
-respaldo del sistema, y envía `SIGUSR2` a las instancias activas de Witty para
-recargar el tema en vivo. Mantené estable el nombre del tema en tu
-configuración para que las apariencias siguientes lo actualicen. Mirá el
-[repositorio de Witty](https://github.com/witty-terminal/witty).
-
 ## Comportamiento compartido de apariencia
 
-Aplicar un tema actualiza los archivos de paleta de Kitty, Alacritty, Ghostty y
-Witty desde la paleta de terminal de 16 colores de ese tema. Cada emulador lee
+Aplicar un tema actualiza los archivos de paleta de Witty, Kitty, Alacritty y
+Ghostty desde la paleta de terminal de 16 colores de ese tema. Cada emulador lee
 su formato nativo. El fondo de pantalla nunca cambia los colores de la
 terminal. Kitty y Alacritty caen a la paleta empaquetada Signal Night; Ghostty
 y Witty usan un respaldo estático `Hornero Dynamic`. Los archivos de nivel
@@ -181,10 +183,10 @@ preferencias a otra máquina.
   `theme = Hornero Dynamic` esté presente en el archivo `config.ghostty` o
   `config.witty` activo.
 
-Referencias útiles: [Kitty](https://sw.kovidgoyal.net/kitty/),
+Referencias útiles: [Witty](https://witty-terminal.github.io/),
+[Kitty](https://sw.kovidgoyal.net/kitty/),
 [Alacritty](https://alacritty.org/config-alacritty.html),
 [Ghostty](https://ghostty.org/docs),
-[Witty](https://github.com/witty-terminal/witty),
 [manual de Zsh](https://zsh.sourceforge.io/Doc/Release/),
 [wiki de tmux](https://github.com/tmux/tmux/wiki),
 [Apariencia](../desktop/appearance.md) y

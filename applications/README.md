@@ -23,11 +23,11 @@ workstation by itself.
 These programs remain separate host packages. If installed, they can use
 defaults supplied by Hornero Config:
 
-- **Kitty**: terminal colors, typography, and key settings; selected by
-  default for the **Super + E** Yazi workflow. That action follows the
-  configured terminal, including Alacritty, Ghostty, or Witty. See
-  [Terminal](terminal.md).
-- **Alacritty**, **Ghostty**, and **Witty**: optional terminal alternatives
+- **Witty**: default HorneroOS terminal emulator (independent, GPU-accelerated
+  terminal written in V) with a `Hornero Dynamic` theme, `SIGUSR2` live reload,
+  and **Super + E** Yazi workflow support. That action follows the configured
+  terminal, including Kitty, Alacritty, or Ghostty. See [Terminal](terminal.md).
+- **Kitty**, **Alacritty**, and **Ghostty**: optional terminal alternatives
   with native Hornero fallback and theme palette integration. They are not
   installed by Hornero Config. See [Terminal](terminal.md).
 - **Thunar** — file-manager accelerators, bulk rename, and context actions.
@@ -85,7 +85,7 @@ running its provisioning commands.
 
 ## Follow a workflow
 
-- [Terminal](terminal.md): Kitty, Alacritty, Ghostty, Witty, the account
+- [Terminal](terminal.md): Witty, Kitty, Alacritty, Ghostty, the account
   shell, Zsh, and tmux.
 - [Files](files.md) — Thunar, Yazi, previews, archives, and file associations.
 - [Clipboard](clipboard.md) — CopyQ, Wayland clipboard history, and privacy.

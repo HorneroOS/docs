@@ -419,7 +419,7 @@ horneroctl hardware rollcall wifi graphics --json
 `horneroctl apps webapp` y `horneroctl apps tui` gestionan entradas `.desktop`
 XDG propiedad de Hornero (`hornero-webapp-<id>.desktop` y
 `hornero-tui-<id>.desktop`) bajo `$XDG_DATA_HOME/applications` (usando por
-defecto `chromium --app=<url>` para webapps y `kitty` para apps TUI):
+defecto `chromium --app=<url>` para webapps y `witty` para apps TUI):
 
 ```sh
 horneroctl apps webapp list
