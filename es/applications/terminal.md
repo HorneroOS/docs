@@ -61,9 +61,9 @@ configuración para que las apariencias siguientes lo actualicen. Mirá el
 
 ## Kitty
 
-Kitty es un emulador de terminal opcional acelerado por GPU. Hornero Config provee sus
-valores de sistema bajo `/etc/xdg/kitty`; tu configuración de usuario en
-`~/.config/kitty/kitty.conf` puede sobrescribirlos. Los valores por defecto
+Kitty es un emulador de terminal opcional acelerado por GPU. Hornero Config
+provee sus valores de sistema bajo `/etc/xdg/kitty`; tu configuración de usuario
+en `~/.config/kitty/kitty.conf` puede sobrescribirlos. Los valores por defecto
 incluyen la paleta Hornero Signal Night, IBM Plex Mono, espaciado de ventana,
 scrollback y atajos de copiar/pegar:
 
