@@ -4,6 +4,9 @@ HorneroOS changes are reviewed in the repository that owns them. Before
 starting, check open pull requests and issues so that parallel work is not
 duplicated, and read that repository's current contribution instructions.
 
+For a starter task, [choose your first issue](../contributing/first-issue.md)
+by area and run the local checks for that repository.
+
 ## A focused contribution
 
 1. State the user problem and expected behavior.

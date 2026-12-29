@@ -51,6 +51,7 @@ and [configuration](https://github.com/HorneroOS/config) repositories.
 | Understand security, encryption, and trust boundaries | [Security and privacy](security/README.md) |
 | Diagnose graphics or device problems | [Hardware](hardware/README.md) · [Troubleshooting](troubleshooting/README.md) |
 | Understand editions and system boundaries | [Architecture](architecture/README.md) |
+| Pick a starter task | [Choose your first issue](contributing/first-issue.md) |
 | Build, test, or contribute | [Development](development/README.md) |
 | Write a shell extension | [Extensions 2.0 authoring guide](development/extensions.md) |
 | Author Hornero animations, shaders, or companions | [Motion system](development/motion-system.md) · [Motion ADR](architecture/adr-hornero-motion-system.md) |
