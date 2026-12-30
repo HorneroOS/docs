@@ -42,8 +42,10 @@ de preferencias específico del escritorio puede tener precedencia. Mirá
 
 [Witty](https://witty-terminal.github.io/) es la terminal predeterminada de
 HorneroOS: un emulador de terminal independiente acelerado por GPU y escrito en
-V (empaquetado en Arch Linux mediante `witty-bin` `0.0.14` desde
-`witty-terminal/aur-package`, que instala `com.witty_terminal.witty.desktop`).
+V (empaquetado en Arch Linux mediante `witty-bin` `0.0.15` desde
+`witty-terminal/aur-package`, que instala `com.witty_terminal.witty.desktop` y
+la CLI `wittyclient`, con soporte nativo de Wayland mediante
+`sw_wayland_fallback` y X11/OpenGL).
 Hornero Config provee un tema de respaldo `Hornero Dynamic` bajo
 `/usr/share/witty/themes/` y siembra `/etc/skel/.config/witty/config.witty`
 para cuentas recién creadas. Esa configuración selecciona el tema de Hornero y
