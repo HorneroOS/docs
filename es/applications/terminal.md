@@ -42,12 +42,14 @@ de preferencias específico del escritorio puede tener precedencia. Mirá
 
 [Witty](https://witty-terminal.github.io/) es la terminal predeterminada de
 HorneroOS: un emulador de terminal independiente acelerado por GPU y escrito en
-V (empaquetado en Arch Linux mediante `witty-bin` `0.0.9` desde
+V (empaquetado en Arch Linux mediante `witty-bin` `0.0.14` desde
 `witty-terminal/aur-package`, que instala `com.witty_terminal.witty.desktop`).
 Hornero Config provee un tema de respaldo `Hornero Dynamic` bajo
 `/usr/share/witty/themes/` y siembra `/etc/skel/.config/witty/config.witty`
 para cuentas recién creadas. Esa configuración selecciona el tema de Hornero y
-fija 88% de opacidad de fondo. Las cuentas existentes no se sobrescriben con el
+fija `background-opacity = 1.0`, dejando que las reglas del compositor en
+Hyprland y Niri apliquen 0.95 de opacidad activa / 0.85 inactiva sin doble
+atenuación. Las cuentas existentes no se sobrescriben con el
 esqueleto; agregá `theme = Hornero Dynamic` en tu propio
 `~/.config/witty/config.witty` para activarlo.
 
@@ -117,7 +119,9 @@ documenta los imports TOML y el resto de los ajustes.
 Ghostty es otra terminal opcional. Hornero Config provee un tema de respaldo
 `Hornero Dynamic` bajo `/usr/share/ghostty/themes/` y siembra
 `/etc/skel/.config/ghostty/config.ghostty` para cuentas recién creadas. Esa
-configuración selecciona el tema de Hornero y fija 88% de opacidad de fondo.
+configuración selecciona el tema de Hornero y fija `background-opacity = 1.0`,
+dejando que las reglas del compositor en Hyprland y Niri apliquen 0.95 de
+opacidad activa / 0.85 inactiva sin doble atenuación.
 Las cuentas existentes no se sobrescriben con el esqueleto; agregá
 `theme = Hornero Dynamic` en tu propio `~/.config/ghostty/config.ghostty` para
 activarlo.
