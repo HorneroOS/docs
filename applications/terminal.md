@@ -42,11 +42,13 @@ desktop-specific preference file can take precedence. See
 
 [Witty](https://witty-terminal.github.io/) is the default HorneroOS terminal
 emulator: an independent, GPU-accelerated terminal written in V (packaged for
-Arch Linux via `witty-bin` `0.0.9` from `witty-terminal/aur-package`,
+Arch Linux via `witty-bin` `0.0.14` from `witty-terminal/aur-package`,
 installing `com.witty_terminal.witty.desktop`). Hornero Config provides a
 `Hornero Dynamic` fallback theme under `/usr/share/witty/themes/` and seeds
 `/etc/skel/.config/witty/config.witty` for newly created accounts. That config
-selects the Hornero theme and sets 88% background opacity. Existing accounts
+selects the Hornero theme and sets `background-opacity = 1.0`, leaving
+compositor window rules in Hyprland and Niri to apply 0.95 active / 0.85
+inactive opacity without double-attenuation. Existing accounts
 are not overwritten by the skeleton; add `theme = Hornero Dynamic` to your own
 `~/.config/witty/config.witty` to opt in.
 
@@ -113,7 +115,9 @@ and other settings.
 Ghostty is another optional terminal. Hornero Config provides a
 `Hornero Dynamic` fallback theme under `/usr/share/ghostty/themes/` and seeds
 `/etc/skel/.config/ghostty/config.ghostty` for newly created accounts. That
-config selects the Hornero theme and sets 88% background opacity. Existing
+config selects the Hornero theme and sets `background-opacity = 1.0`, leaving
+compositor window rules in Hyprland and Niri to apply 0.95 active / 0.85
+inactive opacity without double-attenuation. Existing
 accounts are not overwritten by the skeleton; add `theme = Hornero Dynamic`
 to your own `~/.config/ghostty/config.ghostty` to opt in.
 

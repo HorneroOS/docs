@@ -69,7 +69,7 @@ yay -S --needed hyprland xdg-desktop-portal-hyprland \
 ```
 
 Install the default HorneroOS terminal, [Witty](https://witty-terminal.github.io/)
-(`witty-bin` `0.0.9` from `witty-terminal/aur-package`), or an optional
+(`witty-bin` `0.0.14` from `witty-terminal/aur-package`), or an optional
 alternative such as `kitty`, `alacritty`, or `ghostty`.
 
 The greeter is optional — install `hornero-greeter` for SDDM or
