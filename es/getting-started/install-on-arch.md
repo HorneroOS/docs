@@ -70,7 +70,7 @@ yay -S --needed hyprland xdg-desktop-portal-hyprland \
 ```
 
 Instalá la terminal predeterminada de HorneroOS,
-[Witty](https://witty-terminal.github.io/) (`witty-bin` `0.0.15` desde
+[Witty](https://witty-terminal.github.io/) (`witty-bin` `0.0.16` desde
 `witty-terminal/aur-package`), o una alternativa opcional como `kitty`,
 `alacritty` o `ghostty`.
 

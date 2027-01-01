@@ -42,9 +42,11 @@ desktop-specific preference file can take precedence. See
 
 [Witty](https://witty-terminal.github.io/) is the default HorneroOS terminal
 emulator: an independent, GPU-accelerated terminal written in V (packaged for
-Arch Linux via `witty-bin` `0.0.15` from `witty-terminal/aur-package`,
+Arch Linux via `witty-bin` `0.0.16` from `witty-terminal/aur-package`,
 installing `com.witty_terminal.witty.desktop` and the `wittyclient` CLI, with
-native Wayland via `sw_wayland_fallback` and X11/OpenGL support). Hornero
+native Wayland protocols, X11/OpenGL support, `window-save-state`,
+`witty +init-config`, `witty +ssh`, BiDi/RTL, Sixel, Quick Terminal, and
+Hints/Vi copy-mode). Hornero
 Config provides a
 `Hornero Dynamic` fallback theme under `/usr/share/witty/themes/` and seeds
 `/etc/skel/.config/witty/config.witty` for newly created accounts. That config
