@@ -3,30 +3,26 @@
 ## Know what is available
 
 HorneroOS is used daily in production across physical workstations and
-validated in KVM. **`v0.3.0`** is the current **package-wave release**
-(delivered via package updates and AUR), while the signed **`v0.2.0`**
-(`x86_64`) release remains the current downloadable installation media until
-the `v0.3.0` VM/ISO build and upload complete, shipping two official signed
-artifacts from [horneroos.com/install](https://www.horneroos.com/install) and
-the [v0.2.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
+validated in KVM. The current signed release is **`v0.3.0`** (`x86_64`), which
+ships two official signed artifacts from
+[horneroos.com/install](https://www.horneroos.com/install) and the
+[v0.3.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.3.0):
 
-- **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
-  UEFI validated on physical hardware & KVM; Legacy BIOS live boot menu
-  validated in KVM):** Installs HorneroOS **Desktop**, **Studio**, or **Gaming**
-  with selectable creative
-  specializations, the 1,107-package `offline-repo`, **Hornero Signal**,
-  **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**, and **Calamares
-  `3.4.3`** (`v0.2.0` branding).
+- **Official Live & Installable ISO (`3.2 GB`, UEFI validated on physical
+  hardware & KVM; Legacy BIOS live boot menu validated in KVM):** Installs
+  HorneroOS **Desktop**, **Studio**, or **Gaming** with selectable creative
+  specializations, **Hornero Signal**, **Hornero Apps**, **Signal Flight
+  Welcome (`v1.6.0`)**, **Chromatic v3**, and **Calamares `3.4.3`**.
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso`
   - SHA-256:
-    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
-- **Official Preinstalled Desktop QCOW2 (`1.88 GiB` / `2.0 GB`):** Clean-room
-  built, scrubbed, and E2E-validated in UEFI KVM for immediate local VM booting.
+    `e080dfbd00b864cfda385cf476e7f58eb3c2aa569e8feff1b39642f30f2c7960`
+- **Official Preinstalled Desktop QCOW2 (`2.0 GB`):** Clean-room built,
+  scrubbed, and E2E-validated in UEFI KVM for immediate local VM booting.
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
+    `4d4341d0a187dd69888bb175f7ef9ff2874f925cd191ee70c1307975b0d553fe`
 - **Signature:** Detached GPG signature (`.sig`), `.sha256`, and
   `.manifest.json` from the HorneroOS releases key
   `FCFBEE43925AB5429362278AE59EAB44AA2498DC`. The public key is
@@ -39,11 +35,11 @@ The public key comes straight from the release tag, no checkout needed:
 ```sh
 key_base="https://raw.githubusercontent.com/HorneroOS/hornero"
 curl -fsSL \
-  "$key_base/v0.2.0/packaging/keys/hornero-release.pub.asc" \
+  "$key_base/v0.3.0/packaging/keys/hornero-release.pub.asc" \
   | gpg --import
-gpg --verify horneroos-2026.11-x86_64.iso.sig \
-  horneroos-2026.11-x86_64.iso
-sha256sum -c horneroos-2026.11-x86_64.iso.sha256
+gpg --verify horneroos-0.3.0-x86_64.iso.sig \
+  horneroos-0.3.0-x86_64.iso
+sha256sum -c horneroos-0.3.0-x86_64.iso.sha256
 ```
 
 ## Requirements and limits
@@ -59,15 +55,15 @@ sha256sum -c horneroos-2026.11-x86_64.iso.sha256
   compositor-specific capability differences). **Server**, **Agents**, and
   **Labwc** remain **Planned** with no bootable images.
 - **Validation scope:** HorneroOS runs daily in production across multiple
-  physical workstations. On `v0.2.0`, **UEFI live boot**, **UEFI unencrypted
-  Calamares install (KVM + physical hardware)**, and the **Legacy BIOS live
-  boot menu (KVM)** are validated (alongside E2E UEFI KVM validation of the
-  preinstalled Desktop QCOW2). **Automated Legacy BIOS Calamares install and
-  LUKS full-disk encryption remain unvalidated/advanced paths**—test in a VM or
-  on a machine you can reinstall first. Specialized per-hardware checks
-  (individual GPU/audio/handheld rigs) are tracked in
-  [Tested and untested](../hardware/tested-and-untested.md); full OS root
-  rollback remains **Planned**
+  physical workstations. On signed releases (`v0.2.0` / `v0.3.0`), **UEFI live
+  boot**, **UEFI unencrypted Calamares install (KVM + physical hardware)**,
+  and the **Legacy BIOS live boot menu (KVM)** are validated (alongside E2E
+  UEFI KVM validation of the preinstalled Desktop QCOW2). **Automated Legacy
+  BIOS Calamares install and LUKS full-disk encryption remain
+  unvalidated/advanced paths**—test in a VM or on a machine you can reinstall
+  first. Specialized per-hardware checks (individual GPU/audio/handheld rigs)
+  are tracked in [Tested and untested](../hardware/tested-and-untested.md);
+  full OS root rollback remains **Planned**
   ([Updates and recovery](../desktop/updates-and-rollback.md)).
 
 Write the ISO to a USB stick with a graphical writer you trust, or with
@@ -75,7 +71,7 @@ Write the ISO to a USB stick with a graphical writer you trust, or with
 to the wrong device destroys its data), then run it with privileges:
 
 ```sh
-sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M \
+sudo dd if=horneroos-0.3.0-x86_64.iso of=/dev/sdX bs=4M \
   status=progress conv=fsync
 ```
 

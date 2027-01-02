@@ -7,16 +7,13 @@ repartitioning your computer. Every path on
 software, never a mocked browser simulation.
 
 > **Honest status today:** HorneroOS is used daily in production across
-> multiple physical workstations and validated in UEFI and Legacy BIOS KVM.
-> **`v0.3.0`** is the current **package-wave release** (delivered via package
-> updates and AUR), while the signed **`v0.2.0`** (`x86_64`) offline-capable
-> ISO and preinstalled Desktop QCOW2 remain the current downloadable
-> installation media until the `v0.3.0` VM/ISO build and upload complete,
-> bundling **Hornero Signal**, **Hornero Apps**, **Signal Flight Welcome
-> (`v1.6.0`)**, **Chromatic v3**, and **Calamares `3.4.3`**. **Desktop**,
-> **Studio**, and **Gaming** are **Supported** editions; **Hyprland** (default)
-> and **Niri** are **Supported** Wayland compositors; **Server**, **Agents**,
-> **Labwc**, and full OS root rollback remain **Planned**. See
+> multiple physical workstations and validated in UEFI and Legacy BIOS KVM. The
+> current signed release is **`v0.3.0`** (`x86_64`), bundling
+> **Hornero Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**,
+> **Chromatic v3**, and **Calamares `3.4.3`**. **Desktop**, **Studio**, and
+> **Gaming** are **Supported** editions; **Hyprland** (default) and **Niri**
+> are **Supported** Wayland compositors; **Server**, **Agents**, **Labwc**,
+> and full OS root rollback remain **Planned**. See
 > [Editions and package composition](../architecture/editions.md) and
 > [Updates and recovery](../desktop/updates-and-rollback.md).
 
@@ -72,26 +69,22 @@ WebRTC Playground session.
 
 Running HorneroOS in a local virtual machine gives you unlimited time, full
 keyboard control, and smooth performance without touching your host system.
-The signed **`v0.2.0`** release remains the current downloadable installation
-media until the `v0.3.0` VM/ISO build and upload complete (with `v0.3.0`
-packages available via package updates and AUR), shipping **both** a clean-room
-preinstalled Desktop QCOW2 image and an offline-capable live & installable ISO:
+For `v0.3.0`, HorneroOS publishes **both** a clean-room preinstalled Desktop
+QCOW2 image and a live & installable ISO:
 
-- **Official Preinstalled Desktop QCOW2 (`1.88 GiB` / `2.0 GB`, E2E-validated
-  in UEFI KVM):**
+- **Official Preinstalled Desktop QCOW2 (`2.0 GB`, E2E-validated in UEFI KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
+    `4d4341d0a187dd69888bb175f7ef9ff2874f925cd191ee70c1307975b0d553fe`
   - Default VM login: user `hornero`, password `hornero` (change it if you keep
     the VM).
-- **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
-  UEFI validated on physical hardware & KVM; Legacy BIOS live boot menu
-  validated in KVM):**
+- **Official Live & Installable ISO (`3.2 GB`, UEFI + Legacy BIOS, validated on
+  physical hardware & KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso`
   - SHA-256:
-    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
+    `e080dfbd00b864cfda385cf476e7f58eb3c2aa569e8feff1b39642f30f2c7960`
 
 Decompress the `.qcow2.zst` image with `unzstd` (or `zstd -d`) before
 attaching it to QEMU/KVM, Quickemu, or `libvirt`.
@@ -118,7 +111,7 @@ accelerates Hyprland, Niri, and Quickshell directly on your host GPU.
 or you can boot directly with OVMF UEFI and VirGL:
 
 ```sh
-./hornero-vm-run.sh --image horneroos-0.2.0-desktop-qemu-x86_64.qcow2
+./hornero-vm-run.sh --image horneroos-0.3.0-desktop-qemu-x86_64.qcow2
 ```
 
 If launching QEMU manually with an ISO or preinstalled QCOW2, enable KVM,
@@ -142,7 +135,7 @@ Or, to boot the preinstalled Desktop QCOW2 image instead, drop a
 ```sh
 cat <<'EOF' > horneroos.conf
 guest_os="linux"
-disk_img="horneroos-0.2.0-desktop-qemu-x86_64.qcow2"
+disk_img="horneroos-0.3.0-desktop-qemu-x86_64.qcow2"
 disk_size="32G"
 ram="4G"
 cpu_cores="4"
@@ -208,13 +201,13 @@ Live USB or a hosted browser Playground session when available.
 Booting the official signed ISO from a USB stick lets you test real Wi-Fi,
 audio, displays, and input devices in memory without modifying your drives:
 
-1. **Download and verify** `horneroos-2026.11-x86_64.iso` (`.sig` + `.sha256`)
+1. **Download and verify** `horneroos-0.3.0-x86_64.iso` (`.sig` + `.sha256`)
    using the commands in [Getting started](README.md).
 2. **Write to USB** with a trusted graphical writer or `dd` after confirming
    your stick's device name with `lsblk`:
 
    ```sh
-   sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M \
+   sudo dd if=horneroos-0.3.0-x86_64.iso of=/dev/sdX bs=4M \
      status=progress conv=fsync
    ```
 
