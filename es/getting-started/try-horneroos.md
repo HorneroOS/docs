@@ -8,12 +8,16 @@ HorneroOS, nunca una simulación armada en el navegador.
 
 > **Estado honesto hoy:** HorneroOS se usa a diario en producción en múltiples
 > estaciones de trabajo físicas y está validado en KVM con UEFI y Legacy BIOS.
-> La release firmada actual es **`v0.3.0`** (`x86_64`), que incluye
-> **Hornero Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**,
-> **Chromatic v3** y **Calamares `3.4.3`**. **Desktop**, **Studio** y
-> **Gaming** son ediciones **Soportadas**; **Hyprland** (por defecto) y
-> **Niri** son compositores Wayland **Soportados**; **Server**, **Agents**,
-> **Labwc** y el rollback completo de raíz del SO siguen **Planificados**. Ver
+> **`v0.3.0`** es la **ola de paquetes** vigente (entregada vía
+> actualizaciones de paquetes y AUR), mientras que la ISO con soporte offline y
+> la QCOW2 preinstalada de Desktop firmadas de **`v0.2.0`** (`x86_64`) siguen
+> siendo los medios de instalación descargables vigentes hasta que se complete
+> la compilación y publicación de VM/ISO de `v0.3.0`, incluyendo **Hornero
+> Signal**, **Hornero Apps**, **Signal Flight Welcome (`v1.6.0`)**, **Chromatic
+> v3** y **Calamares `3.4.3`**. **Desktop**, **Studio** y **Gaming** son
+> ediciones **Soportadas**; **Hyprland** (por defecto) y **Niri** son
+> compositores Wayland **Soportados**; **Server**, **Agents**, **Labwc** y el
+> rollback completo de raíz del SO siguen **Planificados**. Ver
 > [Ediciones y composición de paquetes](../architecture/editions.md) y
 > [Actualizaciones y recuperación](../desktop/updates-and-rollback.md).
 
@@ -70,24 +74,28 @@ VM local o el Playground por WebRTC.
 ## 2. Descargar una máquina virtual preinstalada
 
 Correr HorneroOS en una máquina virtual local te da tiempo ilimitado, control
-total del teclado y fluidez real sin tocar tu sistema anfitrión. Para
-`v0.3.0`, HorneroOS publica **ambos** artefactos firmados: una imagen QCOW2
-preinstalada de Desktop lista para VM y la ISO live e instalable oficial:
+total del teclado y fluidez real sin tocar tu sistema anfitrión. La release
+firmada **`v0.2.0`** sigue siendo el medio de instalación descargable vigente
+hasta que se complete la compilación y subida de VM/ISO de `v0.3.0` (con los
+paquetes de `v0.3.0` disponibles mediante actualizaciones y AUR), publicando
+**ambos** artefactos firmados: una imagen QCOW2 preinstalada de Desktop lista
+para VM y la ISO live e instalable con soporte offline:
 
-- **QCOW2 oficial preinstalada de Desktop (`2.0 GB`, validada punta a punta en
-  KVM UEFI):**
+- **QCOW2 oficial preinstalada de Desktop (`1.88 GiB` / `2.0 GB`, validada
+  punta a punta en KVM UEFI):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`
   - SHA-256:
-    `4d4341d0a187dd69888bb175f7ef9ff2874f925cd191ee70c1307975b0d553fe`
+    `3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc`
   - Credenciales iniciales de la VM: usuario `hornero`, contraseña `hornero`
     (cambiala si conservás la VM).
-- **ISO oficial Live e instalable (`3.2 GB`, UEFI + Legacy BIOS, validada en
-  hardware físico y KVM):**
+- **ISO oficial Live e instalable con soporte offline (`6.55 GiB` / `7.0 GB`,
+  UEFI validado en hardware físico y KVM; menú live Legacy BIOS validado en
+  KVM):**
   - URL:
-    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso`
+    `https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso`
   - SHA-256:
-    `e080dfbd00b864cfda385cf476e7f58eb3c2aa569e8feff1b39642f30f2c7960`
+    `f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17`
 
 Descomprimí la imagen `.qcow2.zst` con `unzstd` (o `zstd -d`) antes de
 conectarla a QEMU/KVM, Quickemu o `libvirt`.
@@ -115,7 +123,7 @@ Hyprland, Niri y Quickshell directo sobre la GPU de tu host.
 arrancar a mano con UEFI OVMF y VirGL:
 
 ```sh
-./hornero-vm-run.sh --image horneroos-0.3.0-desktop-qemu-x86_64.qcow2
+./hornero-vm-run.sh --image horneroos-0.2.0-desktop-qemu-x86_64.qcow2
 ```
 
 Si lanzás QEMU manualmente con una ISO o QCOW2, activá KVM, máquina `q35`,
@@ -139,7 +147,7 @@ O, si preferís arrancar la imagen Desktop QCOW2 preinstalada, creá un archivo
 ```sh
 cat <<'EOF' > horneroos.conf
 guest_os="linux"
-disk_img="horneroos-0.3.0-desktop-qemu-x86_64.qcow2"
+disk_img="horneroos-0.2.0-desktop-qemu-x86_64.qcow2"
 disk_size="32G"
 ram="4G"
 cpu_cores="4"

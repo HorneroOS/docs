@@ -12,9 +12,9 @@ sin asumir conocimientos previos de Arch Linux ni Hyprland.
 > artefactos firmados: una ISO live e instalable con soporte offline de
 > `6.55 GiB` (`7.0 GB`) y una QCOW2 preinstalada de Desktop de `1.88 GiB`
 > (`2.0 GB`). **Desktop**, **Studio** y **Gaming** son ediciones **Soportadas**;
-> son ediciones **Soportadas**; **Hyprland** (por defecto) y **Niri** son
-> compositores **Soportados**; **Server**, **Agents**, **Labwc** y el rollback
-> completo de raíz del SO siguen **Planificados**.
+> **Hyprland** (por defecto) y **Niri** son compositores **Soportados**;
+> **Server**, **Agents**, **Labwc** y el rollback completo de raíz del SO siguen
+> **Planificados**.
 
 ## 1. Elegí tu punto de partida
 

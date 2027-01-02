@@ -3,10 +3,12 @@
 ## Know what is available
 
 HorneroOS is used daily in production across physical workstations and
-validated in KVM. The current signed release is **`v0.2.0`** (`x86_64`), which
-ships two official signed artifacts from
-[horneroos.com/install](https://www.horneroos.com/install) and the
-[v0.2.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
+validated in KVM. **`v0.3.0`** is the current **package-wave release**
+(delivered via package updates and AUR), while the signed **`v0.2.0`**
+(`x86_64`) release remains the current downloadable installation media until
+the `v0.3.0` VM/ISO build and upload complete, shipping two official signed
+artifacts from [horneroos.com/install](https://www.horneroos.com/install) and
+the [v0.2.0 release](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 
 - **Official Offline-Capable Live & Installable ISO (`6.55 GiB` / `7.0 GB`,
   UEFI validated on physical hardware & KVM; Legacy BIOS live boot menu

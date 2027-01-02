@@ -4,6 +4,14 @@
 - **Date:** 2026-11-28
 - **Tracking:** `HorneroOS/playground#1`, `HorneroOS/docs`
 
+> **Post-acceptance update (`v0.2.0` / `v0.3.0`):** When this ADR was accepted
+> on 2026-11-28, `v0.2.0-preview32` was the latest ISO and `Desktop`, `Studio`,
+> `Gaming` were `preview` while `Niri` was `experimental`. Since the signed
+> `v0.2.0` release (and the `v0.3.0` package wave), **Desktop**, **Studio**,
+> **Gaming**, **Hyprland**, and **Niri** are **Supported** (with signed
+> `v0.2.0` ISO and preinstalled Desktop QCOW2 published); **Server**,
+> **Agents**, **Labwc**, and full OS root rollback remain **Planned**.
+
 ## Context
 
 Prospective users, contributors, and reviewers need a zero-friction way to try
@@ -259,13 +267,15 @@ flowchart LR
 - Adds a dedicated repository (`HorneroOS/playground`) and external object
   storage pipeline for >2 GB VM artifacts, mirroring the existing Vercel Blob
   handling used by `v0.2.0-preview32` (2.7 GB ISO).
-- **Shipped truth boundaries remain enforced:** Current released ISOs up to
-  `v0.2.0-preview32` have VM validation only (no physical-hardware
-  certification); `Desktop`, `Studio`, and `Gaming` are `preview` editions;
-  `Niri` is `experimental`; `Server` and `Agents` are `planned`; full OS root
-  rollback is not yet shipped (`snapshot_backend_name` is `none`); and
-  `Hornero Apps` / 3-mode `Hornero Welcome` changes on `main` only reach ISO/VM
-  users when new locked artifacts are built.
+- **Shipped truth boundaries remain enforced:** At ADR acceptance, released
+  ISOs up to `v0.2.0-preview32` had VM validation only (`Desktop`, `Studio`,
+  and `Gaming` were `preview` and `Niri` was `experimental`). Since the signed
+  `v0.2.0` release and `v0.3.0` package wave, **Desktop**, **Studio**,
+  **Gaming**, **Hyprland**, and **Niri** are **Supported** (while **Server**,
+  **Agents**, and **Labwc** remain **Planned**); full OS root rollback is not
+  yet shipped (`snapshot_backend_name` is `none`); and `v0.3.0` / `main`
+  package updates only reach fresh ISO/VM downloads when new locked artifacts
+  are built and uploaded.
 - VirtualBox (`VMSVGA` without 3D) and macOS Apple Silicon UTM (`x86_64` TCG)
   remain degraded software/emulated paths with documented caveats rather than
   native-speed experiences.

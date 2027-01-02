@@ -3,13 +3,22 @@
 > Traducción al español rioplatense de la
 > [versión en inglés](../../development/release-readiness.md), que es la
 > canónica.
+>
+> **Instantánea histórica de preview30 (2026-11-03) — superada en parte:**
+> Desde esta revisión, **Desktop**, **Studio**, **Gaming**, **Hyprland** y
+> **Niri** pasaron a estado **Soportado** en la release firmada `v0.2.0` (ISO y
+> QCOW2 preinstalada de Desktop) y la ola de paquetes `v0.3.0`; mirá
+> [Ediciones y composición de paquetes](../architecture/editions.md).
+> **Server**, **Agents**, **Labwc** y el rollback completo de raíz del SO
+> siguen **Planificados**.
 
-**Estado: Preview publicada; NO LISTA para un lanzamiento estable.**
-`v0.2.0-preview30` está publicada como ISO Preview firmada (Desktop, Studio y
-Gaming Preview). Los gates para lanzamiento estable de abajo siguen abiertos. Un
-gate es PASS únicamente cuando la evidencia siguiente existe para la composición
-candidata exacta; las pruebas sobre código fuente y los chequeos en el host de
-mantenimiento no prueban aceptación de un sistema instalado.
+**Estado (en la instantánea del 2026-11-03): Preview publicada; NO LISTA para
+un lanzamiento estable.** `v0.2.0-preview30` se publicó como ISO Preview
+firmada (Desktop, Studio y Gaming en Preview en esa fecha). Los gates de abajo
+registran el estado de la revisión del 2026-11-03 salvo donde se aclare en
+línea. Un gate es PASS únicamente cuando la evidencia siguiente existe para la
+composición candidata exacta; las pruebas sobre código fuente y los chequeos en
+el host de mantenimiento no prueban aceptación de un sistema instalado.
 
 Última revisión: 2026-11-03.
 
@@ -44,9 +53,12 @@ el escenario de cancelación-limpieza re-probado de punta a punta; mirá el
   instalación a primer arranque contra el candidato exacto preview20. El
   escenario existente `smoke/desktop-ready` verifica una imagen QA preparada;
   no prueba una instalación completada.
-- **Matriz de soporte de compositores — FAIL.** Hyprland es el valor por
-  defecto validado. Niri sigue siendo experimental y no tiene aceptación de
-  paridad en release candidata.
+- **Matriz de soporte de compositores — ACTUALIZADO (Soportado desde
+  `v0.2.0`).** Hyprland es el valor por defecto validado, y **Niri** ahora está
+  **Soportado** como opción de compositor Wayland con columnas desplazables y
+  límites explícitos de capacidades (mirá
+  [Compositores Wayland](../desktop/compositors.md); registrado como
+  experimental en la revisión de `preview30` del 2026-11-03).
 - **Integridad de paquetes — FAIL.** [hornero#180][h-180] sigue abierto. La
   ingeniería del flujo de firma aterrizó en [hornero#275][h-275], y su smoke en
   CI usa una clave efímera. Eso no prueba que un activo publicado haya sido
@@ -286,7 +298,10 @@ uv run hornero-qa run smoke/desktop-ready
 uv run hornero-qa run compositors/niri-desktop-baseline
 ```
 
-Niri sigue siendo experimental hasta que su escenario pase en el candidato.
+**Niri** está **Soportado** junto con Hyprland (mirá
+[Compositores Wayland](../desktop/compositors.md) para las diferencias de
+capacidades); seguí corriendo `compositors/niri-desktop-baseline` sobre
+candidatos de release para prevenir regresiones.
 
 ### Integridad de paquetes
 
