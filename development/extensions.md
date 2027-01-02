@@ -1,5 +1,11 @@
 # Extensions: PluginKit 3 authoring guide
 
+> **Version note (`v0.3.0`):** This guide documents the PluginKit 3 baseline
+> (which introduced the Signal extension contract). The shipped extension
+> platform has since advanced to **PluginKit 8**; consult
+> [`HorneroOS/shell` `docs/PLUGINS.md`][shell-plugins] for the current
+> normative contract.
+
 **Development.** Hornero Shell extensions are QML packages the shell
 discovers, loads in their own `Loader`, and renders on the bar, the
 dashboard, the launcher, the desktop or in Settings. Since November 2026 on

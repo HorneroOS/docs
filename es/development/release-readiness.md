@@ -53,12 +53,14 @@ el escenario de cancelación-limpieza re-probado de punta a punta; mirá el
   instalación a primer arranque contra el candidato exacto preview20. El
   escenario existente `smoke/desktop-ready` verifica una imagen QA preparada;
   no prueba una instalación completada.
-- **Matriz de soporte de compositores — ACTUALIZADO (Soportado desde
-  `v0.2.0`).** Hyprland es el valor por defecto validado, y **Niri** ahora está
-  **Soportado** como opción de compositor Wayland con columnas desplazables y
-  límites explícitos de capacidades (mirá
-  [Compositores Wayland](../desktop/compositors.md); registrado como
-  experimental en la revisión de `preview30` del 2026-11-03).
+- **Matriz de soporte de compositores — FAIL (en la instantánea de `preview30`
+  del 2026-11-03; Niri pasó a Soportado desde `v0.2.0`).** Hyprland es el valor
+  por defecto validado. En la revisión del 2026-11-03, Niri era experimental y
+  no tenía aceptación de paridad en release candidata; desde entonces **Niri**
+  pasó a **Soportado** como opción de compositor Wayland con columnas
+  desplazables y límites explícitos de capacidades (mirá
+  [Compositores Wayland](../desktop/compositors.md)), mientras la evidencia de
+  paridad por candidato sigue trazándose en cada release.
 - **Integridad de paquetes — FAIL.** [hornero#180][h-180] sigue abierto. La
   ingeniería del flujo de firma aterrizó en [hornero#275][h-275], y su smoke en
   CI usa una clave efímera. Eso no prueba que un activo publicado haya sido

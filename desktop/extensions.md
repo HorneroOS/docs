@@ -7,9 +7,9 @@ do not need a terminal.
 
 > **Release status.** Control Center **Extensions** and the **PluginKit 8**
 > extension platform (38 official plugins in `HorneroOS/plugins`) ship across
-> current HorneroOS releases (`v0.3.0` package wave and `main`/AUR) and are
-> used daily on physical workstations alongside automated CI and offscreen
-> checks.
+> current HorneroOS releases (`v0.3.0` package wave and `main`/AUR), covered
+> by automated CI/offscreen checks and live maintainer-workstation captures
+> (individual plugin QA matrix coverage is tracked in `HorneroOS/plugins`).
 
 ## What an extension can do
 

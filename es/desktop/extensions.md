@@ -8,8 +8,9 @@ desactivás. No hace falta una terminal.
 > **Estado de release.** **Extensions** en el Centro de control y la plataforma
 > de extensiones **PluginKit 8** (38 plugins oficiales en `HorneroOS/plugins`)
 > vienen incluidos en las releases vigentes de HorneroOS (ola de paquetes
-> `v0.3.0` y `main`/AUR) y se usan a diario en estaciones físicas junto con
-> chequeos automatizados en CI y offscreen.
+> `v0.3.0` y `main`/AUR), con cobertura de pruebas automatizadas en CI/offscreen
+> y capturas en vivo en la estación del mantenedor (la matriz de QA por plugin
+> individual se sigue en `HorneroOS/plugins`).
 
 ## Qué puede hacer una extensión
 

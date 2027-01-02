@@ -50,11 +50,13 @@ see the [preview30 checklist](https://github.com/HorneroOS/hornero/blob/main/rel
   run against the exact preview20 candidate. The existing
   `smoke/desktop-ready` scenario checks a prepared QA image; it does not prove
   a completed installation.
-- **Compositor support matrix — UPDATED (Supported since `v0.2.0`).** Hyprland
-  is the validated default, and **Niri** is now **Supported** as a scrolling
-  Wayland compositor option with explicit capability boundaries (see
-  [Wayland compositors](../desktop/compositors.md); recorded as experimental in
-  the 2026-11-03 `preview30` review).
+- **Compositor support matrix — FAIL (at 2026-11-03 `preview30` snapshot;
+  Niri promoted to Supported since `v0.2.0`).** Hyprland is the validated
+  default. At the 2026-11-03 review, Niri was experimental with no
+  candidate-release parity acceptance; **Niri** has since been promoted to
+  **Supported** as a scrolling Wayland compositor option with explicit
+  capability boundaries (see [Wayland compositors](../desktop/compositors.md)),
+  while candidate-level parity evidence remains tracked per release.
 - **Package integrity — FAIL.**
   [hornero#180](https://github.com/HorneroOS/hornero/issues/180) remains open.
   Signing workflow engineering landed in
