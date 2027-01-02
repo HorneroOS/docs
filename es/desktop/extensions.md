@@ -5,12 +5,12 @@ paneles al escritorio. En **Centro de control > Extensions** explorás el
 catálogo oficial y las instalás, actualizás, revertís, quitás, activás y
 desactivás. No hace falta una terminal.
 
-> **Development.** Esta página describe la tienda de Extensions en la rama
-> `main` de Shell junto con los cambios de horneroctl y del catálogo que la
-> acompañan (noviembre de 2026). El recorrido completo se probó con una
-> extensión de prueba en una ejecución offscreen de la página real; todavía no
-> se revisó en un escritorio físico, y los textos y la disposición pueden
-> cambiar.
+> **Estado de release.** **Extensions** en el Centro de control y la plataforma
+> de extensiones **PluginKit 8** (38 plugins oficiales en `HorneroOS/plugins`)
+> vienen incluidos en las releases vigentes de HorneroOS (ola de paquetes
+> `v0.3.0` y `main`/AUR), con cobertura de pruebas automatizadas en CI/offscreen
+> y capturas en vivo en la estación del mantenedor (la matriz de QA por plugin
+> individual se sigue en `HorneroOS/plugins`).
 
 ## Qué puede hacer una extensión
 

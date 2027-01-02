@@ -1,5 +1,10 @@
 # PluginKit 4: the extension platform
 
+> **Version note (`v0.3.0`):** This page documents the PluginKit 4 milestone
+> (typed contribution surfaces and settings schema v2), which has since shipped
+> and evolved through **PluginKit 8** in the `v0.3.0` package wave. See
+> `docs/PLUGINS.md` in `HorneroOS/shell` for the current normative contract.
+
 **Development.** PluginKit 4 turns Hornero Shell extensions from "a widget in
 a few places" into a platform: an extension contributes to named surfaces
 through typed contracts, with settings the Control Center renders for it. The

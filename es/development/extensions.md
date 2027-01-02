@@ -2,6 +2,12 @@
 
 > Traducción al español rioplatense de la
 > [versión en inglés](../../development/extensions.md), que es la canónica.
+>
+> **Nota de versión (`v0.3.0`):** Esta guía documenta la línea base de
+> PluginKit 3 (que introdujo el contrato de extensiones de Signal). La
+> plataforma publicada ya avanzó a **PluginKit 8**; consultá
+> [`HorneroOS/shell` `docs/PLUGINS.md`][shell-plugins] para el contrato
+> normativo actual.
 
 **Desarrollo.** Las extensiones de Hornero Shell son paquetes QML que la shell
 descubre, carga en su propio `Loader` y renderiza en la barra, el dashboard,

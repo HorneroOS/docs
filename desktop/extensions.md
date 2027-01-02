@@ -5,11 +5,11 @@ desktop. **Control Center > Extensions** is where you browse the official
 catalogue and install, update, roll back, remove, enable and disable them. You
 do not need a terminal.
 
-> **Development.** This page describes the Extensions store on Shell `main`
-> together with the companion horneroctl and catalogue changes (November
-> 2026). The full flow was exercised with a test extension in an offscreen
-> run of the real page; it has not been checked on a physical desktop yet,
-> and the wording and layout can still change.
+> **Release status.** Control Center **Extensions** and the **PluginKit 8**
+> extension platform (38 official plugins in `HorneroOS/plugins`) ship across
+> current HorneroOS releases (`v0.3.0` package wave and `main`/AUR), covered
+> by automated CI/offscreen checks and live maintainer-workstation captures
+> (individual plugin QA matrix coverage is tracked in `HorneroOS/plugins`).
 
 ## What an extension can do
 

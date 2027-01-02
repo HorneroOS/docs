@@ -7,8 +7,11 @@ Guía de instalación en orden:
 ## Sabé qué hay disponible
 
 HorneroOS se usa a diario en producción en múltiples estaciones de trabajo
-físicas y está validado en KVM. La release firmada actual es **`v0.2.0`**
-(`x86_64`), que publica dos artefactos oficiales firmados en
+físicas y está validado en KVM. **`v0.3.0`** es la **ola de paquetes** vigente
+(entregada vía actualizaciones de paquetes y AUR), mientras que la release
+firmada **`v0.2.0`** (`x86_64`) sigue siendo el medio de instalación
+descargable vigente hasta que se complete la compilación y publicación de
+VM/ISO de `v0.3.0`, con dos artefactos oficiales firmados en
 [horneroos.com/install](https://www.horneroos.com/install) y en la
 [release v0.2.0](https://github.com/HorneroOS/hornero/releases/tag/v0.2.0):
 

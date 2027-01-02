@@ -279,19 +279,26 @@ compatibility and enforce three startup invariants:
 
 ### 6. Honest feature availability classification
 
+> **Post-acceptance update (`v0.3.0`):** Since this ADR was accepted on
+> 2026-11-28, the extension platform has moved from PluginKit v3 to
+> **PluginKit 8** (38 official plugins), and **Niri** is now **Supported**
+> alongside Hyprland (retaining `Compositor.supports(...)` capability gating
+> for Hyprland-only features).
+
 Welcome surfaces only verified capabilities and adapts to the active host:
 
 - **Supported:** Lifecycle & state, Signal Day/Night/Contrast & Originals,
   Chromatic Engine v3, 16 shell layouts, 2 MIT + 3 CC BY 2.0 licensed
   wallpapers, Experience Modes, Hyprland integration, live Keybinds, visual
-  Javi Companion, PluginKit v3 extensions (with privilege notice), Agent
-  Center UI + CLI, and Hornero Config Snapshots.
-- **Experimental / Preview / Edition-dependent:** Niri compositor
-  (`Compositor.supports(...)` hides Hyprland-only features), Studio Audio &
-  routing (`Experience.studioAudioAvailable`), Gaming (`auto.fullscreenGaming`),
-  and OS Btrfs recovery (`hornero_core/os_snapshots.v` read-only probe,
-  marked `Ready (Opt-in)` or `Not configured`, never claiming unproven
-  restore).
+  Javi Companion, PluginKit 8 extensions (originally PluginKit v3 at ADR
+  acceptance; with privilege notice), Agent Center UI + CLI, and Hornero
+  Config Snapshots.
+- **Edition-dependent / Experimental extras:** Niri compositor (now
+  **Supported**; `Compositor.supports(...)` hides Hyprland-only features),
+  Studio Audio & routing (`Experience.studioAudioAvailable`), Gaming
+  (`auto.fullscreenGaming`), and OS Btrfs recovery (`hornero_core/os_snapshots.v`
+  read-only probe, marked `Ready (Opt-in)` or `Not configured`, never claiming
+  unproven restore).
 - **Optional / Local-only:** Javi AI / Hermes Assistant (`AssistantRun.gateway`
   is off by default and never auto-started by Welcome).
 - **Planned / Excluded:** `Labwc` compositor backend, `Server` edition, and

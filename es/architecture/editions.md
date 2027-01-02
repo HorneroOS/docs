@@ -16,14 +16,18 @@ paquetes Arch. No construye una imagen ni certifica el sistema resultante.
 ```text
 Base + desktop + compositor:hyprland  → Desktop / Hyprland
 Base + desktop + compositor:niri      → Desktop / Niri
-Base + server                          → Server
-Base + server + agent-host             → Agents
-Base + desktop + studio                → Studio
+Base + server                         → Server
+Base + server + agent-host            → Agents
+Base + desktop + studio               → Studio
+Base + desktop + gaming               → Gaming
 ```
 
 El mismo modelo alimenta al instalador gráfico. El instalador Calamares
 (`3.4.3`) en `HorneroOS/installer` lo consume para construir la ISO
-publicada y firmada `v0.2.0` y la QCOW2 preinstalada de Desktop.
+publicada y firmada `v0.2.0` y la QCOW2 preinstalada de Desktop, que siguen
+siendo los medios de instalación descargables vigentes junto con la ola de
+paquetes `v0.3.0` hasta que se complete la compilación y publicación de VM/ISO
+de `v0.3.0`.
 
 ## Madurez actual
 
@@ -49,6 +53,16 @@ publicada y firmada `v0.2.0` y la QCOW2 preinstalada de Desktop.
 - **Labwc — Planificado.** No se ofrece backend ni conjunto de paquetes de
   Hornero.
 
+> **Edición Agents vs stack de IA y Agentes ya publicado en Desktop:** No
+> confundas la edición **HorneroOS Agents** (una edición headless **Planificada**
+> que extiende **Server** con Podman rootless y Quadlets de usuario de systemd,
+> todavía sin imagen booteable) con el **stack de IA y Agentes ya publicado en
+> Desktop** disponible hoy en Desktop, Studio y Gaming: `AgentCenterPane` en el
+> Centro de control, la categoría **AI & Agents** en
+> [Hornero Apps](../desktop/hornero-apps.md), la extensión **Hornero AI Usage**
+> (`hornero-ai-usage` / Agent Deck) y el slice de systemd `app-agents.slice`
+> para cargas de agentes de código.
+
 Estas etiquetas describen evidencia de producto, no si existe un paquete
 upstream ni si un componente individual anda por separado.
 
@@ -67,6 +81,8 @@ upstream ni si un componente individual anda por separado.
   REAPER y las integraciones de VST de Windows siguen siendo opcionales, con
   licencia propia y provistas por el usuario; ninguna licencia personal ni
   plugin forma parte de HorneroOS.
+- **Gaming** extiende Desktop con herramientas de gaming, diagnósticos y un
+  modo de experiencia Gaming (mirá [Gaming](../editions/gaming.md)).
 
 ## Revisar la composición de paquetes
 

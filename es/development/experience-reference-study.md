@@ -18,6 +18,13 @@ la canónica.*
 > derivada del fondo de pantalla. Los temas ahora son paletas Signal completas
 > de autor y los fondos nunca recolorean el escritorio; las referencias de abajo
 > a un esquema derivado del fondo describen el estado del 2026-10-14.
+>
+> **Superado en parte (`v0.2.0` / `v0.3.0`):** **Desktop**, **Studio**,
+> **Gaming**, **Hyprland** y **Niri** ahora están **Soportados** (con los
+> medios firmados `v0.2.0` de ISO y QCOW2 y la ola de paquetes `v0.3.0`).
+> **Server**, **Agents**, **Labwc** y el rollback completo de raíz del SO
+> siguen **Planificados**. Mirá
+> [Ediciones y composición de paquetes](../architecture/editions.md).
 
 HorneroOS tiene su propia historia de producto, lenguaje de diseño y límites de
 sistema operativo. Este estudio registra patrones útiles de Caelestia, Ryoku y
@@ -27,14 +34,14 @@ proyecto.
 
 ## Posición actual de HorneroOS
 
-HorneroOS es una familia de sistemas operativos basada en Arch en desarrollo.
-Desktop es Wayland-first; Hyprland es su compositor validado por defecto,
-mientras que Niri sigue siendo experimental hasta que pase su matriz de sesión
-más amplia. En ese momento, el sitio web del producto decía que no había ISO
-instalable publicada y que Server, Agents y Studio eran ediciones planificadas
-(Studio ahora es Preview; la ISO preview22 está publicada). Estos límites de
-madurez forman parte de la calidad del producto y deben mantenerse visibles en
-los docs y la comunicación.
+HorneroOS es una familia de sistemas operativos basada en Arch. Desktop es
+Wayland-first; Hyprland es su compositor validado por defecto, y **Niri** ahora
+está **Soportado** (en la línea base del 2026-10-14 de este estudio, Niri era
+experimental, no había ISO instalable publicada y Server, Agents y Studio eran
+ediciones planificadas; hoy **Desktop**, **Studio** y **Gaming** están
+**Soportadas** con medios firmados `v0.2.0` y la ola de paquetes `v0.3.0`).
+Estos límites de madurez forman parte de la calidad del producto y deben
+mantenerse visibles en los docs y la comunicación.
 
 El escritorio ya tiene una identidad compuesta: una UI basada en Quickshell,
 una interfaz de sistema `horneroctl`, datos compartidos de temas y fondos de
@@ -147,13 +154,15 @@ y mantenimiento propio de HorneroOS antes de adoptarse.
 
 ### Soportar compositores por evidencia
 
-Hyprland sigue siendo el valor por defecto validado. Niri es experimental hasta
-que los gráficos, el estado de espacios de trabajo y ventanas, los portales, el
-comportamiento de bloqueo, los múltiples monitores y los flujos ligados a
-captura pasen la matriz de QA. No describas una abstracción genérica de
-Wayland como completa mientras acciones esenciales todavía dependan de un solo
-compositor. Labwc sigue siendo un backend futuro hasta tener un adaptador real
-y cobertura de aceptación.
+Hyprland sigue siendo el valor por defecto validado, y **Niri** está
+**Soportado** como opción de compositor Wayland con columnas desplazables y
+límites explícitos de capacidades (mirá
+[Compositores Wayland](../desktop/compositors.md); en la línea base del
+2026-10-14 de este estudio era experimental a la espera de aceptación de
+sesión). No describas una abstracción genérica de Wayland como completa
+mientras acciones esenciales todavía dependan de un solo compositor. Labwc
+sigue siendo un backend planificado hasta tener un adaptador real y cobertura
+de aceptación.
 
 ### Mantener el sitio web atado al producto en ejecución
 

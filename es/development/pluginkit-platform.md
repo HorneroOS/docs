@@ -1,5 +1,10 @@
 # PluginKit 4: la plataforma de extensiones
 
+> **Nota de versión (`v0.3.0`):** Esta página documenta el hito de PluginKit 4
+> (superficies de contribución tipadas y esquema de ajustes v2), que ya se
+> publicó y evolucionó hasta **PluginKit 8** en la ola de paquetes `v0.3.0`.
+> Mirá `docs/PLUGINS.md` en `HorneroOS/shell` para el contrato normativo actual.
+
 **Desarrollo.** PluginKit 4 convierte las extensiones de Hornero Shell de "un
 widget en unos pocos lugares" en una plataforma: una extensión contribuye a
 superficies con nombre mediante contratos tipados, con ajustes que el Centro de

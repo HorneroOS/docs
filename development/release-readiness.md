@@ -1,11 +1,18 @@
 # Release readiness checklist
 
-**Status: Preview published; NOT READY for a stable launch.**
-`v0.2.0-preview30` is published as a signed Preview ISO (Desktop,
-Studio and Gaming Preview). The stable-launch gates below remain open. A gate is
-PASS only when the evidence below exists for the exact candidate
-composition; source tests and maintainer-host checks do not prove
-installed-system acceptance.
+> **Historical preview30 snapshot (2026-11-03) — superseded in part:** Since
+> this review, **Desktop**, **Studio**, **Gaming**, **Hyprland**, and **Niri**
+> have been promoted to **Supported** in the signed `v0.2.0` release (ISO and
+> preinstalled Desktop QCOW2) and the `v0.3.0` package wave; see
+> [Editions and package composition](../architecture/editions.md). **Server**,
+> **Agents**, **Labwc**, and full OS root rollback remain **Planned**.
+
+**Status (at 2026-11-03 snapshot): Preview published; NOT READY for a stable
+launch.** `v0.2.0-preview30` was published as a signed Preview ISO (Desktop,
+Studio and Gaming Preview at that date). The gates below record the 2026-11-03
+review state unless updated inline. A gate is PASS only when the evidence below
+exists for the exact candidate composition; source tests and maintainer-host
+checks do not prove installed-system acceptance.
 
 Last reviewed: 2026-11-03.
 
@@ -43,8 +50,13 @@ see the [preview30 checklist](https://github.com/HorneroOS/hornero/blob/main/rel
   run against the exact preview20 candidate. The existing
   `smoke/desktop-ready` scenario checks a prepared QA image; it does not prove
   a completed installation.
-- **Compositor support matrix — FAIL.** Hyprland is the validated default.
-  Niri remains experimental and has no candidate-release parity acceptance.
+- **Compositor support matrix — FAIL (at 2026-11-03 `preview30` snapshot;
+  Niri promoted to Supported since `v0.2.0`).** Hyprland is the validated
+  default. At the 2026-11-03 review, Niri was experimental with no
+  candidate-release parity acceptance; **Niri** has since been promoted to
+  **Supported** as a scrolling Wayland compositor option with explicit
+  capability boundaries (see [Wayland compositors](../desktop/compositors.md)),
+  while candidate-level parity evidence remains tracked per release.
 - **Package integrity — FAIL.**
   [hornero#180](https://github.com/HorneroOS/hornero/issues/180) remains open.
   Signing workflow engineering landed in
@@ -302,7 +314,10 @@ uv run hornero-qa run smoke/desktop-ready
 uv run hornero-qa run compositors/niri-desktop-baseline
 ```
 
-Niri remains experimental until its scenario passes on the candidate.
+**Niri** is **Supported** alongside Hyprland (see
+[Wayland compositors](../desktop/compositors.md) for capability differences);
+keep running `compositors/niri-desktop-baseline` on release candidates to guard
+against regressions.
 
 ### Package integrity
 

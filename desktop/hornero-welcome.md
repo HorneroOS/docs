@@ -47,7 +47,7 @@ step through nine focused scenes:
    optional local AI assistant stays off until you enable it.
 5. **Move & Fly:** Practice four real desktop actions using your actual live
    keybindings.
-6. **Extensions & Ecosystem:** Browse curated PluginKit v3 extensions and
+6. **Extensions & Ecosystem:** Browse curated PluginKit 8 extensions and
    review their privilege and Safe Mode boundaries.
 7. **Create · Build · Play:** Inspect real readiness for Studio Audio,
    Developer/Agent tools, and Gaming.

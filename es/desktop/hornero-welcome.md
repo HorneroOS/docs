@@ -49,7 +49,7 @@ quieras o avanzar paso a paso por nueve escenas con composiciones propias:
    asistente de IA local permanece apagado hasta que vos lo habilites.
 5. **Move & Fly:** Practicá cuatro acciones reales del escritorio usando tus
    atajos de teclado activos.
-6. **Extensions & Ecosystem:** Explorá extensiones curadas de PluginKit v3 con
+6. **Extensions & Ecosystem:** Explorá extensiones curadas de PluginKit 8 con
    sus límites de privilegios y recuperación en Modo Seguro.
 7. **Create · Build · Play:** Chequeá la disponibilidad real de Studio Audio,
    herramientas de desarrollo/agentes y Gaming.

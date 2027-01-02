@@ -13,6 +13,12 @@
 > Material 3 palette. Themes are now complete authored Signal palettes and
 > wallpapers never recolour the desktop; references below to a
 > wallpaper-derived scheme describe the 2026-10-14 state.
+>
+> **Superseded in part (`v0.2.0` / `v0.3.0`):** **Desktop**, **Studio**,
+> **Gaming**, **Hyprland**, and **Niri** are now **Supported** (with signed
+> `v0.2.0` ISO & QCOW2 installation media and the `v0.3.0` package wave).
+> **Server**, **Agents**, **Labwc**, and full OS root rollback remain
+> **Planned**. See [Editions and package composition](../architecture/editions.md).
 
 HorneroOS has its own product history, design language, and operating-system
 boundaries. This study records useful patterns from Caelestia, Ryoku, and
@@ -21,13 +27,13 @@ improve the product without copying another project's structure or identity.
 
 ## Current HorneroOS position
 
-HorneroOS is an Arch-based operating-system family in development. Desktop is
-Wayland-first; Hyprland is its default validated compositor, while Niri remains
-experimental until its broader session matrix passes. At the time, the product
-website said no installable ISO was published, and Server, Agents, and Studio
-were planned editions (Studio is now Preview; the preview22 ISO is
-published). These maturity boundaries are part of product quality and
-must stay visible in docs and marketing.
+HorneroOS is an Arch-based operating-system family. Desktop is Wayland-first;
+Hyprland is its default validated compositor, and **Niri** is now **Supported**
+(at the 2026-10-14 baseline of this study, Niri was experimental, no
+installable ISO was published, and Server, Agents, and Studio were planned
+editions; **Desktop**, **Studio**, and **Gaming** are now **Supported** with
+signed `v0.2.0` media and the `v0.3.0` package wave). These maturity boundaries
+are part of product quality and must stay visible in docs and marketing.
 
 The desktop already has a composed identity: a Quickshell-based UI, an
 `horneroctl` system interface, shared theme and wallpaper data, real
@@ -131,11 +137,12 @@ maintenance model before adoption.
 
 ### Support compositors by evidence
 
-Hyprland remains the validated default. Niri is experimental until graphics,
-workspace and window state, portals, lock behavior, multi-monitor, and
-capture-related workflows pass the QA matrix. Do not describe a generic
-Wayland abstraction as complete while essential actions still rely on one
-compositor. Labwc remains a future backend until it has a real adapter and
+Hyprland remains the validated default, and **Niri** is **Supported** as a
+scrolling Wayland compositor option with explicit capability boundaries (see
+[Wayland compositors](../desktop/compositors.md); at the 2026-10-14 baseline of
+this study it was experimental pending session acceptance). Do not describe a
+generic Wayland abstraction as complete while essential actions still rely on
+one compositor. Labwc remains a planned backend until it has a real adapter and
 acceptance coverage.
 
 ### Keep the website tied to the running product
