@@ -1,14 +1,13 @@
 # Desktop: build your world
 
 The base edition: Hornero Shell on Wayland, Hyprland (default) and Niri as
-supported compositor backends, Hornero Signal visuals, 16 bar layouts on
-`main`/AUR (14 in the signed `v0.2.0` media before **Floating Island** and
-**Productivity** were restored), themes, experience modes and a plugin
-system. Studio and Gaming extend it; they do not replace it.
+supported compositor backends, Hornero Signal visuals, 16 bar layouts, themes,
+experience modes and a plugin system. Studio and Gaming extend it; they do not
+replace it.
 
 **Maturity: Supported.** Daily-driven in production across multiple physical
 workstations and validated in UEFI and Legacy BIOS KVM. Installs from the
-signed `v0.2.0` ISO or preinstalled QCOW2 (see the
+signed `v0.3.0` ISO or preinstalled QCOW2 (see the
 [releases page](https://horneroos.com/releases)).
 
 ## What you can build

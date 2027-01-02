@@ -24,17 +24,14 @@ Base + desktop + gaming               → Gaming
 
 El mismo modelo alimenta al instalador gráfico. El instalador Calamares
 (`3.4.3`) en `HorneroOS/installer` lo consume para construir la ISO
-publicada y firmada `v0.2.0` y la QCOW2 preinstalada de Desktop, que siguen
-siendo los medios de instalación descargables vigentes junto con la ola de
-paquetes `v0.3.0` hasta que se complete la compilación y publicación de VM/ISO
-de `v0.3.0`.
+publicada y firmada `v0.3.0` y la QCOW2 preinstalada de Desktop.
 
 ## Madurez actual
 
 - **Desktop — Soportado.** Producto de escritorio y composición de paquetes
-  de uso diario; se instala desde la ISO firmada `v0.2.0` o corre desde la
+  de uso diario; se instala desde la ISO firmada `v0.3.0` o corre desde la
   QCOW2 de Desktop.
-- **Gaming — Soportado.** Se instala desde la misma ISO firmada `v0.2.0` con
+- **Gaming — Soportado.** Se instala desde la misma ISO firmada `v0.3.0` con
   herramientas de gaming; de uso diario y validado en KVM y en estaciones
   físicas (juegos puntuales y handhelds quedan sin certificar).
 - **Hyprland — Soportado.** Sesión de escritorio por defecto.
@@ -46,7 +43,7 @@ de `v0.3.0`.
 - **Agents — Planificado.** Podman rootless y systemd Quadlet son la dirección;
   el aprovisionamiento de Hermes, el aislamiento, los secretos, el ciclo de
   vida y la recuperación no están certificados.
-- **Studio — Soportado.** Se instala desde la misma ISO firmada `v0.2.0` con
+- **Studio — Soportado.** Se instala desde la misma ISO firmada `v0.3.0` con
   especializaciones creativas seleccionables; incluye perfiles de audio y
   diagnósticos, mientras que las apps creativas de terceros y las interfaces de
   audio puntuales siguen sin certificación por dispositivo.
